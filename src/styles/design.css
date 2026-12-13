@@ -475,3 +475,56 @@ body.beranda-aktif #app .ui {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+/* ---------- Bumi: bola terbelah mengikuti scroll ---------- */
+.earth-stage { position: relative; height: 560vh; }
+.earth-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.earth-hero {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 4rem);
+  top: 7%;
+  width: min(34%, 30rem);
+  will-change: opacity, transform;
+}
+.earth-hero .nama-besar { margin: 0.4rem 0; }
+.earth-hint {
+  margin-top: 1.2rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--fs-small);
+  color: var(--accent);
+}
+.earth-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.earth-svg .batas { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0; }
+.earth-svg .leader { stroke: var(--accent); stroke-width: 1; opacity: 0; }
+.earth-svg .dot { fill: var(--accent); opacity: 0; }
+.earth-labels { list-style: none; margin: 0; padding: 0; }
+.earth-label {
+  position: absolute;
+  opacity: 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(5, 7, 13, 0.62);
+  backdrop-filter: blur(2px);
+  will-change: opacity, transform;
+}
+.earth-label > * + * { margin-top: 0.25rem; }
+.earth-label .no { font-family: "JetBrains Mono", monospace; font-size: var(--fs-small); color: var(--accent); }
+.earth-label h3 { font-size: 1.25rem; margin: 0; }
+.earth-label p { margin: 0; font-size: var(--fs-small); color: var(--text-dim); line-height: 1.4; }
+.earth-label p b { color: var(--text); font-weight: 600; }
+.earth-label .ciri { color: var(--text); }
+.earth-skala {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 4rem);
+  bottom: 1.4rem;
+  max-width: 42ch;
+  margin: 0;
+  opacity: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-dim2);
+}
+@media (max-width: 800px) {
+  .earth-hero { width: 88%; top: 9%; }
+  .earth-skala { bottom: 0.8rem; max-width: none; right: 1rem; }
+}

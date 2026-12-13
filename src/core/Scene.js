@@ -66,7 +66,7 @@ export class Scene3D {
     this.sunLight.position.set(0, 0, 0);
     this.sunLight.decay = 0;
     this.scene.add(this.sunLight);
-    this.scene.add(new THREE.AmbientLight(0x223355, 0.35));
+    this.scene.add(new THREE.AmbientLight(0x3a4d70, 0.8));
 
     this.stars = this.buildStars();
     this.scene.add(this.stars);

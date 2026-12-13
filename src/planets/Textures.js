@@ -3,7 +3,7 @@ import * as THREE from "three";
 const loader = new THREE.TextureLoader();
 const cache = new Map();
 
-function fbm(x, y, octaves = 6, lacunarity = 2.0, gain = 0.5) {
+export function fbm(x, y, octaves = 6, lacunarity = 2.0, gain = 0.5) {
   let v = 0;
   let amp = 1;
   let freq = 1;
@@ -104,4 +104,9 @@ export async function loadTexture(url, kind) {
     cache.set(url, t);
     return t;
   }
+}
+
+// Muat tekstur apa adanya; kembalikan null jika file tidak ada (tanpa tekstur prosedural pengganti).
+export function loadImageTexture(url) {
+  return new Promise((res) => loader.load(url, (t) => res(t), undefined, () => res(null)));
 }

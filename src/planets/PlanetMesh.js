@@ -101,18 +101,36 @@ export class PlanetMesh {
       this.material.needsUpdate = true;
     }
     if (normalMap) {
-      this.material.normalMap = normalMap;
-      normalMap.colorSpace = THREE.SRGBColorSpace;
+      this.material.normalMap = normalMap; // peta normal/kekasaran memakai ruang warna linear (bukan sRGB)
     }
     if (roughnessMap) {
       this.material.roughnessMap = roughnessMap;
-      roughnessMap.colorSpace = THREE.SRGBColorSpace;
     }
     if (emissiveMap) {
       this.material.emissiveMap = emissiveMap;
       emissiveMap.colorSpace = THREE.SRGBColorSpace;
       this.material.emissiveIntensity = 0.6;
     }
+  }
+
+  // Tekstur cincin: strip radial RGBA (tepi dalam -> tepi luar). UV RingGeometry bersifat planar,
+  // jadi dipetakan ulang: u = posisi radial, v = 0,5.
+  setRingTexture(tex) {
+    if (!this.ring || !tex) return;
+    const g = this.ring.geometry;
+    const { innerRadius, outerRadius } = g.parameters;
+    const pos = g.attributes.position;
+    const uv = g.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+      const r = Math.hypot(pos.getX(i), pos.getY(i));
+      uv.setXY(i, (r - innerRadius) / (outerRadius - innerRadius), 0.5);
+    }
+    uv.needsUpdate = true;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    this.ring.material.map = tex;
+    this.ring.material.color.set(0xffffff);
+    this.ring.material.opacity = 1;
+    this.ring.material.needsUpdate = true;
   }
 
   setAtmos(colorHex, intensity, power) {

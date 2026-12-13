@@ -65,7 +65,7 @@
         { "label": "Temperatur permukaan", "nilai": 167, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Kemiringan sumbu", "nilai": 0.034, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.206, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 7.0, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 7.0, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
         { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak tipis berongga bergelombang, paling tebal di daerah terpana" },
@@ -104,11 +104,11 @@
         { "label": "Kemiringan sumbu", "nilai": 177.4, "satuan": "derajat (arah putar terbalik)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Tekanan permukaan", "nilai": 92, "satuan": "bar", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.007, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 3.4, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 3.4, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
         { "nama": "Atmosfer awan asam", "kedalaman": "luar", "catatan": "Lapisan awan asam sulfat tebal, sekitar 50-70 km di atas permukaan" },
-        { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak silikat padat tanpa leman tektonik yang aktif saat ini" },
+        { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak silikat padat tanpa lempeng tektonik yang aktif saat ini" },
         { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Mantel silikat yang mengikat panas dalam" },
         { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti besi mungkin sebagian cair, belum dikonfirmasi secara pasti" }
       ],
@@ -144,17 +144,29 @@
         { "label": "Temperatur permukaan", "nilai": 15, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Kemiringan sumbu", "nilai": 23.4, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.017, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 0.0, "satuan": "derajat (referensi)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 0.0, "satuan": "derajat (referensi)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
-        { "nama": "Kerak", "kedalaman": "luar", "catatan": "5-70 km, silikat padat, tempat leman tektonik" },
+        { "nama": "Kerak", "kedalaman": "luar", "catatan": "5-70 km, silikat padat, tempat lempeng tektonik" },
         { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Sampai kedalaman ~2.900 km, silikat panas yang mengalir perlahan" },
-        { "nama": "Inti luar (cair)", "kedalaman": "dalam", "catatan": "~2.900-5.150 km, besi-nikel cair, sulfat suasana magnet" },
+        { "nama": "Inti luar (cair)", "kedalaman": "dalam", "catatan": "~2.900-5.150 km, besi-nikel cair, sumber medan magnet Bumi" },
         { "nama": "Inti dalam (padat)", "kedalaman": "pusat", "catatan": "Jari-jari ~1.220 km, besi-nikel padat, suhu ~5.500 °C" }
       ],
+      "lapisan": {
+        "verified": false,
+        "sumber": { "nama": "USGS - This Dynamic Earth: The Interior of the Earth", "url": "https://pubs.usgs.gov/gip/dynamic/inside.html" },
+        "catatanSkala": "Ketebalan kerak digambar sekitar 8 kali lebih tebal dari aslinya agar terlihat. Jari-jari mantel, inti luar, dan inti dalam sesuai skala.",
+        "catatanData": "Angka lapisan adalah perkiraan umum; belum dicocokkan ulang ke USGS (lihat CATATAN.md).",
+        "daftar": [
+          { "id": "kerak", "nama": "Kerak", "ketebalan": "5 – 70 km", "suhu": "15 °C di permukaan, naik ≈ 25 – 30 °C tiap km ke bawah", "ciri": "Silikat padat yang terpecah menjadi lempeng tektonik." },
+          { "id": "mantel", "nama": "Mantel", "ketebalan": "≈ 2.900 km", "suhu": "≈ 1.000 – 3.700 °C", "ciri": "Batuan silikat panas; padat, tetapi mengalir sangat lambat." },
+          { "id": "inti-luar", "nama": "Inti luar", "ketebalan": "≈ 2.260 km", "suhu": "≈ 4.000 – 5.000 °C", "ciri": "Besi-nikel cair; alirannya membangkitkan medan magnet Bumi." },
+          { "id": "inti-dalam", "nama": "Inti dalam", "ketebalan": "jari-jari ≈ 1.220 km", "suhu": "≈ 5.500 °C", "ciri": "Besi-nikel padat karena tekanan yang sangat tinggi." }
+        ]
+      },
       "misi": [
         { "nama": "Landsat 1", "tahun": 1972, "badan": "NASA / USGS (AS)" },
-        { "nama": "Stasiun Antarksa Internasional", "tahun": 1998, "badan": "NASA dan mitra internasional" },
+        { "nama": "Stasiun Antariksa Internasional", "tahun": 1998, "badan": "NASA dan mitra internasional" },
         { "nama": "ICESat-2", "tahun": 2018, "badan": "NASA (AS)" }
       ]
     },
@@ -183,11 +195,11 @@
         { "label": "Temperatur permukaan", "nilai": -65, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Kemiringan sumbu", "nilai": 25.2, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.094, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 1.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 1.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
         { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak basaltik padat, berwarna merah karena besi teroksida" },
-        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Mantel silikat padat tanpa leman tektonik global aktif" },
+        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Mantel silikat padat tanpa lempeng tektonik global aktif" },
         { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti besi-nikel, sebagian cair, radius sekitar setengah planet" }
       ],
       "misi": [
@@ -224,7 +236,7 @@
         { "label": "Kemiringan sumbu", "nilai": 3.1, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Jumlah bulan", "nilai": 95, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.049, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 1.3, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 1.3, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
         { "nama": "Awan luar", "kedalaman": "luar", "catatan": "Pita amoniak berwarna, zone dan belt berputar kecepatan berbeda" },
@@ -266,7 +278,7 @@
         { "label": "Jumlah bulan", "nilai": 274, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Cincin", "nilai": null, "satuan": "Ya, es dan batuan, miring mengikuti sumbu planet", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.052, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 2.5, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 2.5, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
         { "nama": "Awan", "kedalaman": "luar", "catatan": "Awan ammonia kristal di teratas, di bawahnya awan ammonium hydrosulfide" },
@@ -306,7 +318,7 @@
         { "label": "Jumlah bulan", "nilai": 28, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Cincin", "nilai": null, "satuan": "Ya, 13 cincin tipis hitam", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.047, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 0.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 0.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
         { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana menyerap merah, menjadikan Uranus biru kehijauan" },
@@ -344,7 +356,7 @@
         { "label": "Jumlah bulan", "nilai": 16, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Cincin", "nilai": null, "satuan": "Ya, 5 cincin redup", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
         { "label": "Eksentrisitas orbit", "nilai": 0.010, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
-        { "label": "Inkliniasi orbit", "nilai": 1.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+        { "label": "Inklinasi orbit", "nilai": 1.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
         { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana memberikan warna biru dharma yang mendalam" },

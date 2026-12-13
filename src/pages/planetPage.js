@@ -1,12 +1,13 @@
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { loadTexture } from "../planets/Textures.js";
+import { loadTexture, loadImageTexture } from "../planets/Textures.js";
 import { PlanetMesh } from "../planets/PlanetMesh.js";
 import { renderSources } from "../data/sources.js";
 import data from "../data/planets.json";
 import { SunMesh } from "../planets/SunMesh.js";
-import { SUN_R, TEXTURE_FILES } from "../core/layout.js";
+import { SUN_R, TEXTURE_FILES, RING_TEXTURE } from "../core/layout.js";
+import { EarthCutaway, earthStageHtml } from "./earth/EarthCutaway.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +30,7 @@ export class PlanetPage {
     this.planetObj = null;
     this.sunMesh = null;
     this.ringMesh = null;
+    this.earth = null; // halaman Bumi: bola terbelah mengikuti scroll
     this.stars = null;
     this.triggers = [];
     this._boundResize = null;
@@ -65,6 +67,7 @@ export class PlanetPage {
     // Hero
     let heroHtml = "";
     try {
+      if (this.id === "bumi") throw new Error("earth-stage"); // Bumi memakai tahap sendiri (lihat setelah blok ini)
       const ring = src.cincin ? '<p class="catatan">Sistem cincin: tertera pada lembar data di bawah.</p>' : "";
       const bulanHtml = src.bulan?.jumlah
         ? `<p class="catatan">Bulan: ${src.bulan.jumlah} — ${src.bulan.catatan}</p>`
@@ -83,6 +86,7 @@ export class PlanetPage {
     } catch {
       heroHtml = `<section class="hero h-hero"><div class="canvas-wrap" id="hero-canvas"></div></section>`;
     }
+    if (this.id === "bumi") heroHtml = earthStageHtml(src);
 
     // Data fisik
     let rows = "";
@@ -177,7 +181,7 @@ export class PlanetPage {
     const planetRadius = isSun ? 5.6 : 4.4;
 
     this.camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 1000);
-    this.camera.position.set(0, 0, cameraDistance);
+    this.camera.position.set(0, isSun ? 0 : 4, cameraDistance);
     this.camera.lookAt(0, 0, 0);
 
     // Lighting: DirectionalLight from top-left + AmbientLight 0.25
@@ -193,7 +197,11 @@ export class PlanetPage {
     this.scene.add(this.stars);
 
     // Planet at (0,0,0) - use PlanetMesh class
-    if (isSun) {
+    if (this.id === "bumi") {
+      this.earth = new EarthCutaway({ scene: this.scene, renderer: this.renderer, camera: this.camera, radius: planetRadius });
+      this.earth.setSunDirection(dirLight.position);
+      this.earth.load(import.meta.env.BASE_URL + "assets/textures/");
+    } else if (isSun) {
       // Sun uses its own shader material
       const sun = new SunMesh();
       sun.group.scale.setScalar(planetRadius / SUN_R); // SunMesh dibuat berjari-jari SUN_R (skala beranda)
@@ -211,6 +219,10 @@ export class PlanetPage {
       });
       this.scene.add(this.planetObj.group);
       this.planetMesh = this.planetObj.mesh;
+      if (this.id === "saturnus") {
+        const base = import.meta.env.BASE_URL + "assets/textures/";
+        loadImageTexture(base + RING_TEXTURE).then((t) => this.planetObj?.setRingTexture(t));
+      }
 
       // Load texture
       this._loadTexture(this.planetMesh, this.planetData);
@@ -306,9 +318,23 @@ export class PlanetPage {
   }
 
   _updateViewOffset() {
+    if (this.earth) {
+      this.earth.frame();
+      return;
+    }
     const box = document.getElementById("hero-canvas");
     if (!box || !this.camera) return;
     const rect = box.getBoundingClientRect();
+    if (this.id !== "matahari") {
+      // Jarak kamera dihitung agar diameter planet = 64% tinggi kotak hero (rancangan awal), bukan tetap 22.
+      const fovTan = Math.tan((this.camera.fov * Math.PI) / 360);
+      const target = Math.max(rect.height * 0.64, 120);
+      this._dist = (4.4 * window.innerHeight) / (target * fovTan);
+      if (!this._orbited) {
+        this.camera.position.set(0, 4, this._dist);
+        this.camera.lookAt(0, 0, 0);
+      }
+    }
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
     const innerW = window.innerWidth;
@@ -353,7 +379,8 @@ export class PlanetPage {
     const p = this.planetData;
     if (!p) return;
     const isSun = this.id === "matahari";
-    const baseR = isSun ? 0 : 22;
+    const baseR = isSun ? 0 : this._dist || 22;
+    this._orbited = true;
     const angle = t * Math.PI * 2;
     let camX, camY, camZ;
 
@@ -420,6 +447,20 @@ export class PlanetPage {
     if (this.stars) {
       this.stars.rotation.y += dt * 0.002;
     }
+    if (this.earth) this._tickEarth(dt);
+  }
+
+  // Progres tahap Bumi (0..1) dari posisi scroll bingkai lengket; kamera dan label disusun ulang tiap frame.
+  _tickEarth(dt) {
+    const stage = document.getElementById("earth-stage");
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const span = Math.max(1, rect.height - window.innerHeight);
+    const p = Math.min(1, Math.max(0, -rect.top / span));
+    this.earth.tick(dt);
+    this.earth.setProgress(p);
+    this.earth.frame();
+    this.earth.updateOverlay();
   }
 
   render() {
@@ -433,6 +474,10 @@ export class PlanetPage {
     ScrollTrigger.getAll().forEach((s) => s.kill());
     window.removeEventListener("resize", this._boundResize);
     window.removeEventListener("scroll", this._boundScroll);
+    if (this.earth) {
+      this.earth.dispose();
+      this.earth = null;
+    }
     if (this.camera) {
       this.camera.clearViewOffset();
     }

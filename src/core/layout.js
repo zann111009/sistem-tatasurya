@@ -39,7 +39,7 @@ export const CORONA_ALPHA = 0.34;
 export const TEXTURE_FILES = {
   matahari: "sun.jpg",
   merkurius: "mercury.jpg",
-  venus: "venus_surface.jpg",
+  venus: "venus_atmosphere.jpg", // dari luar Venus tertutup awan asam sulfat; venus_surface.jpg dipakai untuk sekuens turun ke permukaan
   bumi: "earth_daymap.jpg",
   mars: "mars.jpg",
   jupiter: "jupiter.jpg",
@@ -47,6 +47,8 @@ export const TEXTURE_FILES = {
   uranus: "uranus.jpg",
   neptunus: "neptune.jpg",
 };
+
+export const RING_TEXTURE = "saturn_ring_alpha.png";
 
 export const ORBIT_COLOR = 0xece6da;
 export const ORBIT_OPACITY = 0.17;

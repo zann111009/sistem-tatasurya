@@ -4,9 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PlanetMesh } from "../planets/PlanetMesh.js";
 import { SunMesh } from "../planets/SunMesh.js";
 import { OrbitLine } from "../core/Orbits.js";
-import { loadTexture } from "../planets/Textures.js";
+import { AsteroidBelt, ShootingStars } from "../planets/Asteroids.js";
+import { loadTexture, loadImageTexture } from "../planets/Textures.js";
 import data from "../data/planets.json";
-import { ORBIT_R, PLANET_IDS, SUN_R, TEXTURE_FILES } from "../core/layout.js";
+import { ORBIT_R, PLANET_IDS, SUN_R, TEXTURE_FILES, RING_TEXTURE } from "../core/layout.js";
 import { frameCamera } from "../core/Scene.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,8 +23,9 @@ function n(v) {
   return v == null ? "—" : FMT.format(v);
 }
 
-const SUN_HIT_R = SUN_R * 1.5;
-const PLANET_HIT_MIN_PX = 14;
+const PLANET_HIT_SCALE = 1.25; // area tangkap planet = 1,25 × jari-jari di layar
+const PLANET_HIT_MIN_PX = 12;  // planet kecil tetap mudah dituju
+const HOVER_SCALE = 1.14;
 
 export class Home {
   constructor({ scene3d, canvas, onGoTo }) {
@@ -38,13 +40,16 @@ export class Home {
     this.orbits = [];
     this.labels = {};
     this.tooltip = null;
-    this.raycaster = new THREE.Raycaster();
-    this.pointer = new THREE.Vector2();
+    this.belt = null;
+    this.shooting = null;
+    this._mx = null; // posisi kursor terakhir (piksel layar); null = kursor di luar jendela
+    this._my = null;
     this._boundPointerMove = null;
     this._boundPointerLeave = null;
     this._boundClick = null;
     this._hoverTarget = null;
-    this._hoverScale = new Map();
+    this._labelOpacity = {};
+    this._labelWidth = {};
     this._init();
   }
 
@@ -190,12 +195,19 @@ export class Home {
       this._makeLabel(p);
     });
     this._makeLabel({ id: "matahari", nama: "Matahari" });
+
+    // sabuk asteroid (Mars-Jupiter) dan meteor jatuh di latar
+    this.belt = new AsteroidBelt(900);
+    scene3d.addPage(this.belt.group);
+    this.shooting = new ShootingStars(scene3d.camera, 3);
+    scene3d.addPage(this.shooting.group);
   }
 
   async _loadTextures(pm, p) {
     const base = import.meta.env.BASE_URL + "assets/textures/";
     const map = await loadTexture(base + (TEXTURE_FILES[p.id] || p.id + ".jpg"), p.id).catch(() => null);
     pm.setTexture(map);
+    if (p.id === "saturnus") pm.setRingTexture(await loadImageTexture(base + RING_TEXTURE));
   }
 
   _makeLabel(p) {
@@ -209,7 +221,9 @@ export class Home {
 
   _bindEvents() {
     this._boundPointerMove = (ev) => this._onPointer(ev);
-    this._boundPointerLeave = () => this._hideTooltip();
+    this._boundPointerLeave = () => {
+      this._mx = this._my = null;
+    };
     this._boundClick = (ev) => this._onClick(ev);
     window.addEventListener("pointermove", this._boundPointerMove);
     window.addEventListener("pointerleave", this._boundPointerLeave);
@@ -220,69 +234,70 @@ export class Home {
     return target.closest("button, a, input, select, .ctrl-tombol") !== null;
   }
 
-  _getHitRadius(mesh) {
-    const r = mesh.geometry.parameters.radius;
-    return Math.max(r * 1.5, PLANET_HIT_MIN_PX);
-  }
-
+  // Kursor hanya dicatat di sini; pengujian kena/tidak dikerjakan tiap frame di _updateHover(),
+  // supaya tooltip dan pembesaran planet tetap benar saat planet bergerak walau kursor diam.
   _onPointer(ev) {
     if (this._isUIElement(ev.target)) {
-      this._hideTooltip();
-      this.canvas.style.cursor = "default";
+      this._mx = this._my = null;
       return;
     }
-    const rect = this.canvas.getBoundingClientRect();
-    this.pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-    this.pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-    this.raycaster.setFromCamera(this.pointer, this.scene3d.camera);
+    this._mx = ev.clientX;
+    this._my = ev.clientY;
+  }
 
-    const hitObjects = [];
-    this.planets.forEach((pm) => {
-      const r = this._getHitRadius(pm.mesh);
-      const sphere = new THREE.Sphere(pm.group.position.clone(), r);
-      if (this.raycaster.ray.intersectsSphere(sphere)) {
-        hitObjects.push(pm);
-      }
-    });
+  // Objek yang bisa di-hover: Matahari + 8 planet, dengan jari-jari di layar (piksel).
+  _hoverCandidates() {
+    const out = [];
     if (this.sun) {
-      const r = this._getHitRadius(this.sun.mesh);
-      const sphere = new THREE.Sphere(this.sun.group.position.clone(), r);
-      if (this.raycaster.ray.intersectsSphere(sphere)) {
-        hitObjects.push({ id: "matahari", mesh: this.sun.mesh, group: this.sun.group, data: OBJ_BY_ID.matahari });
+      out.push({ id: "matahari", group: this.sun.group, R: SUN_R, data: OBJ_BY_ID.matahari, isSun: true });
+    }
+    this.planets.forEach((pm) => {
+      out.push({ id: pm.id, group: pm.group, R: pm.mesh.geometry.parameters.radius, data: pm.data || OBJ_BY_ID[pm.id], isSun: false, pm });
+    });
+    return out;
+  }
+
+  _updateHover() {
+    const { camera } = this.scene3d;
+    camera.updateMatrixWorld(true);
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const cands = this._hoverCandidates();
+
+    let best = null;
+    for (const c of cands) {
+      const pos = c.group.position;
+      const v = pos.clone().project(camera);
+      c.sx = ((v.x + 1) / 2) * W;
+      c.sy = ((1 - v.y) / 2) * H;
+      c.z = v.z;
+      c.rpx = this._screenRadius(pos, c.R * c.group.scale.x);
+      if (this._mx == null) continue;
+      // Matahari: tepat sebesar piringannya. Planet: 1,25x jari-jari, minimal 12 px.
+      const hitR = c.isSun ? c.rpx : Math.max(c.rpx * PLANET_HIT_SCALE, PLANET_HIT_MIN_PX);
+      const d = Math.hypot(this._mx - c.sx, this._my - c.sy);
+      if (d <= hitR) {
+        // yang paling dekat kamera menang; jika sama, yang pusatnya lebih dekat ke kursor
+        if (!best || c.z < best.z - 1e-4 || (Math.abs(c.z - best.z) <= 1e-4 && d < best.d)) {
+          best = c;
+          best.d = d;
+        }
       }
     }
 
-    let target = null;
-    if (hitObjects.length) {
-      let minDist = Infinity;
-      hitObjects.forEach((obj) => {
-        const v = obj.group.position.clone().project(this.scene3d.camera);
-        const dist = v.z;
-        if (dist < minDist) {
-          minDist = dist;
-          target = obj;
-        }
-      });
+    // pembesaran planet (1 -> 1,14) dihaluskan tiap frame; seluruh grup (atmosfer, cincin) ikut membesar
+    for (const c of cands) {
+      if (c.isSun) continue;
+      const target = best === c ? HOVER_SCALE : 1;
+      const s = c.group.scale.x + (target - c.group.scale.x) * 0.18;
+      c.group.scale.setScalar(s);
     }
 
-    this.planets.forEach((pm) => {
-      const currentScale = this._hoverScale.get(pm.id) || 1;
-      const targetScale = target === pm ? 1.14 : 1;
-      const lerped = currentScale + (targetScale - currentScale) * 0.15;
-      this._hoverScale.set(pm.id, lerped);
-      pm.mesh.scale.setScalar(lerped);
-    });
-
-    if (target && target.data) {
+    if (best && best.data) {
       this.canvas.style.cursor = "pointer";
-      const tooltipText = target.data.tooltip || target.data.faktaRingkas;
-      const v = target.group.position.clone().project(this.scene3d.camera);
-      const x = ((v.x + 1) / 2) * window.innerWidth;
-      const y = ((1 - v.y) / 2) * window.innerHeight;
-      const worldR = target.mesh.geometry.parameters.radius * (this._hoverScale.get(target.id) || 1);
-      const screenR = this._screenRadius(target.group.position, worldR);
-      this._showTooltip(x, y - screenR - 14, tooltipText);
-      this._hoverTarget = target;
+      const text = best.data.tooltip || best.data.faktaRingkas || "";
+      this._showTooltip(best.sx, best.sy - best.rpx - 14, text);
+      this._hoverTarget = { id: best.id, group: best.group };
     } else {
       this.canvas.style.cursor = "default";
       this._hideTooltip();
@@ -362,7 +377,10 @@ export class Home {
     if (!this.paused) {
       this.sun.tick(dt);
       this.planets.forEach((pm) => pm.tick(dt, this.speed));
+      if (this.belt) this.belt.tick(dt, this.speed);
     }
+    if (this.shooting) this.shooting.tick(dt);
+    if (!this._flying) this._updateHover();
     this._layoutLabels();
   }
 
@@ -378,12 +396,15 @@ export class Home {
   _layoutLabels() {
     const { camera } = this.scene3d;
     camera.updateMatrixWorld(true);
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    // Urutan = prioritas: Matahari, lalu planet dari dalam ke luar.
     const items = [
       { id: "matahari", pos: this.sun.group.position, R: SUN_R },
       ...this.planets.map((pm) => ({
         id: pm.id,
         pos: pm.group.position,
-        R: pm.mesh.geometry.parameters.radius * pm.mesh.scale.x,
+        R: pm.mesh.geometry.parameters.radius * pm.group.scale.x,
       })),
     ];
     const boxes = [];
@@ -391,37 +412,34 @@ export class Home {
       const el = this.labels[it.id];
       if (!el) continue;
       const v = it.pos.clone().project(camera);
-      const visible = this.showLabels && v.z > -1 && v.z < 1;
-      if (!visible) {
+      if (!this.showLabels || v.z < -1 || v.z > 1) {
         el.style.display = "none";
         continue;
       }
-      const x = ((v.x + 1) / 2) * window.innerWidth;
-      const y = ((1 - v.y) / 2) * window.innerHeight;
-      boxes.push({ el, x, y: y + this._screenRadius(it.pos, it.R) + 17 });
+      el.style.display = "";
+      const w = this._labelWidth[it.id] || (this._labelWidth[it.id] = el.offsetWidth || 70);
+      const x = ((v.x + 1) / 2) * W;
+      const y = ((1 - v.y) / 2) * H + this._screenRadius(it.pos, it.R) + 17;
+      // Label TIDAK dipindah: posisinya selalu tepat di bawah planetnya.
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      boxes.push({ id: it.id, el, x0: x - w / 2, x1: x + w / 2, y0: y - 7, y1: y + 7 });
     }
-    // dorong label yang terlalu berdekatan
+    // Jika dua label saling menimpa, label berprioritas rendah hanya meredup (tanpa bergerak) lalu pulih.
+    const faded = new Set();
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
         const a = boxes[i];
         const b = boxes[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const dist = Math.hypot(dx, dy);
-        const min = 60;
-        if (dist < min && dist > 0) {
-          const push = (min - dist) / 2;
-          a.x += (dx / dist) * push;
-          a.y += (dy / dist) * push;
-          b.x -= (dx / dist) * push;
-          b.y -= (dy / dist) * push;
-        }
+        if (a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0) faded.add(b.id);
       }
     }
     for (const b of boxes) {
-      b.el.style.display = "";
-      b.el.style.left = b.x + "px";
-      b.el.style.top = b.y + "px";
+      const target = faded.has(b.id) ? 0.3 : 1;
+      const cur = this._labelOpacity[b.id] ?? 1;
+      const next = cur + (target - cur) * 0.2;
+      this._labelOpacity[b.id] = next;
+      b.el.style.opacity = next.toFixed(2);
     }
   }
 
@@ -429,6 +447,8 @@ export class Home {
     document.body.classList.remove("beranda-aktif");
     if (this._raf) cancelAnimationFrame(this._raf);
     this.sun.dispose();
+    if (this.belt) this.belt.dispose();
+    if (this.shooting) this.shooting.dispose();
     this.planets.forEach((p) => p.dispose());
     this.orbits.forEach((o) => o.dispose());
     Object.values(this.labels).forEach((l) => l.remove());
