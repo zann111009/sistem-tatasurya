@@ -1,0 +1,439 @@
+import * as THREE from "three";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PlanetMesh } from "../planets/PlanetMesh.js";
+import { SunMesh } from "../planets/SunMesh.js";
+import { OrbitLine } from "../core/Orbits.js";
+import { loadTexture } from "../planets/Textures.js";
+import data from "../data/planets.json";
+import { ORBIT_R, PLANET_IDS, SUN_R } from "../core/layout.js";
+import { frameCamera } from "../core/Scene.js";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ID_ORDER = ["matahari", "merkurius", "venus", "bumi", "mars", "jupiter", "saturnus", "uranus", "neptunus"];
+const PLANET_BY_ID = {};
+data.planets.forEach((p) => (PLANET_BY_ID[p.id] = p));
+const OBJ_BY_ID = { ...PLANET_BY_ID, matahari: data.sun };
+
+const FMT = new Intl.NumberFormat("id-ID");
+
+function n(v) {
+  return v == null ? "—" : FMT.format(v);
+}
+
+const SUN_HIT_R = SUN_R * 1.5;
+const PLANET_HIT_MIN_PX = 14;
+
+export class Home {
+  constructor({ scene3d, canvas, onGoTo }) {
+    this.scene3d = scene3d;
+    this.canvas = canvas;
+    this.onGoTo = onGoTo;
+    this.speed = 1;
+    this.paused = false;
+    this.showOrbits = true;
+    this.showLabels = true;
+    this.planets = [];
+    this.orbits = [];
+    this.labels = {};
+    this.tooltip = null;
+    this.raycaster = new THREE.Raycaster();
+    this.pointer = new THREE.Vector2();
+    this._boundPointerMove = null;
+    this._boundPointerLeave = null;
+    this._boundClick = null;
+    this._hoverTarget = null;
+    this._hoverScale = new Map();
+    this._init();
+  }
+
+  _init() {
+    document.body.classList.add("beranda-aktif");
+    this._mount();
+    this._buildUI();
+    this._bindEvents();
+    this._scrub();
+  }
+
+  _mount() {
+    const { camera } = this.scene3d;
+    camera.clearViewOffset();
+    frameCamera(camera);
+    this.scene3d.resetShared();
+    this._buildScene();
+    const sunScreen = this._getSunScreenPos();
+    console.log("[home] mount sun at", Math.round(sunScreen.x), Math.round(sunScreen.y));
+    this._logPlanetPositions();
+    setTimeout(() => this._logPlanetPositions(), 1000);
+  }
+
+  _logPlanetPositions() {
+    const rows = this.planets.map((pm) => {
+      const pos = pm.group.position;
+      const finite = Number.isFinite(pos.x) && Number.isFinite(pos.y) && Number.isFinite(pos.z);
+      return {
+        id: pm.id,
+        jariJariPlanet: pm.mesh.geometry.parameters.radius,
+        orbitR: pm.orbitR,
+        theta: pm.angle,
+        x: pos.x,
+        y: pos.y,
+        z: pos.z,
+        finite,
+      };
+    });
+    console.table(rows);
+    rows.filter((r) => !r.finite).forEach((r) => console.error("[home] posisi invalid", r.id, r));
+  }
+
+  _getSunScreenPos() {
+    const { camera } = this.scene3d;
+    const v = this.sun.group.position.clone().project(camera);
+    const x = ((v.x + 1) / 2) * window.innerWidth;
+    const y = ((1 - v.y) / 2) * window.innerHeight;
+    return { x, y };
+  }
+
+  _buildUI() {
+    let el = document.getElementById("home-controls");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "home-controls";
+      el.className = "beranda-ui";
+      const ids = ["matahari", "merkurius", "venus", "bumi", "mars", "jupiter", "saturnus", "uranus", "neptunus"];
+      const names = ["Matahari", "Merkurius", "Venus", "Bumi", "Mars", "Jupiter", "Saturnus", "Uranus", "Neptunus"];
+      const indexLinks = ids.map((id, i) => `<li><a href="#/${id}" data-id="${id}">${String(i).padStart(2, "0")} ${names[i]}</a></li>`).join("");
+      el.innerHTML = `
+<div class="beranda-kiri-atas">
+  <div class="beranda-label-kecil">PETA INTERAKTIF</div>
+  <h1 class="beranda-judul-utama">Satu bintang,<br>delapan planet.</h1>
+  <p class="beranda-deskripsi">Arahkan kursor ke planet untuk fakta singkat. Klik untuk masuk ke halamannya.</p>
+</div>
+<div class="beranda-kanan-atas">
+  <div class="beranda-indeks-label">INDEKS</div>
+  <ul class="beranda-indeks-list">${indexLinks}</ul>
+</div>
+<div class="beranda-kiri-bawah">
+  <button id="ctrl-pause" class="beranda-tombol aktif">Jeda</button>
+  <button id="ctrl-speed" class="beranda-tombol">Kecepatan 1×</button>
+  <button id="ctrl-orbits" class="beranda-tombol aktif">Orbit: tampil</button>
+  <button id="ctrl-labels" class="beranda-tombol aktif">Label: tampil</button>
+</div>
+<div class="beranda-kanan-bawah">Ukuran dan jarak tidak sesuai skala</div>
+`;
+      document.body.insertBefore(el, document.body.firstChild);
+    }
+    this.tooltip = document.getElementById("home-tooltip");
+    if (!this.tooltip) {
+      this.tooltip = document.createElement("div");
+      this.tooltip.id = "home-tooltip";
+      this.tooltip.className = "tooltip";
+      this.tooltip.style.display = "none";
+      document.body.appendChild(this.tooltip);
+    }
+
+    document.getElementById("ctrl-pause").onclick = () => {
+      this.paused = !this.paused;
+      document.getElementById("ctrl-pause").textContent = this.paused ? "Putar" : "Jeda";
+      document.getElementById("ctrl-pause").classList.toggle("aktif", this.paused);
+    };
+    document.getElementById("ctrl-speed").onclick = () => {
+      const s = (this.speed === 1 ? 3 : this.speed === 3 ? 10 : 1);
+      this.speed = s;
+      document.getElementById("ctrl-speed").textContent = `Kecepatan ${s}×`;
+    };
+    document.getElementById("ctrl-orbits").onclick = () => {
+      this.showOrbits = !this.showOrbits;
+      this.orbits.forEach((o) => o.setVisible(this.showOrbits));
+      document.getElementById("ctrl-orbits").classList.toggle("aktif", this.showOrbits);
+      document.getElementById("ctrl-orbits").textContent = `Orbit: ${this.showOrbits ? "tampil" : "sembunyi"}`;
+    };
+    document.getElementById("ctrl-labels").onclick = () => {
+      this.showLabels = !this.showLabels;
+      Object.values(this.labels).forEach((l) => (l.style.display = this.showLabels ? "" : "none"));
+      document.getElementById("ctrl-labels").classList.toggle("aktif", this.showLabels);
+      document.getElementById("ctrl-labels").textContent = `Label: ${this.showLabels ? "tampil" : "sembunyi"}`;
+    };
+
+    el.querySelectorAll(".beranda-indeks-list a").forEach((a) => {
+      a.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        const id = a.getAttribute("data-id");
+        this.onGoTo(id);
+      });
+    });
+
+    const app = document.getElementById("app");
+    if (app && !app.querySelector(".beranda-judul")) {
+      app.innerHTML = "";
+    }
+  }
+
+  _buildScene() {
+    const { scene3d } = this;
+    this.sun = new SunMesh();
+    this.sun.setTexture(null);
+    scene3d.addPage(this.sun.group);
+
+    data.planets.forEach((p) => {
+      const pm = new PlanetMesh({ id: p.id, data: p });
+      scene3d.addPage(pm.group);
+      this.planets.push(pm);
+
+      const idx = PLANET_IDS.indexOf(p.id);
+      const ol = new OrbitLine({ radius: ORBIT_R[idx] });
+      scene3d.addPage(ol.group);
+      this.orbits.push(ol);
+
+      this._loadTextures(pm, p);
+      this._makeLabel(p);
+    });
+  }
+
+  async _loadTextures(pm, p) {
+    const base = import.meta.env.BASE_URL + "assets/textures/";
+    const map = await loadTexture(base + p.id + ".jpg", p.id).catch(() => null);
+    pm.setTexture(map);
+  }
+
+  _makeLabel(p) {
+    const el = document.createElement("div");
+    el.className = "label";
+    el.textContent = p.nama.toUpperCase();
+    el.style.display = this.showLabels ? "" : "none";
+    document.body.appendChild(el);
+    this.labels[p.id] = el;
+  }
+
+  _bindEvents() {
+    this._boundPointerMove = (ev) => this._onPointer(ev);
+    this._boundPointerLeave = () => this._hideTooltip();
+    this._boundClick = (ev) => this._onClick(ev);
+    window.addEventListener("pointermove", this._boundPointerMove);
+    window.addEventListener("pointerleave", this._boundPointerLeave);
+    window.addEventListener("mousedown", this._boundClick);
+  }
+
+  _isUIElement(target) {
+    return target.closest("button, a, input, select, .ctrl-tombol") !== null;
+  }
+
+  _getHitRadius(mesh) {
+    const r = mesh.geometry.parameters.radius;
+    return Math.max(r * 1.5, PLANET_HIT_MIN_PX);
+  }
+
+  _onPointer(ev) {
+    if (this._isUIElement(ev.target)) {
+      this._hideTooltip();
+      this.canvas.style.cursor = "default";
+      return;
+    }
+    const rect = this.canvas.getBoundingClientRect();
+    this.pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+    this.pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    this.raycaster.setFromCamera(this.pointer, this.scene3d.camera);
+
+    const hitObjects = [];
+    this.planets.forEach((pm) => {
+      const r = this._getHitRadius(pm.mesh);
+      const sphere = new THREE.Sphere(pm.group.position.clone(), r);
+      if (this.raycaster.ray.intersectsSphere(sphere)) {
+        hitObjects.push(pm);
+      }
+    });
+    if (this.sun) {
+      const r = this._getHitRadius(this.sun.mesh);
+      const sphere = new THREE.Sphere(this.sun.group.position.clone(), r);
+      if (this.raycaster.ray.intersectsSphere(sphere)) {
+        hitObjects.push({ id: "matahari", mesh: this.sun.mesh, group: this.sun.group, data: OBJ_BY_ID.matahari });
+      }
+    }
+
+    let target = null;
+    if (hitObjects.length) {
+      let minDist = Infinity;
+      hitObjects.forEach((obj) => {
+        const v = obj.group.position.clone().project(this.scene3d.camera);
+        const dist = v.z;
+        if (dist < minDist) {
+          minDist = dist;
+          target = obj;
+        }
+      });
+    }
+
+    this.planets.forEach((pm) => {
+      const currentScale = this._hoverScale.get(pm.id) || 1;
+      const targetScale = target === pm ? 1.14 : 1;
+      const lerped = currentScale + (targetScale - currentScale) * 0.15;
+      this._hoverScale.set(pm.id, lerped);
+      pm.mesh.scale.setScalar(lerped);
+    });
+
+    if (target && target.data) {
+      this.canvas.style.cursor = "pointer";
+      const tooltipText = target.data.tooltip || target.data.faktaRingkas;
+      const v = target.group.position.clone().project(this.scene3d.camera);
+      const x = ((v.x + 1) / 2) * window.innerWidth;
+      const y = ((1 - v.y) / 2) * window.innerHeight;
+      const r = this._getHitRadius(target.mesh);
+      const screenR = (r / (window.innerWidth / 2)) * window.innerWidth;
+      this._showTooltip(x, y - screenR - 14, tooltipText);
+      this._hoverTarget = target;
+    } else {
+      this.canvas.style.cursor = "default";
+      this._hideTooltip();
+      this._hoverTarget = null;
+    }
+  }
+
+  _showTooltip(x, y, text) {
+    this.tooltip.textContent = text;
+    this.tooltip.style.display = "block";
+    this.tooltip.style.left = x + "px";
+    this.tooltip.style.top = y + "px";
+    this.tooltip.style.transform = "translate(-50%, -100%)";
+  }
+
+  _hideTooltip() {
+    this.tooltip.style.display = "none";
+  }
+
+  _onClick(ev) {
+    if (this._isUIElement(ev.target)) return;
+    if (!this._hoverTarget) return;
+    const target = this._hoverTarget;
+    const targetId = target.id === "matahari" ? "matahari" : target.id;
+    const targetPos = target.group.position.clone();
+
+    let offset = new THREE.Vector3();
+    if (targetId === "matahari") {
+      offset.set(0, 200, 500);
+    } else {
+      const idx = PLANET_IDS.indexOf(targetId);
+      const r = ORBIT_R[idx] + 80;
+      offset.set(r * 0.35, r * 0.55, r);
+    }
+    const targetCamPos = targetPos.clone().add(offset);
+
+    gsap.to(this.scene3d.camera.position, {
+      duration: 0.9,
+      ease: "power2.inOut",
+      x: targetCamPos.x,
+      y: targetCamPos.y,
+      z: targetCamPos.z,
+      onUpdate: () => this.scene3d.camera.lookAt(targetPos),
+      onComplete: () => this.onGoTo(targetId),
+    });
+  }
+
+  _scrub() {
+    ScrollTrigger.create({
+      trigger: "body",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 0.5,
+      onUpdate: (self) => {
+        const t = self.progress;
+        this.scene3d.pageObjects.forEach((o) => {
+          if (o.tick) {
+            // scroll menentukan kecepatan simulasi, tidak putaran langah
+          }
+        });
+        this.speed = 0.1 + t * 1.9;
+        document.getElementById("ctrl-speed").textContent = `Kecepatan: ${this.speed.toFixed(1)}×`;
+      },
+    });
+  }
+
+  tick(dt) {
+    if (this.paused) return;
+    const s = this.speed;
+    this.sun.tick(dt);
+    this.planets.forEach((pm) => {
+      pm.tick(dt, s);
+      this._projectLabel(pm);
+    });
+    this._layoutLabels();
+  }
+
+  _projectLabel(pm) {
+    const p = PLANET_BY_ID[pm.id];
+    const el = this.labels[pm.id];
+    if (!el) return;
+    const { camera } = this.scene3d;
+    camera.updateMatrixWorld(true);
+    const center = pm.group.position.clone();
+    const v = center.clone().project(camera);
+    const x = ((v.x + 1) / 2) * window.innerWidth;
+    const y = ((1 - v.y) / 2) * window.innerHeight;
+    const visible = v.z < 1 && v.z > -1 && this.showLabels;
+    
+    const R = pm.mesh.geometry.parameters.radius;
+    const rightDir = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+    const edgePoint = center.clone().add(rightDir.clone().multiplyScalar(R));
+    const vEdge = edgePoint.clone().project(camera);
+    const edgeX = ((vEdge.x + 1) / 2) * window.innerWidth;
+    const screenR = Math.abs(edgeX - x);
+    
+    pm._labelBox = { x, y: y + screenR + 17, visible, el, p };
+  }
+
+  _layoutLabels() {
+    const boxes = Object.values(this.labels)
+      .map((el) => {
+        const pm = this.planets.find((x) => this.labels[x.id] === el);
+        return pm ? pm._labelBox : null;
+      })
+      .filter((b) => b && b.visible);
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i];
+        const b = boxes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        const min = 70;
+        if (dist < min && dist > 0) {
+          const push = (min - dist) / 2;
+          const nx = dx / dist;
+          const ny = dy / dist;
+          a.x += nx * push;
+          a.y += ny * push;
+          b.x -= nx * push;
+          b.y -= ny * push;
+        }
+      }
+    }
+    for (const b of boxes) {
+      if (!b.visible) continue;
+      b.el.style.display = "";
+      b.el.style.left = b.x + "px";
+      b.el.style.top = b.y + "px";
+      b.el.style.transform = "translate(-50%, -50%)";
+      b.el.style.opacity = "1";
+    }
+    this.planets.forEach((pm) => {
+      if (!pm._labelBox || !pm._labelBox.visible) {
+        pm._labelBox.el.style.display = "none";
+      }
+    });
+  }
+
+  dispose() {
+    document.body.classList.remove("beranda-aktif");
+    if (this._raf) cancelAnimationFrame(this._raf);
+    this.sun.dispose();
+    this.planets.forEach((p) => p.dispose());
+    this.orbits.forEach((o) => o.dispose());
+    Object.values(this.labels).forEach((l) => l.remove());
+    this.tooltip?.remove();
+    document.getElementById("home-controls")?.remove();
+    window.removeEventListener("pointermove", this._boundPointerMove);
+    window.removeEventListener("pointerleave", this._boundPointerLeave);
+    window.removeEventListener("mousedown", this._boundClick);
+    ScrollTrigger.getAll().forEach((s) => s.kill());
+  }
+}

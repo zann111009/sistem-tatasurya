@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "catatan": "Semua nilai fisik dari sumber primer (NASA NSSDCA Planetary Fact Sheet dan Sun Fact Sheet). Jumlah bulan mencerminkan pencacahan pada tanggal sumber dan dapat berubah seiring penemuan baru.",
+    "sumberUtama": [
+      { "nama": "NASA Planetary Fact Sheet (metric)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" },
+      { "nama": "NSSDCA Sun Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" },
+      { "nama": "NASA Solar System Exploration - Planets", "url": "https://science.nasa.gov/solar-system/planets/" }
+    ],
+    "tanggalPencacahanBulan": "13 November 2026",
+    "catatanSkala": "Ukuran & jarak tidak sesuai skala asli agar muat di layar."
+  },
+  "sun": {
+    "id": "matahari",
+    "nama": "Matahari",
+    "tipe": "Bintang tata surya (G2 V)",
+    "faktaRingkas": "Diameter 1,39 juta km — sekitar 109× diameter Bumi.",
+    "tooltip": "Bintang kelas G · 99,86% massa tata surya",
+    "radiusKm": 695700,
+    "data": [
+      { "label": "Massa", "nilai": 1.9884, "satuan": "× 10³⁰ kg", "sumber": { "nama": "NSSDCA Sun Fact Sheet (NASA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" } },
+      { "label": "Diameter", "nilai": 1391400, "satuan": "km", "sumber": { "nama": "NSSDCA Sun Fact Sheet (NASA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" } },
+      { "label": "Gravitasi permukaan", "nilai": 274, "satuan": "m/s²", "sumber": { "nama": "NSSDCA Sun Fact Sheet (NASA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" } },
+      { "label": "Temperatur efektif permukaan", "nilai": 5772, "satuan": "K", "sumber": { "nama": "NSSDCA Sun Fact Sheet (NASA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" } },
+      { "label": "Periode rotasi", "nilai": 609.12, "satuan": "jam (~25,4 hari di lintasan 16°)", "sumber": { "nama": "NSSDCA Sun Fact Sheet (NASA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" } },
+      { "label": "Kemiringan sumbu", "nilai": 7.25, "satuan": "derajat terhadap ekliptika", "sumber": { "nama": "NSSDCA Sun Fact Sheet (NASA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" } },
+      { "label": "Tipe spektral", "nilai": null, "satuan": "G2 V", "sumber": { "nama": "NSSDCA Sun Fact Sheet (NASA)", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" } }
+    ],
+    "struktur": [
+      { "nama": "Korona", "kedalaman": "luar", "catatan": "Atmosfer luar yang mencapai ratusan kali lebih panas dari permukaan di bawahnya" },
+      { "nama": "Kromosfer", "kedalaman": "tengah", "catatan": "Lapisan di atas fotosfer, suhu naik hingga sekitar 30.000 K di puncaknya" },
+      { "nama": "Fotosfer", "kedalaman": "permukaan", "catatan": "Lapisan terlihat Matahari, ketebalan sekitar 500 km, temperatur 4.400-6.600 K" },
+      { "nama": "Zona konveksi", "kedalaman": "dalam", "catatan": "Panaskan inti naik melalui gerakan konveksi plasna" },
+      { "nama": "Zona radiatif", "kedalaman": "dalam", "catatan": "Energi inti menyebar melalui radiasi radiasi" },
+      { "nama": "Inti", "kedalaman": "pusat", "catatan": "Suara reaksi fusi inti, temperatur sekitar 1,57 × 10⁷ K" }
+    ],
+    "misi": [
+      { "nama": "Parker Solar Probe", "tahun": 2018, "badan": "NASA (AS)" },
+      { "nama": "SOHO", "tahun": 1995, "badan": "ESA / NASA" },
+      { "nama": "Solar Dynamics Observatory", "tahun": 2010, "badan": "NASA (AS)" }
+    ]
+  },
+  "planets": [
+    {
+      "id": "merkurius",
+      "nama": "Merkurius",
+      "namaEn": "Mercury",
+      "urutan": 1,
+      "tipe": "Planet padat terik",
+      "faktaRingkas": "Planet terkecil, diameter 4.879 km.",
+      "tooltip": "Planet terkecil · 1 tahun = 88 hari Bumi",
+      "radiusKm": 2439.5,
+      "orbit": { "jarakJutaKm": 57.9, "periodeHari": 88, "periodeTahun": 0.24, "eksentrisitas": 0.206, "inkliniasiDerajat": 7.0 },
+      "putar": { "jam": 1407.6, "arah": "prograd" },
+      "sumbuDerajat": 0.034,
+      "bulan": { "jumlah": 0, "catatan": "Tidak ada bulan tercatat per 13 November 2026" },
+      "cincin": false,
+      "warnaAksen": "#d4a017",
+      "data": [
+        { "label": "Diameter", "nilai": 4879, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 0.330, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 3.7, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": 1407.6, "satuan": "jam (~58,6 hari Bumi)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 88, "satuan": "hari (~0,24 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 57.9, "satuan": "juta km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": 167, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 0.034, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.206, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 7.0, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak tipis berongga bergelombang, paling tebal di daerah terpana" },
+        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Lapisan silikat tipis sekitar 400 km" },
+        { "nama": "Inti besi", "kedalaman": "pusat", "catatan": "Inti raksasa: sekitar 85% radius planet, sebagian cair" }
+      ],
+      "misi": [
+        { "nama": "Mariner 10", "tahun": 1974, "badan": "NASA (AS)" },
+        { "nama": "MESSENGER", "tahun": 2011, "badan": "NASA (AS)" },
+        { "nama": "BepiColombo", "tahun": 2018, "badan": "ESA / JAXA" }
+      ]
+    },
+    {
+      "id": "venus",
+      "nama": "Venus",
+      "namaEn": "Venus",
+      "urutan": 2,
+      "tipe": "Planet padat seukuran Bumi",
+      "faktaRingkas": "Putaran balik; putaran 243 hari lebih panjang dari tahun 225 hari.",
+      "tooltip": "Rotasi 243 hari Bumi · orbit 224,7 hari",
+      "radiusKm": 6051.8,
+      "orbit": { "jarakJutaKm": 108.2, "periodeHari": 224.7, "periodeTahun": 0.62, "eksentrisitas": 0.007, "inkliniasiDerajat": 3.4 },
+      "putar": { "jam": -5832.5, "arah": "retrograd (balik)" },
+      "sumbuDerajat": 177.4,
+      "bulan": { "jumlah": 0, "catatan": "Tidak ada bulan tercatat per 13 November 2026" },
+      "cincin": false,
+      "warnaAksen": "#e3b062",
+      "data": [
+        { "label": "Diameter", "nilai": 12104, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 4.87, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 8.9, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": -5832.5, "satuan": "jam (retrograd, ~243 hari)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 224.7, "satuan": "hari (~0,62 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 108.2, "satuan": "juta km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": 464, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 177.4, "satuan": "derajat (arah putar terbalik)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Tekanan permukaan", "nilai": 92, "satuan": "bar", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.007, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 3.4, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Atmosfer awan asam", "kedalaman": "luar", "catatan": "Lapisan awan asam sulfat tebal, sekitar 50-70 km di atas permukaan" },
+        { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak silikat padat tanpa leman tektonik yang aktif saat ini" },
+        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Mantel silikat yang mengikat panas dalam" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti besi mungkin sebagian cair, belum dikonfirmasi secara pasti" }
+      ],
+      "misi": [
+        { "nama": "Mariner 2", "tahun": 1962, "badan": "NASA (AS)" },
+        { "nama": "Venera 7", "tahun": 1970, "badan": "Uni Soviet" },
+        { "nama": "Magellan", "tahun": 1990, "badan": "NASA (AS)" },
+        { "nama": "Akatsuki", "tahun": 2015, "badan": "JAXA (Jepang)" }
+      ]
+    },
+    {
+      "id": "bumi",
+      "nama": "Bumi",
+      "namaEn": "Earth",
+      "urutan": 3,
+      "tipe": "Planet padat dengan air cair",
+      "faktaRingkas": "Air cair di permukaan; satu bulan natural.",
+      "tooltip": "Planet kebumian · diameter 12.742 km",
+      "radiusKm": 6371,
+      "orbit": { "jarakJutaKm": 149.6, "periodeHari": 365.2, "periodeTahun": 1.0, "eksentrisitas": 0.017, "inkliniasiDerajat": 0.0 },
+      "putar": { "jam": 23.9, "arah": "prograd" },
+      "sumbuDerajat": 23.4,
+      "bulan": { "jumlah": 1, "catatan": "Bulan (Luna), per 13 November 2026" },
+      "cincin": false,
+      "warnaAksen": "#2271b3",
+      "data": [
+        { "label": "Diameter", "nilai": 12756, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 5.97, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 9.8, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": 23.9, "satuan": "jam (~1 hari)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 365.2, "satuan": "hari (1 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 149.6, "satuan": "juta km (1 AU)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": 15, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 23.4, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.017, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 0.0, "satuan": "derajat (referensi)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak", "kedalaman": "luar", "catatan": "5-70 km, silikat padat, tempat leman tektonik" },
+        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Sampai kedalaman ~2.900 km, silikat panas yang mengalir perlahan" },
+        { "nama": "Inti luar (cair)", "kedalaman": "dalam", "catatan": "~2.900-5.150 km, besi-nikel cair, sulfat suasana magnet" },
+        { "nama": "Inti dalam (padat)", "kedalaman": "pusat", "catatan": "Jari-jari ~1.220 km, besi-nikel padat, suhu ~5.500 °C" }
+      ],
+      "misi": [
+        { "nama": "Landsat 1", "tahun": 1972, "badan": "NASA / USGS (AS)" },
+        { "nama": "Stasiun Antarksa Internasional", "tahun": 1998, "badan": "NASA dan mitra internasional" },
+        { "nama": "ICESat-2", "tahun": 2018, "badan": "NASA (AS)" }
+      ]
+    },
+    {
+      "id": "mars",
+      "nama": "Mars",
+      "namaEn": "Mars",
+      "urutan": 4,
+      "tipe": "Planet padat merah",
+      "faktaRingkas": "Dua bulan kecil: Phobos dan Deimos.",
+      "tooltip": "Gunung api tertinggi: Olympus Mons ± 22 km",
+      "radiusKm": 3389.5,
+      "orbit": { "jarakJutaKm": 228.0, "periodeHari": 687, "periodeTahun": 1.88, "eksentrisitas": 0.094, "inkliniasiDerajat": 1.8 },
+      "putar": { "jam": 24.6, "arah": "prograd" },
+      "sumbuDerajat": 25.2,
+      "bulan": { "jumlah": 2, "catatan": "Phobos dan Deimos, per 13 November 2026" },
+      "cincin": false,
+      "warnaAksen": "#c1440e",
+      "data": [
+        { "label": "Diameter", "nilai": 6792, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 0.642, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 3.7, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": 24.6, "satuan": "jam (~1 hari)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 687, "satuan": "hari (~1,88 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 228.0, "satuan": "juta km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": -65, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 25.2, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.094, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 1.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak basaltik padat, berwarna merah karena besi teroksida" },
+        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Mantel silikat padat tanpa leman tektonik global aktif" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti besi-nikel, sebagian cair, radius sekitar setengah planet" }
+      ],
+      "misi": [
+        { "nama": "Mariner 4", "tahun": 1965, "badan": "NASA (AS)" },
+        { "nama": "Viking 1", "tahun": 1976, "badan": "NASA (AS)" },
+        { "nama": "Pathfinder", "tahun": 1997, "badan": "NASA (AS)" },
+        { "nama": "Curiosity", "tahun": 2012, "badan": "NASA (AS)" },
+        { "nama": "Perseverance", "tahun": 2021, "badan": "NASA (AS)" }
+      ]
+    },
+    {
+      "id": "jupiter",
+      "nama": "Jupiter",
+      "namaEn": "Jupiter",
+      "urutan": 5,
+      "tipe": "Raksasa gas",
+      "faktaRingkas": "Planet terbesar; 95 bulan tercatat per 13 November 2026.",
+      "tooltip": "Planet terbesar · massa ≈ 318 × Bumi",
+      "radiusKm": 69911,
+      "orbit": { "jarakJutaKm": 778.5, "periodeHari": 4331, "periodeTahun": 11.86, "eksentrisitas": 0.049, "inkliniasiDerajat": 1.3 },
+      "putar": { "jam": 9.9, "arah": "prograd" },
+      "sumbuDerajat": 3.1,
+      "bulan": { "jumlah": 95, "catatan": "Termasuk 4 bulan Galileo, per 13 November 2026" },
+      "cincin": false,
+      "warnaAksen": "#d8ca9b",
+      "data": [
+        { "label": "Diameter", "nilai": 142984, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 1898, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 23.1, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": 9.9, "satuan": "jam", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 4331, "satuan": "hari (~11,9 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 778.5, "satuan": "juta km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": -110, "satuan": "°C (rata-rata awan teratas)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 3.1, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jumlah bulan", "nilai": 95, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.049, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 1.3, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Awan luar", "kedalaman": "luar", "catatan": "Pita amoniak berwarna, zone dan belt berputar kecepatan berbeda" },
+        { "nama": "Bintik Merah Besar", "kedalaman": "atmosfer", "catatan": "Badai antisyklon raksasa yang sudah berabad-abad" },
+        { "nama": "Lapisan gas", "kedalaman": "dalam", "catatan": "Hidrogen dan helium menipis hingga cair di dalam" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat bersejarah, suhu ribuan derajat" }
+      ],
+      "misi": [
+        { "nama": "Pioneer 10", "tahun": 1973, "badan": "NASA (AS)" },
+        { "nama": "Voyager 1", "tahun": 1979, "badan": "NASA (AS)" },
+        { "nama": "Galileo", "tahun": 1995, "badan": "NASA (AS)" },
+        { "nama": "Juno", "tahun": 2016, "badan": "NASA (AS)" }
+      ]
+    },
+    {
+      "id": "saturnus",
+      "nama": "Saturnus",
+      "namaEn": "Saturn",
+      "urutan": 6,
+      "tipe": "Raksasa gas dengan cincin",
+      "faktaRingkas": "Cincin lebar ribuan km; 274 bulan tercatat per 13 November 2026.",
+      "tooltip": "Massa jenis 0,69 g/cm³, lebih ringan dari air",
+      "radiusKm": 58232,
+      "orbit": { "jarakJutaKm": 1432.0, "periodeHari": 10747, "periodeTahun": 29.42, "eksentrisitas": 0.052, "inkliniasiDerajat": 2.5 },
+      "putar": { "jam": 10.7, "arah": "prograd" },
+      "sumbuDerajat": 26.7,
+      "bulan": { "jumlah": 274, "catatan": "Per 13 November 2026" },
+      "cincin": true,
+      "warnaAksen": "#d2b48c",
+      "data": [
+        { "label": "Diameter", "nilai": 120536, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 568, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 9.0, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": 10.7, "satuan": "jam", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 10747, "satuan": "hari (~29,4 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 1432.0, "satuan": "juta km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": -140, "satuan": "°C (rata-rata awan teratas)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 26.7, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jumlah bulan", "nilai": 274, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Cincin", "nilai": null, "satuan": "Ya, es dan batuan, miring mengikuti sumbu planet", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.052, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 2.5, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Awan", "kedalaman": "luar", "catatan": "Awan ammonia kristal di teratas, di bawahnya awan ammonium hydrosulfide" },
+        { "nama": "Gas", "kedalaman": "dalam", "catatan": "Hidrogen bertekanan tinggi yang menjadi logam cair" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat batu dan es, dielilingi logam hidrogen cair" }
+      ],
+      "misi": [
+        { "nama": "Pioneer 11", "tahun": 1979, "badan": "NASA (AS)" },
+        { "nama": "Voyager 1", "tahun": 1980, "badan": "NASA (AS)" },
+        { "nama": "Cassini", "tahun": 2004, "badan": "NASA / ESA / ASI" }
+      ]
+    },
+    {
+      "id": "uranus",
+      "nama": "Uranus",
+      "namaEn": "Uranus",
+      "urutan": 7,
+      "tipe": "Raksasa es miring",
+      "faktaRingkas": "Sumbu miring 97,8° — berputar hampir mendatar.",
+      "tooltip": "Sumbu miring ≈ 98° · berputar menyamping",
+      "radiusKm": 25362,
+      "orbit": { "jarakJutaKm": 2867.0, "periodeHari": 30589, "periodeTahun": 83.75, "eksentrisitas": 0.047, "inkliniasiDerajat": 0.8 },
+      "putar": { "jam": -17.2, "arah": "retrograd (balik)" },
+      "sumbuDerajat": 97.8,
+      "bulan": { "jumlah": 28, "catatan": "Per 13 November 2026" },
+      "cincin": true,
+      "warnaAksen": "#bbe1e4",
+      "data": [
+        { "label": "Diameter", "nilai": 51118, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 86.8, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 8.7, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": -17.2, "satuan": "jam (retrograd)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 30589, "satuan": "hari (~83,8 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 2867.0, "satuan": "juta km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": -195, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 97.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jumlah bulan", "nilai": 28, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Cincin", "nilai": null, "satuan": "Ya, 13 cincin tipis hitam", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.047, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 0.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana menyerap merah, menjadikan Uranus biru kehijauan" },
+        { "nama": "Es", "kedalaman": "dalam", "catatan": "Lapisan es air, ammonia, dan metana di atas inti" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat bersejarah berukuran sekitar setengah radius planet" }
+      ],
+      "misi": [
+        { "nama": "Voyager 2", "tahun": 1986, "badan": "NASA (AS)" }
+      ]
+    },
+    {
+      "id": "neptunus",
+      "nama": "Neptunus",
+      "namaEn": "Neptune",
+      "urutan": 8,
+      "tipe": "Rakasa es teraujuk",
+      "faktaRingkas": "Triton berorbit berbalik; 16 bulan tercatat per 13 November 2026.",
+      "tooltip": "Angin ≈ 2.000 km/jam, terkencang di tata surya",
+      "radiusKm": 24622,
+      "orbit": { "jarakJutaKm": 4515.0, "periodeHari": 59800, "periodeTahun": 163.72, "eksentrisitas": 0.010, "inkliniasiDerajat": 1.8 },
+      "putar": { "jam": 16.1, "arah": "prograd" },
+      "sumbuDerajat": 28.3,
+      "bulan": { "jumlah": 16, "catatan": "Termasuk Triton, per 13 November 2026" },
+      "cincin": true,
+      "warnaAksen": "#6081ff",
+      "data": [
+        { "label": "Diameter", "nilai": 49528, "satuan": "km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Massa", "nilai": 102, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Gravitasi permukaan", "nilai": 11.0, "satuan": "m/s²", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode rotasi", "nilai": 16.1, "satuan": "jam", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Periode orbit", "nilai": 59800, "satuan": "hari (~163,7 tahun)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jarak dari Matahari", "nilai": 4515.0, "satuan": "juta km", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Temperatur permukaan", "nilai": -200, "satuan": "°C (rata-rata)", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Kemiringan sumbu", "nilai": 28.3, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Jumlah bulan", "nilai": 16, "satuan": "per 13 November 2026", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Cincin", "nilai": null, "satuan": "Ya, 5 cincin redup", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Eksentrisitas orbit", "nilai": 0.010, "satuan": "", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } },
+        { "label": "Inkliniasi orbit", "nilai": 1.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
+      ],
+      "struktur": [
+        { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana memberikan warna biru dharma yang mendalam" },
+        { "nama": "Es", "kedalaman": "dalam", "catatan": "Lapisan es volatil di atas inti bersejarah" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat bersejarah, suhu ribuan derajat Celsius" }
+      ],
+      "misi": [
+        { "nama": "Voyager 2", "tahun": 1989, "badan": "NASA (AS)" }
+      ]
+    }
+  ]
+}
