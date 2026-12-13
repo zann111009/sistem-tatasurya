@@ -6,7 +6,7 @@ varying vec2 vUv;
 varying vec3 vNormal;
 void main() {
   vUv = uv;
-  vNormal = normal;
+  vNormal = normalize(normalMatrix * normal); // ruang pandang, supaya tepi (limb) selalu menghadap kamera
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }
 `;
@@ -22,31 +22,47 @@ varying vec2 vUv;
 varying vec3 vNormal;
 
 float hash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx * 0.1031));
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
   p3 += dot(p3, p3.yzx + 33.33);
   return fract((p3.x + p3.y) * p3.z);
+}
+
+// value noise yang mulus (bukan white noise per piksel), jadi tidak menimbulkan pola moire
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
 float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.5;
-  mat2 rot = mat2(0.8, -0.6, 0.6, 0.8);
-  for (int i = 0; i < 5; i++) {
-    v += a * hash(p);
-    p = rot * p * 2.0;
+  for (int i = 0; i < 4; i++) {
+    v += a * vnoise(p);
+    p = p * 2.0 + vec2(17.0, 9.0);
     a *= 0.5;
   }
   return v;
 }
 
 void main() {
-  vec4 tex = uHasMap > 0.5 ? texture2D(uMap, vUv) : vec4(1.0, 0.45, 0.05, 1.0);
-  vec2 q = vUv * 3.0 + vec2(uTime * 0.04, uTime * 0.025);
-  float grain = fbm(q) * uGrain;
-  vec3 col = tex.rgb * uColor.rgb + grain * 0.5;
+  float mu = clamp(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0)), 0.0, 1.0); // 1 = tengah piringan, 0 = tepi
+  vec3 col;
+  if (uHasMap > 0.5) {
+    // dua lapis granulasi bergeser pelan, dicampur: permukaan tampak mendidih
+    vec3 t1 = texture2D(uMap, vUv + vec2(uTime * 0.0021, 0.0)).rgb;
+    vec3 t2 = texture2D(uMap, vUv * vec2(1.7, 1.7) + vec2(-uTime * 0.0013, uTime * 0.0007)).rgb;
+    col = mix(t1, t2, 0.35);
+    col *= 1.0 + (fbm(vUv * 6.0 + uTime * 0.03) - 0.5) * uGrain;
+  } else {
+    float grain = fbm(vUv * 3.0 + vec2(uTime * 0.04, uTime * 0.025)) * uGrain;
+    col = vec3(1.0, 0.45, 0.05) * uColor.rgb + grain * 0.5;
+  }
+  col *= mix(0.55, 1.0, pow(mu, 0.45)); // pelemahan tepi (limb darkening)
   col = pow(col, vec3(0.9));
-  float rim = 1.0 - dot(normalize(vNormal), normalize(vec3(0,0,1)));
-  col += pow(rim, 4.0) * uGlow * 0.6;
+  col += pow(1.0 - mu, 4.0) * uGlow * 0.6;
   gl_FragColor = vec4(col, 1.0);
 }
 `;

@@ -179,6 +179,7 @@ export class PlanetPage {
     // For d = 22, radius = 4.4
     const cameraDistance = isSun ? 28 : 22;
     const planetRadius = isSun ? 5.6 : 4.4;
+    this._radius = planetRadius;
 
     this.camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.camera.position.set(0, isSun ? 0 : 4, cameraDistance);
@@ -208,6 +209,9 @@ export class PlanetPage {
       this.sunObj = sun;
       this.sunMesh = sun.mesh;
       this.scene.add(sun.group);
+      loadTexture(import.meta.env.BASE_URL + "assets/textures/" + TEXTURE_FILES.matahari, "sun")
+        .then((m) => this.sunObj && m && this.sunObj.setTexture(m))
+        .catch(() => {});
     } else {
       this.planetObj = new PlanetMesh({
         id: this.id,
@@ -232,6 +236,7 @@ export class PlanetPage {
       const sunMat = new THREE.MeshBasicMaterial({ color: 0xffb84a });
       this.sunMesh = new THREE.Mesh(sunGeo, sunMat);
       this.sunMesh.position.set(-20, 8, -12);
+      this.sunMesh.visible = false; // hanya penanda arah cahaya; terlihat seperti noda setelah kamera mendekat
       this.scene.add(this.sunMesh);
 
       // Saturn rings (handled by PlanetMesh)
@@ -281,6 +286,7 @@ export class PlanetPage {
     if (map) {
       map.colorSpace = THREE.SRGBColorSpace;
       mesh.material.map = map;
+      mesh.material.color.set(0xffffff); // warna dasar (BASE_COLORS) dikalikan ke tekstur dan menutup detailnya
       mesh.material.needsUpdate = true;
     }
     if (planetData.id === "bumi" || planetData.id === "earth") {
@@ -325,13 +331,13 @@ export class PlanetPage {
     const box = document.getElementById("hero-canvas");
     if (!box || !this.camera) return;
     const rect = box.getBoundingClientRect();
-    if (this.id !== "matahari") {
-      // Jarak kamera dihitung agar diameter planet = 64% tinggi kotak hero (rancangan awal), bukan tetap 22.
+    {
+      // Jarak kamera dihitung agar diameter benda = 64% tinggi kotak hero (rancangan awal), bukan tetap.
       const fovTan = Math.tan((this.camera.fov * Math.PI) / 360);
       const target = Math.max(rect.height * 0.64, 120);
-      this._dist = (4.4 * window.innerHeight) / (target * fovTan);
+      this._dist = ((this._radius || 4.4) * window.innerHeight) / (target * fovTan);
       if (!this._orbited) {
-        this.camera.position.set(0, 4, this._dist);
+        this.camera.position.set(0, this.id === "matahari" ? 0 : 4, this._dist);
         this.camera.lookAt(0, 0, 0);
       }
     }
@@ -385,7 +391,7 @@ export class PlanetPage {
     let camX, camY, camZ;
 
     if (isSun) {
-      const zoom = 28 - t * 8;
+      const zoom = (this._dist || 28) * (1 - t * 0.28);
       camX = 0;
       camY = 0;
       camZ = zoom;
