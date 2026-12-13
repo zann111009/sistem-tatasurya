@@ -5,7 +5,8 @@ import { loadTexture } from "../planets/Textures.js";
 import { PlanetMesh } from "../planets/PlanetMesh.js";
 import { renderSources } from "../data/sources.js";
 import data from "../data/planets.json";
-import { BASE_COLORS, PLANET_IDS, PLANET_R } from "../core/layout.js";
+import { SunMesh } from "../planets/SunMesh.js";
+import { SUN_R, TEXTURE_FILES } from "../core/layout.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,8 +17,10 @@ function n(v) {
 const IDS = ["matahari", "merkurius", "venus", "bumi", "mars", "jupiter", "saturnus", "uranus", "neptunus"];
 
 export class PlanetPage {
-  constructor({ canvas, id, onBack }) {
+  constructor({ canvas, id, onBack, scene3d }) {
     this.canvas = canvas;
+    this.renderer = scene3d.renderer; // renderer bersama; jangan membuat renderer kedua pada canvas yang sama
+    this.sunObj = null;
     this.id = id;
     this.onBack = onBack;
     this.planetData = null;
@@ -192,16 +195,12 @@ export class PlanetPage {
     // Planet at (0,0,0) - use PlanetMesh class
     if (isSun) {
       // Sun uses its own shader material
-      const { SunMesh } = require("../planets/SunMesh.js");
-      const sun = new SunMesh({ visualRadius: planetRadius });
-      sun.setTexture(null);
+      const sun = new SunMesh();
+      sun.group.scale.setScalar(planetRadius / SUN_R); // SunMesh dibuat berjari-jari SUN_R (skala beranda)
+      this.sunObj = sun;
       this.sunMesh = sun.mesh;
-      this.scene.add(this.sunMesh);
+      this.scene.add(sun.group);
     } else {
-      const idx = PLANET_IDS.indexOf(this.id);
-      const baseRadius = PLANET_R[idx] || 4.4;
-      // Scale to hero radius
-      const scale = planetRadius / baseRadius;
       this.planetObj = new PlanetMesh({
         id: this.id,
         data: this.planetData,
@@ -210,7 +209,6 @@ export class PlanetPage {
         angle0: 0,
         orbitSpeed: 0,
       });
-      this.planetObj.group.scale.setScalar(scale);
       this.scene.add(this.planetObj.group);
       this.planetMesh = this.planetObj.mesh;
 
@@ -233,14 +231,14 @@ export class PlanetPage {
   }
 
   _buildStars() {
-    const count = 8000;
+    const count = 3500;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const size = new Float32Array(count);
     for (let i = 0; i < count; i++) {
       const r = 80 + Math.random() * 400;
       const theta = Math.random() * Math.PI * 2;
-      const phi = (Math.random() - 0.5) * Math.PI;
+      const phi = Math.acos(2 * Math.random() - 1); // sebaran merata di bola
       pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       pos[i * 3 + 2] = r * Math.cos(phi);
@@ -255,9 +253,9 @@ export class PlanetPage {
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     const mat = new THREE.PointsMaterial({
-      size: 1,
+      size: 1.5,
       vertexColors: true,
-      sizeAttenuation: true,
+      sizeAttenuation: false,
       transparent: true,
       opacity: 0.8,
       depthWrite: false,
@@ -267,7 +265,7 @@ export class PlanetPage {
 
   async _loadTexture(mesh, planetData) {
     const base = import.meta.env.BASE_URL + "assets/textures/";
-    const map = await loadTexture(base + planetData.id + ".jpg", planetData.id).catch(() => null);
+    const map = await loadTexture(base + (TEXTURE_FILES[planetData.id] || planetData.id + ".jpg"), planetData.id).catch(() => null);
     if (map) {
       map.colorSpace = THREE.SRGBColorSpace;
       mesh.material.map = map;
@@ -315,6 +313,7 @@ export class PlanetPage {
     const cy = rect.top + rect.height / 2;
     const innerW = window.innerWidth;
     const innerH = window.innerHeight;
+    this.camera.aspect = innerW / innerH;
     const offsetX = innerW / 2 - cx;
     const offsetY = innerH / 2 - cy;
     this.camera.setViewOffset(innerW, innerH, offsetX, offsetY, innerW, innerH);
@@ -342,7 +341,8 @@ export class PlanetPage {
         scrub: 0.4,
         onUpdate: (self) => {
           const t = self.progress;
-          document.getElementById("progres").style.transform = `scaleX(${t})`;
+          const bar = document.getElementById("progres");
+          if (bar) bar.style.transform = `scaleX(${t})`;
           this._orbitSequence(t);
         },
       })
@@ -351,10 +351,11 @@ export class PlanetPage {
 
   _orbitSequence(t) {
     const p = this.planetData;
+    if (!p) return;
+    const isSun = this.id === "matahari";
     const baseR = isSun ? 0 : 22;
     const angle = t * Math.PI * 2;
     let camX, camY, camZ;
-    const isSun = this.id === "matahari";
 
     if (isSun) {
       const zoom = 28 - t * 8;
@@ -408,6 +409,7 @@ export class PlanetPage {
   }
 
   tick(dt) {
+    if (this.sunObj) this.sunObj.tick(dt);
     const mesh = this.planetObj?.mesh;
     if (mesh) {
       mesh.rotation.y += dt * 0.02;
@@ -421,16 +423,8 @@ export class PlanetPage {
   }
 
   render() {
-    if (this.canvas && this.scene && this.camera) {
-      const renderer = this.canvas.renderer || (this.canvas._threeRenderer);
-      if (!renderer) {
-        // Create renderer on first render
-        this.canvas._threeRenderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true });
-        this.canvas._threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        this.canvas._threeRenderer.setSize(window.innerWidth, window.innerHeight);
-        this.canvas._threeRenderer.outputColorSpace = THREE.SRGBColorSpace;
-      }
-      this.canvas._threeRenderer.render(this.scene, this.camera);
+    if (this.renderer && this.scene && this.camera) {
+      this.renderer.render(this.scene, this.camera);
     }
   }
 

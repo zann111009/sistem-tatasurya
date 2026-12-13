@@ -30,6 +30,7 @@ export function frameCamera(camera) {
   camera.position.set(0, CAMERA_DIST * Math.sin(tilt), CAMERA_DIST * Math.cos(tilt));
   camera.up.set(0, 1, 0);
   camera.lookAt(0, 0, 0);
+  camera.zoom = 1;
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
   
@@ -49,8 +50,6 @@ export class Scene3D {
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.canvas.style.display = "block";
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight;
     this.renderer.setAnimationLoop(null);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
@@ -74,7 +73,8 @@ export class Scene3D {
 
     this.pageObjects = [];
 
-    window.addEventListener("resize", () => this.onResize());
+    this._onResize = () => this.onResize();
+    window.addEventListener("resize", this._onResize);
   }
 
   onResize() {
@@ -85,34 +85,38 @@ export class Scene3D {
   setSize(w, h) {
     frameCamera(this.camera);
     this.renderer.setSize(w, h);
-    this.canvas.width = w;
-    this.canvas.height = h;
   }
 
   buildStars() {
-    const count = 1200;
+    const count = 700;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const size = new Float32Array(count);
+    // Bintang disebar pada bidang tegak lurus arah pandang kamera, di belakang tata surya,
+    // sehingga tersebar merata di layar (bukan menumpuk di tengah).
+    const t = (TILT_DEG * Math.PI) / 180;
+    const right = new THREE.Vector3(1, 0, 0);
+    const up = new THREE.Vector3(0, Math.cos(t), -Math.sin(t));
+    const back = new THREE.Vector3(0, -Math.sin(t), -Math.cos(t));
+    const p = new THREE.Vector3();
     for (let i = 0; i < count; i++) {
-      const r = 2500 + Math.random() * 1500;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = (Math.random() - 0.5) * Math.PI;
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pos[i * 3 + 2] = r * Math.cos(phi);
+      const x = (Math.random() - 0.5) * 3200;
+      const y = (Math.random() - 0.5) * 2000;
+      const d = 1500 + Math.random() * 500;
+      p.set(0, 0, 0).addScaledVector(right, x).addScaledVector(up, y).addScaledVector(back, d);
+      pos[i * 3] = p.x;
+      pos[i * 3 + 1] = p.y;
+      pos[i * 3 + 2] = p.z;
       const m = Math.random();
-      const bright = m < 0.05 ? 1 : m < 0.15 ? 0.8 : 0.55;
+      const bright = m < 0.05 ? 1 : m < 0.15 ? 0.8 : 0.5;
       col[i * 3] = bright;
       col[i * 3 + 1] = bright;
       col[i * 3 + 2] = bright;
-      size[i] = m < 0.05 ? 1.6 : m < 0.15 ? 1.2 : 1.0;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     const mat = new THREE.PointsMaterial({
-      size: 1,
+      size: 1.4,
       vertexColors: true,
       sizeAttenuation: false,
       transparent: true,
@@ -144,20 +148,6 @@ export class Scene3D {
     this.camera.updateProjectionMatrix();
   }
 
-  onResize() {
-    this._updateCamera();
-    this.camera.updateProjectionMatrix();
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
-  }
-
-  setSize(w, h) {
-    this._updateCamera();
-    this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h);
-    this.canvas.width = w;
-    this.canvas.height = h;
-  }
-
   render() {
     this.renderer.render(this.scene, this.camera);
   }
@@ -185,6 +175,6 @@ export class Scene3D {
     this.stars.geometry.dispose();
     this.stars.material.dispose();
     this.renderer.dispose();
-    window.removeEventListener("resize", () => this.onResize());
+    window.removeEventListener("resize", this._onResize);
   }
 }

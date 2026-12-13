@@ -86,6 +86,9 @@ const PROC = {
   neptunus: { map: ["#3a5a8a", "#5a7aa0"] },
   stars: { map: ["#06080c", "#ffffff"] },
 };
+PROC.matahari = PROC.sun;
+PROC.merkurius = PROC.mercury;
+PROC.bumi = PROC.earth;
 
 export async function loadTexture(url, kind) {
   if (cache.has(url)) return cache.get(url);

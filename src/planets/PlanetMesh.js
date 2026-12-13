@@ -32,7 +32,7 @@ void main() {
 `;
 
 export class PlanetMesh {
-  constructor({ id, data, radius, orbitR = 0, angle0 = 0, orbitSpeed = 0 }) {
+  constructor({ id, data, radius, orbitR, angle0, orbitSpeed }) {
     this.id = id;
     this.group = new THREE.Group();
     this.data = data;
@@ -46,7 +46,7 @@ export class PlanetMesh {
 
     // orbit position
     const oR = orbitR ?? getOrbitRadius(id);
-    const a0 = angle0 ?? getAngle0(id);
+    const a0 = angle0 ?? (getAngle0(id) * Math.PI) / 180; // layout.js menyimpan derajat
     this.orbitR = oR;
     this.angle0 = a0;
     this.group.position.x = Math.cos(a0) * oR;
@@ -54,8 +54,9 @@ export class PlanetMesh {
 
     // orbit speed: 1 Earth year = EARTH_YEAR_SEC seconds
     this.orbitSpeed = orbitSpeed ?? ((2 * Math.PI / EARTH_YEAR_SEC) * (365.26 / getPeriodDays(id)));
-    this.rotationSpeed = data.putar.jam ? 1 / Math.abs(data.putar.jam) : 0;
-    this.rotationRetrograde = data.putar.jam && data.putar.jam < 0;
+    const jam = data?.putar?.jam;
+    this.rotationSpeed = jam ? 1 / Math.abs(jam) : 0;
+    this.rotationRetrograde = !!jam && jam < 0;
 
     // atmosfer Fresnel tipis - radius 1.03x
     const atGeo = new THREE.SphereGeometry(r * 1.03, 64, 64);
@@ -76,7 +77,8 @@ export class PlanetMesh {
 
     // cincin Saturnus
     if (id === "saturnus") {
-      const ringGeo = new THREE.RingGeometry(SATURN_RING.inner, SATURN_RING.outer, 128);
+      const k = r / getPlanetRadius(id); // cincin ikut skala planet (beranda: k = 1)
+      const ringGeo = new THREE.RingGeometry(SATURN_RING.inner * k, SATURN_RING.outer * k, 128);
       const ringMat = new THREE.MeshBasicMaterial({
         color: SATURN_RING.color,
         transparent: true,

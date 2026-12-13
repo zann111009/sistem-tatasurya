@@ -36,6 +36,18 @@ export const CORONA_R = 96;
 export const CORONA_COLOR = 0xffb347;
 export const CORONA_ALPHA = 0.34;
 
+export const TEXTURE_FILES = {
+  matahari: "sun.jpg",
+  merkurius: "mercury.jpg",
+  venus: "venus_surface.jpg",
+  bumi: "earth_daymap.jpg",
+  mars: "mars.jpg",
+  jupiter: "jupiter.jpg",
+  saturnus: "saturn.jpg",
+  uranus: "uranus.jpg",
+  neptunus: "neptune.jpg",
+};
+
 export const ORBIT_COLOR = 0xece6da;
 export const ORBIT_OPACITY = 0.17;
 export const ORBIT_SEGMENTS = 256;

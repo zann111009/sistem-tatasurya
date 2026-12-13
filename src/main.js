@@ -7,9 +7,15 @@ import { Home } from "./pages/home.js";
 import { PlanetPage } from "./pages/planetPage.js";
 import data from "./data/planets.json";
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function tampilkanError(pesan) {
+  if (document.getElementById("err-overlay")) return;
   const el = document.createElement("pre");
+  el.id = "err-overlay";
   el.style.cssText =
     "position:fixed;inset:0;z-index:9999;margin:0;padding:24px;background:#05070d;color:#ff6b6b;font:14px/1.5 monospace;white-space:pre-wrap;overflow:auto";
   el.textContent = pesan;
@@ -78,7 +84,13 @@ export class App {
     console.error(err);
   }
 
-  async _go(hash) {
+  _go(hash) {
+    const rid = hash.replace("#/", "").toLowerCase();
+    const wanted = rid === "" ? "#/beranda" : rid === "beranda" || IDS.includes(rid) ? "#/" + rid : "#/beranda";
+    if (wanted !== hash) {
+      location.hash = wanted; // memicu hashchange dengan hash yang benar
+      return;
+    }
     if (this._route === hash) return;
     const oldHash = this._route || "(none)";
     console.log("[route] destroy " + oldHash);
@@ -95,30 +107,21 @@ export class App {
     this.scene3d.resetShared();
 
     this._route = hash;
-    const id = hash.replace("#/", "").toLowerCase();
-
-    let target;
-    if (id === "beranda" || id === "") {
-      target = "#/beranda";
-    } else if (IDS.includes(id)) {
-      target = "#/" + id;
-    } else {
-      target = "#/beranda";
-    }
-    if (target !== hash) {
-      location.hash = target;
-    }
+    const id = rid;
+    const target = wanted;
 
     try {
       window.scrollTo(0, 0);
       if (target === "#/beranda") {
         this.lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+        this.lenis.on("scroll", ScrollTrigger.update);
         this.page = new Home({ scene3d: this.scene3d, canvas: this.canvas, onGoTo: (i) => { location.hash = "#/" + i; } });
         this._isHome = true;
       } else {
         document.body.style.overflow = "";
         this.lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
-        this.page = new PlanetPage({ canvas: this.canvas, id, onBack: (t) => { location.hash = t ? "#/" + t : "#/beranda"; } });
+        this.lenis.on("scroll", ScrollTrigger.update);
+        this.page = new PlanetPage({ canvas: this.canvas, scene3d: this.scene3d, id, onBack: (t) => { location.hash = t ? "#/" + t : "#/beranda"; } });
         this._isHome = false;
       }
       console.log("[route] canvas count=" + document.querySelectorAll("canvas").length);
@@ -132,10 +135,7 @@ export class App {
     let last = performance.now();
     const tick = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05);
-      if (this.lenis) {
-        this.lenis.raf(now);
-        window.ScrollTrigger?.update();
-      }
+      if (this.lenis) this.lenis.raf(now);
       if (this.page && this.page.tick) this.page.tick(dt);
       if (this._isHome) {
         this.scene3d.tickPageObjects(dt);

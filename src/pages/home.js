@@ -6,7 +6,7 @@ import { SunMesh } from "../planets/SunMesh.js";
 import { OrbitLine } from "../core/Orbits.js";
 import { loadTexture } from "../planets/Textures.js";
 import data from "../data/planets.json";
-import { ORBIT_R, PLANET_IDS, SUN_R } from "../core/layout.js";
+import { ORBIT_R, PLANET_IDS, SUN_R, TEXTURE_FILES } from "../core/layout.js";
 import { frameCamera } from "../core/Scene.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -189,11 +189,12 @@ export class Home {
       this._loadTextures(pm, p);
       this._makeLabel(p);
     });
+    this._makeLabel({ id: "matahari", nama: "Matahari" });
   }
 
   async _loadTextures(pm, p) {
     const base = import.meta.env.BASE_URL + "assets/textures/";
-    const map = await loadTexture(base + p.id + ".jpg", p.id).catch(() => null);
+    const map = await loadTexture(base + (TEXTURE_FILES[p.id] || p.id + ".jpg"), p.id).catch(() => null);
     pm.setTexture(map);
   }
 
@@ -278,8 +279,8 @@ export class Home {
       const v = target.group.position.clone().project(this.scene3d.camera);
       const x = ((v.x + 1) / 2) * window.innerWidth;
       const y = ((1 - v.y) / 2) * window.innerHeight;
-      const r = this._getHitRadius(target.mesh);
-      const screenR = (r / (window.innerWidth / 2)) * window.innerWidth;
+      const worldR = target.mesh.geometry.parameters.radius * (this._hoverScale.get(target.id) || 1);
+      const screenR = this._screenRadius(target.group.position, worldR);
       this._showTooltip(x, y - screenR - 14, tooltipText);
       this._hoverTarget = target;
     } else {
@@ -318,13 +319,22 @@ export class Home {
     }
     const targetCamPos = targetPos.clone().add(offset);
 
-    gsap.to(this.scene3d.camera.position, {
+    if (this._flying) return;
+    this._flying = true;
+    const cam = this.scene3d.camera;
+    gsap.to(cam, {
+      duration: 0.9,
+      ease: "power2.inOut",
+      zoom: 3,
+      onUpdate: () => cam.updateProjectionMatrix(),
+    });
+    gsap.to(cam.position, {
       duration: 0.9,
       ease: "power2.inOut",
       x: targetCamPos.x,
       y: targetCamPos.y,
       z: targetCamPos.z,
-      onUpdate: () => this.scene3d.camera.lookAt(targetPos),
+      onUpdate: () => cam.lookAt(targetPos),
       onComplete: () => this.onGoTo(targetId),
     });
   }
@@ -349,45 +359,48 @@ export class Home {
   }
 
   tick(dt) {
-    if (this.paused) return;
-    const s = this.speed;
-    this.sun.tick(dt);
-    this.planets.forEach((pm) => {
-      pm.tick(dt, s);
-      this._projectLabel(pm);
-    });
+    if (!this.paused) {
+      this.sun.tick(dt);
+      this.planets.forEach((pm) => pm.tick(dt, this.speed));
+    }
     this._layoutLabels();
   }
 
-  _projectLabel(pm) {
-    const p = PLANET_BY_ID[pm.id];
-    const el = this.labels[pm.id];
-    if (!el) return;
+  // jari-jari objek di layar (piksel), dari proyeksi tepi kanan bola
+  _screenRadius(center, R) {
     const { camera } = this.scene3d;
-    camera.updateMatrixWorld(true);
-    const center = pm.group.position.clone();
-    const v = center.clone().project(camera);
-    const x = ((v.x + 1) / 2) * window.innerWidth;
-    const y = ((1 - v.y) / 2) * window.innerHeight;
-    const visible = v.z < 1 && v.z > -1 && this.showLabels;
-    
-    const R = pm.mesh.geometry.parameters.radius;
-    const rightDir = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).normalize();
-    const edgePoint = center.clone().add(rightDir.clone().multiplyScalar(R));
-    const vEdge = edgePoint.clone().project(camera);
-    const edgeX = ((vEdge.x + 1) / 2) * window.innerWidth;
-    const screenR = Math.abs(edgeX - x);
-    
-    pm._labelBox = { x, y: y + screenR + 17, visible, el, p };
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+    const a = center.clone().project(camera);
+    const b = center.clone().addScaledVector(right, R).project(camera);
+    return Math.abs(((b.x - a.x) / 2) * window.innerWidth);
   }
 
   _layoutLabels() {
-    const boxes = Object.values(this.labels)
-      .map((el) => {
-        const pm = this.planets.find((x) => this.labels[x.id] === el);
-        return pm ? pm._labelBox : null;
-      })
-      .filter((b) => b && b.visible);
+    const { camera } = this.scene3d;
+    camera.updateMatrixWorld(true);
+    const items = [
+      { id: "matahari", pos: this.sun.group.position, R: SUN_R },
+      ...this.planets.map((pm) => ({
+        id: pm.id,
+        pos: pm.group.position,
+        R: pm.mesh.geometry.parameters.radius * pm.mesh.scale.x,
+      })),
+    ];
+    const boxes = [];
+    for (const it of items) {
+      const el = this.labels[it.id];
+      if (!el) continue;
+      const v = it.pos.clone().project(camera);
+      const visible = this.showLabels && v.z > -1 && v.z < 1;
+      if (!visible) {
+        el.style.display = "none";
+        continue;
+      }
+      const x = ((v.x + 1) / 2) * window.innerWidth;
+      const y = ((1 - v.y) / 2) * window.innerHeight;
+      boxes.push({ el, x, y: y + this._screenRadius(it.pos, it.R) + 17 });
+    }
+    // dorong label yang terlalu berdekatan
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
         const a = boxes[i];
@@ -395,31 +408,21 @@ export class Home {
         const dx = a.x - b.x;
         const dy = a.y - b.y;
         const dist = Math.hypot(dx, dy);
-        const min = 70;
+        const min = 60;
         if (dist < min && dist > 0) {
           const push = (min - dist) / 2;
-          const nx = dx / dist;
-          const ny = dy / dist;
-          a.x += nx * push;
-          a.y += ny * push;
-          b.x -= nx * push;
-          b.y -= ny * push;
+          a.x += (dx / dist) * push;
+          a.y += (dy / dist) * push;
+          b.x -= (dx / dist) * push;
+          b.y -= (dy / dist) * push;
         }
       }
     }
     for (const b of boxes) {
-      if (!b.visible) continue;
       b.el.style.display = "";
       b.el.style.left = b.x + "px";
       b.el.style.top = b.y + "px";
-      b.el.style.transform = "translate(-50%, -50%)";
-      b.el.style.opacity = "1";
     }
-    this.planets.forEach((pm) => {
-      if (!pm._labelBox || !pm._labelBox.visible) {
-        pm._labelBox.el.style.display = "none";
-      }
-    });
   }
 
   dispose() {
