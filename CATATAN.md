@@ -18,6 +18,30 @@ Pluto sengaja tidak dimasukkan (planet kerdil, IAU 2006).
 - **Halaman Bumi:** bola terbelah mengikuti scroll (`src/pages/earth/EarthCutaway.js`). Ketebalan kerak digambar ±8x
   lebih tebal; batas mantel, inti luar, dan inti dalam sesuai skala. Angka di `lapisan` (planets.json) masih
   `"verified": false` dan perlu dicocokkan ke USGS.
-- **Halaman planet lain:** jarak kamera kini mengikuti ukuran kotak hero (sebelumnya planet menimpa teks); cincin
-  Saturnus bertekstur. Animasi khusus planet lain (pita awan Jupiter bergerak, dsb.) belum dikerjakan.
-- Perbaikan teks data: "leman" -> "lempeng", "Antarksa" -> "Antariksa", "Inkliniasi" -> "Inklinasi".
+- **Matahari dan 7 planet lain** memakai tahap yang sama dengan Bumi (`src/pages/stage/BodyCutaway.js`): sumbu miring
+  sesuai data lalu meluruskan diri, bola terbelah mengikuti scroll, bidang potong berlapis, label dan garis penunjuk.
+  Ketebalan lapisan adalah **skema ilustratif** (catatan skalanya tertulis di tiap halaman); angka yang sungguhan dari
+  data: inti Merkurius ±85%, inti Mars dan Uranus ±setengah radius, zona Matahari (0,7 / 0,25 R). Pengaturan tiap benda
+  ada di `BODY_CONFIG`. Cincin Saturnus memudar saat bola terbelah.
+- Perbaikan teks data (planets.json): "leman" -> "lempeng", "Antarksa" -> "Antariksa", "Inkliniasi" -> "Inklinasi", serta
+  beberapa kalimat struktur Matahari, Merkurius, Venus, Jupiter, Saturnus, Uranus, Neptunus yang salah kata
+  ("plasna", "radiasi radiasi", "bersejarah" -> "berbatu", "biru dharma", dst).
+
+## Pembaruan 17 Desember 2026 — Katalog objek tata surya
+
+Halaman baru **`#/katalog`** (daftar) dan **`#/katalog/<id>`** (detail) memuat 28 objek di luar Matahari dan 8 planet. **Beranda (`home.js`) tidak diubah pada tahap ini.**
+
+- 5 planet kerdil: Ceres, Pluto, Haumea, Makemake, Eris
+- 16 bulan: Bulan, Phobos, Deimos, Io, Europa, Ganymede, Callisto, Titan, Enceladus, Mimas, Rhea, Iapetus, Miranda, Titania, Triton, Charon
+- 3 wilayah: Sabuk asteroid, Sabuk Kuiper, Awan Oort (visual skematis berupa titik-titik, bukan model nyata)
+- 4 benda kecil: Vesta, Bennu, Komet Halley, 67P/Churyumov-Gerasimenko
+
+File baru: `src/data/katalog.json`, `src/pages/katalogPage.js`, `src/pages/objectPage.js`, `src/pages/katalog/shared.js`, `tools/gen_textures_katalog.py` (24 tekstur `public/assets/textures/kat_*.jpg`, 1024x512). Perubahan di file lama: `main.js` (rute), `planetPage.js` (tombol "Katalog" dan tautan bulan), `design.css` (blok Katalog di akhir berkas).
+
+Penting untuk dibaca:
+- **Tekstur prosedural**, bukan foto NASA: hanya mewakili warna/pola umum. Bentuk benda tak beraturan (Phobos, Deimos, Bennu, Halley, 67P) adalah perkiraan; Haumea digambar elipsoid dengan perbandingan sumbu perkiraan (1 : 0,73 : 0,49); sumbu ketiga Halley diasumsikan; 67P disederhanakan (aslinya dua cuping).
+- **Data kosong disengaja**: nilai yang tidak bisa diverifikasi dari sumber resmi (massa Haumea/Makemake/Eris, gravitasi Ceres, rotasi Phobos/Deimos, dll.) tidak ditampilkan. Beberapa nilai turunan (massa Ceres dari GM, gravitasi/kecepatan lepas bulan dari GM) dijelaskan di bagian "Catatan data & verifikasi" tiap halaman.
+- Status misi diperiksa 15 Desember 2026 (mis. Artemis II sudah terbang April 2026; MMX masih dalam perjalanan; Europa Clipper dan JUICE belum tiba). Cek ulang bila dipakai lama setelah itu.
+- Awan Oort hipotetis (belum teramati); batas jaraknya bervariasi antar sumber.
+- Tekstur dibuat ulang dengan `python3 tools/gen_textures_katalog.py [nama]` (butuh numpy dan Pillow).
+- Belum ada tautan ke Katalog di beranda (sesuai permintaan "jangan usik beranda"). Bila Anda mengizinkan, cukup tambahkan satu tombol kecil; sampai saat itu Katalog dibuka dari tombol "Katalog" di tiap halaman planet atau lewat alamat `#/katalog`.

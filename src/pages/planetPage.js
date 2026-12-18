@@ -5,9 +5,11 @@ import { loadTexture, loadImageTexture } from "../planets/Textures.js";
 import { PlanetMesh } from "../planets/PlanetMesh.js";
 import { renderSources } from "../data/sources.js";
 import data from "../data/planets.json";
+import { OBJEK as KATALOG } from "./katalog/shared.js";
 import { SunMesh } from "../planets/SunMesh.js";
 import { SUN_R, TEXTURE_FILES, RING_TEXTURE } from "../core/layout.js";
 import { EarthCutaway, earthStageHtml } from "./earth/EarthCutaway.js";
+import { BodyCutaway, BODY_CONFIG, bodyStageHtml } from "./stage/BodyCutaway.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,7 +69,7 @@ export class PlanetPage {
     // Hero
     let heroHtml = "";
     try {
-      if (this.id === "bumi") throw new Error("earth-stage"); // Bumi memakai tahap sendiri (lihat setelah blok ini)
+      if (this.id === "bumi") throw new Error("stage-stage"); // Bumi memakai tahap sendiri (lihat setelah blok ini)
       const ring = src.cincin ? '<p class="catatan">Sistem cincin: tertera pada lembar data di bawah.</p>' : "";
       const bulanHtml = src.bulan?.jumlah
         ? `<p class="catatan">Bulan: ${src.bulan.jumlah} — ${src.bulan.catatan}</p>`
@@ -87,6 +89,7 @@ export class PlanetPage {
       heroHtml = `<section class="hero h-hero"><div class="canvas-wrap" id="hero-canvas"></div></section>`;
     }
     if (this.id === "bumi") heroHtml = earthStageHtml(src);
+    else if (BODY_CONFIG[this.id]) heroHtml = bodyStageHtml(this.id, src); // Matahari dan 7 planet lain: tahap yang sama dengan Bumi
 
     // Data fisik
     let rows = "";
@@ -129,6 +132,10 @@ export class PlanetPage {
         satelitHtml = "";
       }
     }
+    const kid = KATALOG.filter((x) => x.induk === this.id && x.kategori === "bulan");
+    if (kid.length) {
+      satelitHtml += `<p class="catatan">Bulan yang punya halaman di Katalog:</p><div class="kat-chips">${kid.map((x) => `<a class="kat-chip" href="#/katalog/${x.id}">${x.nama}</a>`).join("")}</div>`;
+    }
     const satelitSection = renderSection("Satelit / cincin", satelitHtml ? `<div id="satelit-box">${satelitHtml}</div>` : "", satelitHtml);
 
     // Misi
@@ -156,6 +163,7 @@ export class PlanetPage {
 <nav class="nav-bawah">
   <button class="tombol-nav" id="btn-back">← Tata Surya</button>
   <div>
+    <button class="tombol-nav" id="btn-katalog">Katalog</button>
     ${prev ? `<button class="tombol-nav" id="btn-prev">← ${data.planets.find((p) => p.id === prev)?.nama}</button>` : ""}
     ${next ? `<button class="tombol-nav" id="btn-next">${data.planets.find((p) => p.id === next)?.nama} →</button>` : ""}
   </div>
@@ -201,6 +209,9 @@ export class PlanetPage {
     if (this.id === "bumi") {
       this.earth = new EarthCutaway({ scene: this.scene, renderer: this.renderer, camera: this.camera, radius: planetRadius });
       this.earth.setSunDirection(dirLight.position);
+      this.earth.load(import.meta.env.BASE_URL + "assets/textures/");
+    } else if (BODY_CONFIG[this.id]) {
+      this.earth = new BodyCutaway({ id: this.id, src: this.planetData, scene: this.scene, renderer: this.renderer, camera: this.camera, radius: planetRadius });
       this.earth.load(import.meta.env.BASE_URL + "assets/textures/");
     } else if (isSun) {
       // Sun uses its own shader material
@@ -306,6 +317,7 @@ export class PlanetPage {
       if (el) el.onclick = fn;
     };
     b("btn-back", () => this.onBack());
+    b("btn-katalog", () => this.onBack("katalog"));
     b("btn-prev", () => {
       const i = IDS.indexOf(this.id);
       if (i > 0) this.onBack(IDS[i - 1]);
@@ -382,6 +394,7 @@ export class PlanetPage {
   }
 
   _orbitSequence(t) {
+    if (this.earth) return; // tahap bola terbelah mengatur kamera sendiri
     const p = this.planetData;
     if (!p) return;
     const isSun = this.id === "matahari";
@@ -458,7 +471,7 @@ export class PlanetPage {
 
   // Progres tahap Bumi (0..1) dari posisi scroll bingkai lengket; kamera dan label disusun ulang tiap frame.
   _tickEarth(dt) {
-    const stage = document.getElementById("earth-stage");
+    const stage = document.getElementById("stage-stage");
     if (!stage) return;
     const rect = stage.getBoundingClientRect();
     const span = Math.max(1, rect.height - window.innerHeight);

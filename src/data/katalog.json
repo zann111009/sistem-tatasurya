@@ -1,0 +1,3606 @@
+{
+ "meta": {
+  "catatan": "Data dikumpulkan dari halaman NASA Science, NASA NSSDCA, dan JPL (lihat sumber pada tiap objek). Nilai yang tidak dapat diverifikasi sengaja dikosongkan, bukan diperkirakan.",
+  "tanggalRiset": "15 Desember 2026"
+ },
+ "objek": [
+  {
+   "id": "ceres",
+   "nama": "Ceres",
+   "kategori": "planet-kerdil",
+   "induk": "matahari",
+   "tipe": "Planet kerdil di sabuk asteroid",
+   "faktaRingkas": "Ceres adalah benda terbesar di sabuk asteroid dan satu-satunya planet kerdil di antara Mars dan Jupiter.",
+   "tooltip": "Planet kerdil terbesar di sabuk asteroid",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    0.925
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#9a9a94",
+   "tekstur": "kat_ceres.jpg",
+   "tampilan": "Permukaan kelabu penuh kawah kecil dan muda, dengan endapan garam terang (terutama magnesium sulfat) dan kawah yang sebagian dasarnya terus gelap.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Diameter rata-rata",
+     "nilai": 939.4,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Ceres",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres&phys-par=1"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 9.38,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Ceres",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres&phys-par=1"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 9.07,
+     "satuan": "jam",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Ceres",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres&phys-par=1"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 4.6,
+     "satuan": "tahun Bumi",
+     "sumber": {
+      "nama": "NASA Science - Ceres",
+      "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+     }
+    },
+    {
+     "label": "Jarak rata-rata dari Matahari",
+     "nilai": 413,
+     "satuan": "juta km",
+     "sumber": {
+      "nama": "NASA Science - Ceres",
+      "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+     }
+    },
+    {
+     "label": "Eksentrisitas orbit",
+     "nilai": 0.0797,
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Ceres",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres&phys-par=1"
+     }
+    },
+    {
+     "label": "Inklinasi orbit",
+     "nilai": 10.6,
+     "satuan": "derajat",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Ceres",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres&phys-par=1"
+     }
+    },
+    {
+     "label": "Jumlah bulan",
+     "nilai": 0,
+     "satuan": "(per Des 2026, menurut NASA)",
+     "sumber": {
+      "nama": "NASA Science - Ceres",
+      "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+     }
+    }
+   ],
+   "fakta": [
+    "Ceres menyumbang sekitar 25% dari seluruh massa sabuk asteroid.",
+    "Ceres ditemukan pada 1801 sebagai anggota pertama sabuk asteroid dan digolongkan sebagai planet kerdil pada 2006.",
+    "Kerak Ceres berbatu dan berdebu dengan banyak garam, dan diperkirakan mengandung air hingga sekitar 25%.",
+    "Beberapa kawah punya perangkap dingin permanen yang mungkin menyimpan es air."
+   ],
+   "misi": [
+    {
+     "nama": "Dawn",
+     "tahun": 2015,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1801,
+    "oleh": "Giuseppe Piazzi"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science - Ceres",
+     "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+    },
+    {
+     "nama": "JPL Small-Body Database - Ceres",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres&phys-par=1"
+    }
+   ],
+   "catatanVerifikasi": "Massa dihitung dari GM JPL (62,6284 km3/s2) dibagi konstanta gravitasi G=6,6743e-11; bukan angka langsung dari halaman. Gravitasi permukaan dan temperatur null (tidak ada di halaman yang dibuka). Diameter dan radii dari JPL (extent 964,4x964,2x891,8 km); NASA menyebut radius 476 km. Periode rotasi JPL (sinodis). Jarak 2,8 SA = 413 juta km."
+  },
+  {
+   "id": "pluto",
+   "nama": "Pluto",
+   "kategori": "planet-kerdil",
+   "induk": "matahari",
+   "tipe": "Planet kerdil di Sabuk Kuiper",
+   "faktaRingkas": "Pluto punya lima bulan dan dikunjungi New Horizons pada 2015, dengan gunung es dan dataran nitrogen beku.",
+   "tooltip": "Planet kerdil berhati es, dikunjungi New Horizons",
+   "bentuk": "bola",
+   "radiiRel": null,
+   "catatanBentuk": "",
+   "warnaAksen": "#c9a98a",
+   "tekstur": "kat_pluto.jpg",
+   "tampilan": "Permukaan beragam: dataran nitrogen beku yang mulus tanpa kawah, pegunungan es air, lembah, kawah, dan glasier, dengan warna krem hingga cokelat kemerahan.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Diameter rata-rata",
+     "nilai": 2376,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 1.303,
+     "satuan": "x 10^22 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.62,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 153.28,
+     "satuan": "jam (retrograd)",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 248,
+     "satuan": "tahun Bumi",
+     "sumber": {
+      "nama": "NASA Science - Pluto",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+     }
+    },
+    {
+     "label": "Jarak rata-rata dari Matahari",
+     "nilai": 5900,
+     "satuan": "juta km",
+     "sumber": {
+      "nama": "NASA Science - Pluto",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -232,
+     "satuan": "C (rata-rata)",
+     "sumber": {
+      "nama": "NASA Science - Pluto",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+     }
+    },
+    {
+     "label": "Eksentrisitas orbit",
+     "nilai": 0.2444,
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Inklinasi orbit",
+     "nilai": 17.16,
+     "satuan": "derajat",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Jumlah bulan",
+     "nilai": 5,
+     "satuan": "(Charon, Styx, Nix, Kerberos, Hydra; per Des 2026)",
+     "sumber": {
+      "nama": "NASA Science - Pluto",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+     }
+    }
+   ],
+   "fakta": [
+    "Pluto berputar retrograd dan sumbunya miring sekitar 57 derajat dari bidang orbitnya.",
+    "Orbitnya berkisar sekitar 30 hingga 49,3 SA dari Matahari.",
+    "Gunung tertingginya sekitar 2 sampai 3 km dan lembahnya mencapai sekitar 600 km.",
+    "Charon berukuran sekitar setengah Pluto."
+   ],
+   "misi": [
+    {
+     "nama": "New Horizons",
+     "tahun": 2015,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1930,
+    "oleh": "Observatorium Lowell (nama penemu tidak tercantum di halaman yang dibuka)"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science - Pluto",
+     "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+    },
+    {
+     "nama": "NASA NSSDCA Pluto Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+    },
+    {
+     "nama": "JPL Small-Body Database - Pluto",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=134340&phys-par=1"
+    }
+   ],
+   "catatanVerifikasi": "Diameter NSSDCA 2.376 km (NASA Science: 2.377 km ekuatorial). Eksentrisitas NSSDCA 0,2444 vs JPL 0,252 (beda epoch). Nama penemu Clyde Tombaugh tidak ada di halaman yang dibuka sehingga tidak dicantumkan. radiiKm null (tidak diverifikasi)."
+  },
+  {
+   "id": "haumea",
+   "nama": "Haumea",
+   "kategori": "planet-kerdil",
+   "induk": "matahari",
+   "tipe": "Planet kerdil di Sabuk Kuiper",
+   "faktaRingkas": "Haumea berbentuk seperti bola rugbi karena berputar sangat cepat, dan punya cincin serta dua bulan.",
+   "tooltip": "Planet kerdil lonjong dengan cincin",
+   "bentuk": "elipsoid",
+   "radiiRel": [
+    1.0,
+    0.73,
+    0.49
+   ],
+   "catatanBentuk": "Bentuk digambar sebagai elipsoid perkiraan (Haumea berputar sangat cepat sehingga lonjong); perbandingan sumbu tidak diambil dari halaman sumber.",
+   "warnaAksen": "#d8dde6",
+   "tekstur": "kat_haumea.jpg",
+   "tampilan": "Bentuk lonjong seperti bola rugbi, tertutup lapisan es di atas inti berbatu; sangat sedikit yang diketahui tentang detail permukaannya.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Periode rotasi",
+     "nilai": 3.9,
+     "satuan": "jam",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Haumea",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136108&phys-par=1"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 285,
+     "satuan": "tahun Bumi",
+     "sumber": {
+      "nama": "NASA Science - Haumea",
+      "url": "https://science.nasa.gov/dwarf-planets/haumea/"
+     }
+    },
+    {
+     "label": "Jarak rata-rata dari Matahari",
+     "nilai": 6500,
+     "satuan": "juta km",
+     "sumber": {
+      "nama": "NASA Science - Haumea",
+      "url": "https://science.nasa.gov/dwarf-planets/haumea/"
+     }
+    },
+    {
+     "label": "Eksentrisitas orbit",
+     "nilai": 0.194,
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Haumea",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136108&phys-par=1"
+     }
+    },
+    {
+     "label": "Inklinasi orbit",
+     "nilai": 28.2,
+     "satuan": "derajat",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Haumea",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136108&phys-par=1"
+     }
+    },
+    {
+     "label": "Jumlah bulan",
+     "nilai": 2,
+     "satuan": "(Namaka dan Hi'iaka; per Des 2026)",
+     "sumber": {
+      "nama": "NASA Science - Haumea",
+      "url": "https://science.nasa.gov/dwarf-planets/haumea/"
+     }
+    }
+   ],
+   "fakta": [
+    "Haumea berputar sekali sekitar tiap 4 jam, sehingga bentuknya terdistorsi.",
+    "Haumea adalah objek Sabuk Kuiper pertama yang diketahui punya cincin, diumumkan pada 2017.",
+    "Dua bulannya, Namaka dan Hi'iaka, ditemukan pada 2005.",
+    "Hak penemuan diperdebatkan antara dua tim peneliti."
+   ],
+   "misi": [],
+   "ditemukan": {
+    "tahun": 2003,
+    "oleh": "Diperdebatkan: dua tim mengklaim (pengamatan 2003 dan 2004)"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science - Haumea",
+     "url": "https://science.nasa.gov/dwarf-planets/haumea/"
+    },
+    {
+     "nama": "JPL Small-Body Database - Haumea",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136108&phys-par=1"
+    }
+   ],
+   "catatanVerifikasi": "Diameter rata-rata dan massa null. NASA hanya memberi diameter ekuatorial sekitar 1.740 km (tidak dimasukkan sebagai rata-rata). Gravitasi dan temperatur numerik null. Rotasi NASA: sekitar 4 jam; JPL 3,9154 jam. Periode orbit JPL ~282 th vs NASA 285 th. Radii null. Penemu resmi tidak ditetapkan IAU."
+  },
+  {
+   "id": "makemake",
+   "nama": "Makemake",
+   "kategori": "planet-kerdil",
+   "induk": "matahari",
+   "tipe": "Planet kerdil di Sabuk Kuiper",
+   "faktaRingkas": "Makemake sedikit lebih kecil dari Pluto dengan permukaan cokelat kemerahan berselimut es metana.",
+   "tooltip": "Planet kerdil cokelat kemerahan, es metana",
+   "bentuk": "bola",
+   "radiiRel": null,
+   "catatanBentuk": "",
+   "warnaAksen": "#b5714f",
+   "tekstur": "kat_makemake.jpg",
+   "tampilan": "Permukaan cokelat kemerahan mirip Pluto, tertutup es metana dan etana beku.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Diameter rata-rata",
+     "nilai": 1430,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA Science - Makemake",
+      "url": "https://science.nasa.gov/dwarf-planets/makemake/"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 22.5,
+     "satuan": "jam",
+     "sumber": {
+      "nama": "NASA Science - Makemake",
+      "url": "https://science.nasa.gov/dwarf-planets/makemake/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 305,
+     "satuan": "tahun Bumi",
+     "sumber": {
+      "nama": "NASA Science - Makemake",
+      "url": "https://science.nasa.gov/dwarf-planets/makemake/"
+     }
+    },
+    {
+     "label": "Jarak rata-rata dari Matahari",
+     "nilai": 6800,
+     "satuan": "juta km",
+     "sumber": {
+      "nama": "NASA Science - Makemake",
+      "url": "https://science.nasa.gov/dwarf-planets/makemake/"
+     }
+    },
+    {
+     "label": "Eksentrisitas orbit",
+     "nilai": 0.159,
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Makemake",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136472&phys-par=1"
+     }
+    },
+    {
+     "label": "Inklinasi orbit",
+     "nilai": 29,
+     "satuan": "derajat",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Makemake",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136472&phys-par=1"
+     }
+    },
+    {
+     "label": "Jumlah bulan",
+     "nilai": 1,
+     "satuan": "(S/2015 (136472) 1 atau MK 2, masih sementara; per Des 2026)",
+     "sumber": {
+      "nama": "NASA Science - Makemake",
+      "url": "https://science.nasa.gov/dwarf-planets/makemake/"
+     }
+    }
+   ],
+   "fakta": [
+    "Makemake pertama kali diamati pada Maret 2005 di Observatorium Palomar.",
+    "Bulannya MK 2 berjarak sekitar 21.000 km dan lebih redup lebih dari 1.300 kali.",
+    "Es metana dan etana terdeteksi di permukaannya, mungkin berupa butiran hingga 1 cm.",
+    "Atmosfer nitrogen yang sangat tipis mungkin terbentuk dekat titik terdekat dengan Matahari."
+   ],
+   "misi": [],
+   "ditemukan": {
+    "tahun": 2005,
+    "oleh": "M. E. Brown, C. A. Trujillo, dan D. L. Rabinowitz"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science - Makemake",
+     "url": "https://science.nasa.gov/dwarf-planets/makemake/"
+    },
+    {
+     "nama": "JPL Small-Body Database - Makemake",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136472&phys-par=1"
+    }
+   ],
+   "catatanVerifikasi": "Massa, gravitasi, temperatur numerik null. Bentuk 'bola' adalah asumsi umum, tidak dinyatakan halaman. Rotasi JPL 22,83 jam (kurang andal, +-30%). Jarak MK 2 13.000 mil = ~21.000 km (konversi)."
+  },
+  {
+   "id": "eris",
+   "nama": "Eris",
+   "kategori": "planet-kerdil",
+   "induk": "matahari",
+   "tipe": "Planet kerdil di piringan tersebar",
+   "faktaRingkas": "Eris hampir sebesar Pluto, tetapi jauh lebih terpencil dengan orbit sangat miring dan lonjong.",
+   "tooltip": "Planet kerdil terjauh yang diketahui",
+   "bentuk": "bola",
+   "radiiRel": null,
+   "catatanBentuk": "",
+   "warnaAksen": "#e6e8ec",
+   "tekstur": "kat_eris.jpg",
+   "tampilan": "Permukaan diperkirakan berbatu dan mirip Pluto; atmosfer tipisnya mungkin membeku menjadi salju saat Eris jauh dari Matahari.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Diameter rata-rata",
+     "nilai": 2400,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA Science - Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 25.9,
+     "satuan": "jam",
+     "sumber": {
+      "nama": "NASA Science - Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 557,
+     "satuan": "tahun Bumi",
+     "sumber": {
+      "nama": "NASA Science - Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/"
+     }
+    },
+    {
+     "label": "Jarak rata-rata dari Matahari",
+     "nilai": 10000,
+     "satuan": "juta km",
+     "sumber": {
+      "nama": "NASA Science - Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/"
+     }
+    },
+    {
+     "label": "Eksentrisitas orbit",
+     "nilai": 0.438,
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Eris",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136199&phys-par=1"
+     }
+    },
+    {
+     "label": "Inklinasi orbit",
+     "nilai": 43.9,
+     "satuan": "derajat",
+     "sumber": {
+      "nama": "JPL Small-Body Database - Eris",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136199&phys-par=1"
+     }
+    },
+    {
+     "label": "Jumlah bulan",
+     "nilai": 1,
+     "satuan": "(Dysnomia; per Des 2026)",
+     "sumber": {
+      "nama": "NASA Science - Eris",
+      "url": "https://science.nasa.gov/dwarf-planets/eris/"
+     }
+    }
+   ],
+   "fakta": [
+    "Cahaya Matahari butuh lebih dari sembilan jam untuk mencapai Eris.",
+    "Suhu permukaannya diperkirakan sekitar -243 hingga -217 C.",
+    "Bulannya, Dysnomia, mengorbit hampir melingkar dalam sekitar 16 hari.",
+    "Eris dinamai IAU pada September 2006 setelah sempat berjuluk Xena."
+   ],
+   "misi": [],
+   "ditemukan": {
+    "tahun": 2005,
+    "oleh": "Mike Brown, Chad Trujillo, dan David Rabinowitz (data 2003 dianalisis Januari 2005)"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science - Eris",
+     "url": "https://science.nasa.gov/dwarf-planets/eris/"
+    },
+    {
+     "nama": "JPL Small-Body Database - Eris",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136199&phys-par=1"
+    }
+   ],
+   "catatanVerifikasi": "Massa, gravitasi null. Diameter NASA ekuatorial ~2.400 km. Temperatur hanya rentang (-243 s.d. -217 C), kolom tunggal null. Bentuk 'bola' asumsi. Periode orbit NASA 557 th vs JPL ~561 th."
+  },
+  {
+   "id": "bulan",
+   "nama": "Bulan",
+   "kategori": "bulan",
+   "induk": "bumi",
+   "tipe": "Satelit alami Bumi",
+   "faktaRingkas": "Satu-satunya benda di luar Bumi yang pernah dikunjungi manusia.",
+   "tooltip": "Satelit alami Bumi, selalu menghadap kita dengan sisi yang sama",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#b8b8b8",
+   "tekstur": "moon.jpg",
+   "tampilan": "Permukaan abu-abu kusam dengan dataran gelap luas bernama maria (cekungan tumbukan berisi lava) dan dataran tinggi lebih terang yang penuh kawah, seperti Kawah Tycho (lebar lebih dari 85 km). Seluruh permukaan tertutup regolit berupa debu dan serpihan batuan.",
+   "orbitInduk": {
+    "jarakKm": 384400,
+    "periodeHari": 27.3217,
+    "catatan": "Rotasi terkunci pasang surut; jarak aktual berubah sekitar 357.000-407.000 km"
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 3474.8,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 7.346,
+     "satuan": "x 10^22 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 1.62,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 27.3217,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 384400,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 655.72,
+     "satuan": "jam (sidereal)",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": "-173 s.d. 127",
+     "satuan": "C",
+     "sumber": {
+      "nama": "NASA Science: Moon Facts",
+      "url": "https://science.nasa.gov/moon/facts/"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 3.344,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 2.38,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "NASA NSSDCA Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Bulan mengorbit Bumi satu kali setiap 27 hari, tetapi fase-fasenya berulang tiap sekitar 29 hari seperti terlihat dari Bumi.",
+    "Karena rotasinya sama dengan periode orbitnya, hanya satu sisi Bulan yang menghadap Bumi; sisi jauhnya pertama kali terlihat oleh wahana Soviet yang melintas pada 1959.",
+    "Bulan diperkirakan terbentuk beberapa miliar tahun lalu setelah sebuah benda seukuran Mars menabrak Bumi, dan menjauh dari Bumi sekitar 1 inci (2,5 cm) per tahun.",
+    "Artemis II (NASA) lepas landas 1 April 2026 dan kembali mendarat di laut pada 10 April 2026 setelah membawa empat astronaut mengitari Bulan; ini terbang lintas, bukan pendaratan. Artemis II sudah selesai per Desember 2026."
+   ],
+   "misi": [
+    {
+     "nama": "Luna 1",
+     "tahun": 1959,
+     "badan": "Uni Soviet"
+    },
+    {
+     "nama": "Luna 9",
+     "tahun": 1966,
+     "badan": "Uni Soviet"
+    },
+    {
+     "nama": "Apollo 11 (pendaratan manusia pertama)",
+     "tahun": 1969,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Program Apollo (12 astronaut berjalan di Bulan)",
+     "tahun": 1972,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Artemis I (uji terbang tanpa awak)",
+     "tahun": 2022,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Artemis II (terbang lintas berawak)",
+     "tahun": 2026,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": "dikenal sejak zaman kuno",
+   "sumber": [
+    {
+     "nama": "NASA NSSDCA Moon Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    },
+    {
+     "nama": "NASA Science: Moon Facts",
+     "url": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+     "nama": "NASA Science: Moon Exploration",
+     "url": "https://science.nasa.gov/moon/exploration/"
+    },
+    {
+     "nama": "NASA: Artemis II return",
+     "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter dihitung 2 x radius rerata 1737,4 km (NSSDCA/JPL). Temperatur: NASA Science memberi 127 C (siang) dan -173 C (malam); NSSDCA ekuator 95-390 K. Misi Luna 2, Luna 3, Chang'e 4, Chandrayaan-3 tidak tertulis di halaman NASA yang dibuka, sehingga tidak dimasukkan; NASA hanya menyebut 4 negara (USSR, AS, India, Tiongkok) pernah mendarat per Januari 2024. Apollo: 12 astronaut berjalan 1969-1972 (jumlah pendaratan tidak diverifikasi)."
+  },
+  {
+   "id": "phobos",
+   "nama": "Phobos",
+   "kategori": "bulan",
+   "induk": "mars",
+   "tipe": "Bulan Mars terbesar",
+   "faktaRingkas": "Bulan terbesar Mars, mengorbit tiga kali sehari dan perlahan mendekati planet.",
+   "tooltip": "Bulan Mars berbentuk kentang dengan kawah raksasa Stickney",
+   "bentuk": "tak-beraturan",
+   "radiiRel": [
+    1.0,
+    0.815,
+    0.667
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#7a6a5c",
+   "tekstur": "kat_phobos.jpg",
+   "tampilan": "Benda gelap berbentuk kentang dengan permukaan sangat berkawah dan bergurat akibat ribuan tumbukan. Kawah Stickney (sekitar 9-10 km) menempati hampir separuh lebar bulan ini dan tampak terisi debu halus.",
+   "orbitInduk": {
+    "jarakKm": 9375,
+    "periodeHari": 0.31891,
+    "catatan": "Mengorbit sangat dekat Mars, tiga kali sehari; rotasi terkunci pasang surut tidak diverifikasi di halaman yang dibuka"
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 22.16,
+     "satuan": "km (rerata, 2 x radius rerata JPL)",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 0.00106,
+     "satuan": "x 10^22 kg (10,6 x 10^15 kg)",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 0.31891,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 9378,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": "-112 s.d. -4",
+     "satuan": "C",
+     "sumber": {
+      "nama": "NASA Science: Phobos",
+      "url": "https://science.nasa.gov/mars/moons/phobos/"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.9,
+     "satuan": "g/cm^3 (1.900 kg/m3, NSSDCA); JPL 1,872",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Phobos berukuran sekitar 27 x 22 x 18 km dan merupakan bulan terbesar Mars.",
+    "Permukaannya mirip batuan tipe C seperti asteroid kondensit karbon; ia mungkin asteroid tertangkap, meski ada bukti yang bertentangan.",
+    "Phobos mendekati Mars sekitar 1,8 m per abad dan dalam sekitar 50 juta tahun akan menabrak Mars atau pecah menjadi cincin.",
+    "Misi Martian Moons eXploration (MMX, JAXA) diluncurkan 19 Oktober 2026 (20 Oktober di Jepang) dan dijadwalkan tiba di Mars Agustus 2027, mengorbit Phobos sekitar tiga tahun, mengambil sampel, dan mengirimnya ke Bumi pada tahun fiskal Jepang 2031. Per Desember 2026 MMX masih dalam perjalanan, belum mengunjungi Phobos."
+   ],
+   "misi": [],
+   "ditemukan": {
+    "tahun": 1877,
+    "oleh": "Asaph Hall (17 Agustus 1877)"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Phobos",
+     "url": "https://science.nasa.gov/mars/moons/phobos/"
+    },
+    {
+     "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    },
+    {
+     "nama": "ESA: MMX factsheet",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/MMX_factsheet"
+    }
+   ],
+   "catatanVerifikasi": "Gravitasi, kecepatan lepas, periode rotasi = null (tidak ditemukan di sumber yang dibuka; halaman NSSDCA marssatfact gagal dibuka). Radii dibagi dua dari 27x22x18 km NASA. Jarak: NSSDCA 9.378 km vs JPL 9.375 km. Misi: MRO (HiRISE) dan Mars Global Surveyor hanya disebut mengambil citra dari orbit Mars; misi flyby/pendarat dekat Phobos tidak diverifikasi, jadi daftar misi kosong. Diameter 22,16 km turunan dari radius rerata JPL 11,08 km. Kawah Stickney: NASA memberi 9 km dan 9,7 km di dua tempat."
+  },
+  {
+   "id": "deimos",
+   "nama": "Deimos",
+   "kategori": "bulan",
+   "induk": "mars",
+   "tipe": "Bulan Mars terkecil",
+   "faktaRingkas": "Bulan kecil Mars yang lebih halus dari Phobos, mengorbit tiap 30 jam.",
+   "tooltip": "Bulan Mars kecil, gelap, dan berpermukaan lebih halus",
+   "bentuk": "tak-beraturan",
+   "radiiRel": [
+    1.0,
+    0.8,
+    0.733
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#8a7d70",
+   "tekstur": "kat_deimos.jpg",
+   "tampilan": "Benda gelap tak beraturan dengan permukaan lebih halus daripada Phobos karena sebagian kawahnya terisi debu; tidak ada alur dan punggungan seperti di Phobos. Kawah terbesarnya sekitar 2,3 km.",
+   "orbitInduk": {
+    "jarakKm": 23459,
+    "periodeHari": 1.26244,
+    "catatan": "Rotasi terkunci pasang surut tidak diverifikasi di halaman yang dibuka"
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 12.4,
+     "satuan": "km (rerata, 2 x radius rerata JPL)",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 0.00024,
+     "satuan": "x 10^22 kg (2,4 x 10^15 kg)",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 1.26244,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 23459,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.75,
+     "satuan": "g/cm^3 (1.750 kg/m3, NSSDCA); JPL 1,471",
+     "sumber": {
+      "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Deimos berukuran sekitar 15 x 12 x 11 km dan merupakan bulan Mars yang lebih kecil.",
+    "Ia mengorbit Mars tiap 30 jam, dengan bahan permukaan tipe C seperti asteroid sabuk luar.",
+    "Regolitnya mungkin setebal 100 m; pecahan tumbukan lolos karena gravitasi lemah, tetapi gravitasi Mars menahan cincin puing di dekat orbitnya yang kemudian mengendap sebagai lapisan debu.",
+    "Misi MMX (JAXA) yang diluncurkan Oktober 2026 menargetkan Phobos; belum ada pendaratan di Deimos."
+   ],
+   "misi": [],
+   "ditemukan": {
+    "tahun": 1877,
+    "oleh": "Asaph Hall (11 Agustus 1877)"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Deimos",
+     "url": "https://science.nasa.gov/mars/moons/deimos/"
+    },
+    {
+     "nama": "NASA NSSDCA Mars Fact Sheet (Satellites of Mars)",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Gravitasi, kecepatan lepas, temperatur, periode rotasi = null (tidak terverifikasi). Radii dibagi dua dari 15x12x11 km. Jarak: NSSDCA 23.459 km vs JPL 23.457 km. Misi flyby tidak diverifikasi (hanya citra HiRISE dari MRO dan pengamatan Perseverance dari permukaan Mars), daftar misi kosong."
+  },
+  {
+   "id": "io",
+   "nama": "Io",
+   "kategori": "bulan",
+   "induk": "jupiter",
+   "tipe": "Bulan Jupiter paling aktif secara vulkanik",
+   "faktaRingkas": "Dunia paling aktif secara vulkanik di Tata Surya, dengan ratusan gunung api.",
+   "tooltip": "Bulan Jupiter dengan ratusan gunung api aktif",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#e8c547",
+   "tekstur": "kat_io.jpg",
+   "tampilan": "Permukaan bergunung api dengan danau lava silikat cair dan semburan lava setinggi puluhan kilometer; albedo tinggi (0,62). Warna kuning-oranye tidak diverifikasi di sumber yang dibuka.",
+   "orbitInduk": {
+    "jarakKm": 421800,
+    "periodeHari": 1.769138,
+    "catatan": "Rotasi terkunci pasang surut (sinkron): satu sisi selalu menghadap Jupiter"
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 3643,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 8.932,
+     "satuan": "x 10^22 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 1.8,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 1.769138,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 421800,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 1.769138,
+     "satuan": "hari (sinkron dengan orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -155,
+     "satuan": "C (rata-rata)",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 3.5276,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 2.6,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Io adalah dunia paling aktif secara vulkanik di Tata Surya, dengan ratusan gunung api; sebagian menyemburkan air mancur lava setinggi puluhan kilometer.",
+    "Ukurannya hanya sedikit lebih besar daripada Bulan Bumi.",
+    "Io ditarik oleh gravitasi Jupiter dan oleh tarikan berkala Europa dan Ganymede, yang menjaga panas internalnya.",
+    "Voyager 1 pertama kali melihat vulkanismenya pada 1979; Juno melakukan dua lintasan dekat pada 30 Desember 2023 (sekitar 1.500 km) dan 3 Februari 2024."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 1",
+     "tahun": 1979,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Galileo",
+     "tahun": null,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Juno (dua lintasan dekat)",
+     "tahun": 2023,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1610,
+    "oleh": "Galileo Galilei"
+   },
+   "sumber": [
+    {
+     "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+    },
+    {
+     "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    },
+    {
+     "nama": "NASA Science: Jupiter Moons",
+     "url": "https://science.nasa.gov/jupiter/jupiter-moons/"
+    }
+   ],
+   "catatanVerifikasi": "Gravitasi/kecepatan lepas/temperatur dari tabel Galilean NSSDCA (temperatur rata-rata -155 C). Tahun misi Galileo tidak ada di halaman dibuka (tahun=null); Ulysses, Cassini, New Horizons juga mengamati Io (NASA) tetapi tahun tidak diverifikasi. Juno: Io 30 Des 2023 dan 3 Feb 2024. Status Juno per Des 2026 tidak jelas: halaman NASA 'Active Mission' tetapi menyebut misi diperpanjang berakhir September 2025 (kontradiktif). Periode orbit dari NSSDCA (sideris); JPL mean elements memberi nilai sedikit berbeda (mis. 1,762732 hari untuk Io) karena definisi elemen rata-rata berbeda. Temperatur adalah suhu rata-rata dari tabel NSSDCA, bukan rentang. Diameter = 2 x radius NSSDCA kecuali tertera di tabel."
+  },
+  {
+   "id": "europa",
+   "nama": "Europa",
+   "kategori": "bulan",
+   "induk": "jupiter",
+   "tipe": "Bulan Jupiter bersamudra",
+   "faktaRingkas": "Bulan bersampul es dengan bukti samudra air asin di bawahnya.",
+   "tooltip": "Bulan es dengan samudra air asin tersembunyi",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#d9cdb4",
+   "tekstur": "kat_europa.jpg",
+   "tampilan": "Permukaan es sangat terang (albedo 0,68), bersilang retakan dan alur kecoklatan; sedikit kawah. Bukti kuat adanya samudra air asin di bawah cangkang esnya.",
+   "orbitInduk": {
+    "jarakKm": 671100,
+    "periodeHari": 3.551181,
+    "catatan": "Rotasi terkunci pasang surut (sinkron): satu sisi selalu menghadap Jupiter"
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 3122,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 4.8,
+     "satuan": "x 10^22 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 1.31,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 3.551181,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 671100,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 3.551181,
+     "satuan": "hari (sinkron dengan orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -170,
+     "satuan": "C (rata-rata)",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 3.013,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 2.0,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Europa adalah bulan terbesar keempat Jupiter, sekitar 90% ukuran Bulan Bumi.",
+    "Ada bukti kuat samudra air asin di bawah kerak esnya, menjadikannya salah satu tempat paling menjanjikan untuk mencari kondisi layak huni di luar Bumi.",
+    "Europa Clipper (NASA) diluncurkan 14 Oktober 2024, terbang melewati Mars pada 2025 dan Bumi pada 3 Desember 2026; misi ini baru tiba di Jupiter pada April 2030 dan merencanakan 49 lintasan dekat Europa. Jadi belum mengunjungi Europa.",
+    "JUICE (ESA) diluncurkan 14 April 2023 dan baru tiba di Jupiter pada Juli 2031."
+   ],
+   "misi": [
+    {
+     "nama": "Pioneer 10 & 11, Voyager 1 & 2 (terbang lintas Jupiter)",
+     "tahun": null,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Galileo",
+     "tahun": null,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Juno (lintasan dekat 29 September 2022)",
+     "tahun": 2022,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1610,
+    "oleh": "Galileo Galilei"
+   },
+   "sumber": [
+    {
+     "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+    },
+    {
+     "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    },
+    {
+     "nama": "NASA Science: Jupiter Moons",
+     "url": "https://science.nasa.gov/jupiter/jupiter-moons/"
+    }
+   ],
+   "catatanVerifikasi": "Tahun Pioneer/Voyager/Galileo untuk Europa tidak ada di halaman yang dibuka (null). NASA menyebut enam wahana telah menjelajahi Europa. Europa Clipper tiba April 2030 (halaman misi NASA); JUICE Juli 2031 (ESA) - keduanya belum tiba. Halaman science.nasa.gov Europa tidak memberi diameter; dipakai tabel NSSDCA. Periode orbit dari NSSDCA (sideris); JPL mean elements memberi nilai sedikit berbeda (mis. 1,762732 hari untuk Io) karena definisi elemen rata-rata berbeda. Temperatur adalah suhu rata-rata dari tabel NSSDCA, bukan rentang. Diameter = 2 x radius NSSDCA kecuali tertera di tabel."
+  },
+  {
+   "id": "ganymede",
+   "nama": "Ganymede",
+   "kategori": "bulan",
+   "induk": "jupiter",
+   "tipe": "Bulan terbesar di Tata Surya",
+   "faktaRingkas": "Bulan terbesar Tata Surya, lebih besar dari Merkurius, dan satu-satunya bulan bermedan magnet.",
+   "tooltip": "Bulan terbesar Tata Surya, punya medan magnet sendiri",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#9a8f84",
+   "tekstur": "kat_ganymede.jpg",
+   "tampilan": "Permukaan dua corak: area gelap tua penuh kawah dan area terang lebih muda berpunggungan akibat deformasi tektonik; warna cokelat keabuan dari campuran batuan dan es.",
+   "orbitInduk": {
+    "jarakKm": 1070400,
+    "periodeHari": 7.154553,
+    "catatan": "Rotasi terkunci pasang surut (sinkron): satu sisi selalu menghadap Jupiter"
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 5262,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 14.819,
+     "satuan": "x 10^22 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 1.43,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 7.154553,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 1070400,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 7.154553,
+     "satuan": "hari (sinkron dengan orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -160,
+     "satuan": "C (rata-rata)",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.9416,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 2.7,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Ganymede adalah bulan terbesar di Tata Surya, lebih besar daripada Merkurius dan Pluto.",
+    "Ia satu-satunya bulan yang diketahui memiliki medan magnet sendiri, yang menimbulkan aurora di sekitar kutubnya.",
+    "Ada bukti samudra air asin di bawah permukaan, mungkin berisi lebih banyak air daripada seluruh permukaan Bumi, serta atmosfer oksigen yang sangat tipis.",
+    "Juno memotret Ganymede pada 7 Juni 2021; JUICE (ESA) baru tiba di Jupiter Juli 2031 dan nantinya mengorbit Ganymede."
+   ],
+   "misi": [
+    {
+     "nama": "Pioneer 10",
+     "tahun": 1973,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Galileo",
+     "tahun": 1996,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Juno",
+     "tahun": 2021,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1610,
+    "oleh": "Galileo Galilei"
+   },
+   "sumber": [
+    {
+     "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+    },
+    {
+     "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    },
+    {
+     "nama": "NASA Science: Jupiter Moons",
+     "url": "https://science.nasa.gov/jupiter/jupiter-moons/"
+    }
+   ],
+   "catatanVerifikasi": "Pioneer 10: pendekatan terdekat ke Jupiter 3 Des 1973 (halaman NASA Ganymede). Galileo: pertemuan pertama 26 Juni 1996. Tanggal orbit Ganymede JUICE tidak diverifikasi. Periode orbit dari NSSDCA (sideris); JPL mean elements memberi nilai sedikit berbeda (mis. 1,762732 hari untuk Io) karena definisi elemen rata-rata berbeda. Temperatur adalah suhu rata-rata dari tabel NSSDCA, bukan rentang. Diameter = 2 x radius NSSDCA kecuali tertera di tabel."
+  },
+  {
+   "id": "callisto",
+   "nama": "Callisto",
+   "kategori": "bulan",
+   "induk": "jupiter",
+   "tipe": "Bulan Jupiter paling berkawah",
+   "faktaRingkas": "Benda paling berkawah di Tata Surya, tertua dan hampir tak berubah permukaannya.",
+   "tooltip": "Bulan Jupiter dengan kawah terbanyak",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#5e544b",
+   "tekstur": "kat_callisto.jpg",
+   "tampilan": "Permukaan sangat gelap (albedo 0,19) sangat padat kawah tumbukan sehingga NASA menyebutnya benda paling berkawah di Tata Surya.",
+   "orbitInduk": {
+    "jarakKm": 1882700,
+    "periodeHari": 16.689017,
+    "catatan": "Rotasi terkunci pasang surut (sinkron): satu sisi selalu menghadap Jupiter"
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 4821,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 10.759,
+     "satuan": "x 10^22 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 1.24,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 16.689017,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 1882700,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 16.689017,
+     "satuan": "hari (sinkron dengan orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -155,
+     "satuan": "C (rata-rata)",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.834,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 2.4,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+     }
+    }
+   ],
+   "fakta": [
+    "NASA menyebutnya benda paling berkawah di Tata Surya.",
+    "Callisto bulan terbesar kedua Jupiter dan ketiga terbesar di Tata Surya.",
+    "Data Galileo pada 1990-an menunjukkan kemungkinan samudra asin di bawah permukaannya.",
+    "Galileo menemukannya bersama tiga bulan besar Jupiter lain pada 1610."
+   ],
+   "misi": [
+    {
+     "nama": "Galileo",
+     "tahun": null,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Cassini",
+     "tahun": null,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "New Horizons",
+     "tahun": null,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1610,
+    "oleh": "Galileo Galilei"
+   },
+   "sumber": [
+    {
+     "nama": "NASA NSSDCA Jovian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+    },
+    {
+     "nama": "NASA NSSDCA Galilean Satellite Fact Table",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    },
+    {
+     "nama": "NASA Science: Jupiter Moons",
+     "url": "https://science.nasa.gov/jupiter/jupiter-moons/"
+    }
+   ],
+   "catatanVerifikasi": "Tahun misi (Galileo, Cassini, New Horizons) tidak ada di halaman yang dibuka (null); halaman NASA hanya menyebut Galileo beroperasi hingga 2003. Halaman Jupiter Moons NASA menyebut sedikit kawah kecil (aktivitas permukaan kecil), agak berbeda dari klaim 'paling berkawah'. Periode orbit dari NSSDCA (sideris); JPL mean elements memberi nilai sedikit berbeda (mis. 1,762732 hari untuk Io) karena definisi elemen rata-rata berbeda. Temperatur adalah suhu rata-rata dari tabel NSSDCA, bukan rentang. Diameter = 2 x radius NSSDCA kecuali tertera di tabel."
+  },
+  {
+   "id": "titan",
+   "nama": "Titan",
+   "kategori": "bulan",
+   "induk": "saturnus",
+   "tipe": "Bulan terbesar Saturnus",
+   "faktaRingkas": "Satu-satunya bulan dengan atmosfer tebal; ada danau dan laut metana serta etana.",
+   "tooltip": "Bulan terbesar Saturnus, beratmosfer tebal",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#d9a441",
+   "tekstur": "kat_titan.jpg",
+   "tampilan": "Dunia berkabut dengan atmosfer nitrogen tebal yang menutupi permukaan; di permukaannya terdapat danau, laut, dan sungai hidrokarbon.",
+   "orbitInduk": {
+    "jarakKm": 1221870,
+    "periodeHari": 15.945421,
+    "catatan": "Orbit sinkron: satu sisi selalu menghadap Saturnus."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 5150,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA Science: Titan Facts (jari-jari 2.575 km x 2)",
+      "url": "https://science.nasa.gov/saturn/moons/titan/facts/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 1345.5,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 1.354,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 15.945421,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 1221870,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 15.945421,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -179,
+     "satuan": "C",
+     "sumber": {
+      "nama": "NASA Science: Titan Facts",
+      "url": "https://science.nasa.gov/saturn/moons/titan/facts/"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.8814,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 2.641,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Titan adalah bulan terbesar Saturnus dan satu-satunya bulan dengan atmosfer yang tebal.",
+    "Selain Bumi, Titan adalah satu-satunya tempat yang diketahui memiliki cairan di permukaan, berupa laut, danau, dan sungai metana dan etana.",
+    "Atmosfernya sekitar 95% nitrogen dan 5% metana, dengan tekanan permukaan sekitar 60% lebih besar daripada Bumi.",
+    "Dragonfly, rotorcraft NASA, direncanakan diluncurkan paling cepat Juli 2028 dan tiba di Titan pada akhir 2034; misi ini belum berangkat per Desember 2026."
+   ],
+   "misi": [
+    {
+     "nama": "Pioneer 11 (lintas dekat)",
+     "tahun": 1979,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Cassini (lintas dekat berulang)",
+     "tahun": 2004,
+     "badan": "NASA/ESA/ASI"
+    },
+    {
+     "nama": "Huygens (pendarat atmosfer dan permukaan)",
+     "tahun": 2005,
+     "badan": "ESA"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1655,
+    "oleh": "Christiaan Huygens"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Titan",
+     "url": "https://science.nasa.gov/saturn/moons/titan/"
+    },
+    {
+     "nama": "NASA Science: Titan Facts",
+     "url": "https://science.nasa.gov/saturn/moons/titan/facts/"
+    },
+    {
+     "nama": "NASA Science: Dragonfly",
+     "url": "https://science.nasa.gov/mission/dragonfly/"
+    },
+    {
+     "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter 5150 km dari NASA (jari-jari 2575 km x2). Gravitasi dan kecepatan lepas dihitung dari GM dan jari-jari rerata JPL. Rotasi sinkron berdasarkan NSSDCA (S) dan NASA. Tanggal pendaratan Huygens 14 Januari 2005 tidak ada di halaman yang dibuka (hanya 'tahun 2005'). Voyager 1 tidak dimasukkan karena tidak muncul di halaman Titan yang dibuka. Warna jingga kabut tidak dinyatakan di halaman yang dibuka (warnaAksen hanya pilihan desain). Tahun kedatangan Cassini 2004 tidak ada di halaman yang dibuka; nilai dari pengetahuan umum, tandai tidak terverifikasi."
+  },
+  {
+   "id": "enceladus",
+   "nama": "Enceladus",
+   "kategori": "bulan",
+   "induk": "saturnus",
+   "tipe": "Bulan es dengan samudra bawah permukaan",
+   "faktaRingkas": "Menyemburkan pancaran es dan gas dari kutub selatan yang menyuplai cincin E Saturnus.",
+   "tooltip": "Bulan es kecil dengan samudra tersembunyi",
+   "bentuk": "elipsoid",
+   "radiiRel": [
+    1.0,
+    0.977,
+    0.965
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#e8f4ff",
+   "tekstur": "kat_enceladus.jpg",
+   "tampilan": "Permukaan es yang sangat cerah (albedo sekitar 1,0) sehingga memantulkan hampir semua cahaya Matahari.",
+   "orbitInduk": {
+    "jarakKm": 238020,
+    "periodeHari": 1.370218,
+    "catatan": "Orbit sinkron; periode sekitar 32,9 jam."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 500,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA Science: Enceladus",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 1.08,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.113,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 1.370218,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 238020,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 1.370218,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -201,
+     "satuan": "C",
+     "sumber": {
+      "nama": "NASA Science: Enceladus",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.6097,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 0.239,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Cassini menemukan pada 2005 bahwa partikel es dan gas menyembur dari permukaan Enceladus dengan kecepatan sekitar 400 m/s.",
+    "Semburan itu menyuplai cincin E Saturnus.",
+    "Pengukuran gravitasi menunjukkan adanya samudra global di bawah kerak es; tebal es rata-rata sekitar 20 sampai 25 km dan hanya sekitar 1 sampai 5 km di kutub selatan.",
+    "Butiran nano silika di cincin E mengisyaratkan adanya ventilasi hidrotermal di dasar samudra."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 1 dan 2",
+     "tahun": 1980,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Cassini",
+     "tahun": 2005,
+     "badan": "NASA/ESA/ASI"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1789,
+    "oleh": "William Herschel"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Enceladus",
+     "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+    },
+    {
+     "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter 500 km dari NASA; jari-jari rerata JPL 252,1 km. Tahun Voyager (1980) diperkirakan dari halaman Mimas/Rhea; halaman Enceladus hanya menyebut 'tahun 1980-an'. Gravitasi dan kecepatan lepas dihitung dari GM JPL."
+  },
+  {
+   "id": "mimas",
+   "nama": "Mimas",
+   "kategori": "bulan",
+   "induk": "saturnus",
+   "tipe": "Bulan es berkawah raksasa",
+   "faktaRingkas": "Kawah Herschel selebar sekitar 130 km, kira-kira sepertiga diameter Mimas.",
+   "tooltip": "Bulan kecil berkawah Herschel raksasa",
+   "bentuk": "elipsoid",
+   "radiiRel": [
+    1.0,
+    0.952,
+    0.923
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#b8bcc4",
+   "tekstur": "kat_mimas.jpg",
+   "tampilan": "Permukaan es pucat berkawah rapat dengan satu kawah tumbukan raksasa, Herschel, yang memiliki puncak tengah tinggi.",
+   "orbitInduk": {
+    "jarakKm": 185520,
+    "periodeHari": 0.9424218,
+    "catatan": "Orbit sinkron; periode sekitar 22 jam 36 menit."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 394,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA Science: Mimas",
+      "url": "https://science.nasa.gov/saturn/moons/mimas/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 0.379,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.064,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 0.9424218,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 185520,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 0.9424218,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.1501,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 0.159,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Kawah Herschel berdiameter sekitar 130 km, kira-kira sepertiga lebar Mimas.",
+    "Dinding kawah setinggi sekitar 5 km dan puncak tengahnya sekitar 6 km.",
+    "Menurut NASA, tumbukan itu mungkin nyaris memecah Mimas dan mungkin menyebabkan retakan di sisi seberangnya.",
+    "Bentuknya sedikit lonjong, berukuran sekitar 207 x 197 x 191 km."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 1 dan 2",
+     "tahun": 1980,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Cassini (beberapa lintas dekat)",
+     "tahun": 2005,
+     "badan": "NASA/ESA/ASI"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1789,
+    "oleh": "William Herschel"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Mimas",
+     "url": "https://science.nasa.gov/saturn/moons/mimas/"
+    },
+    {
+     "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter rerata 394 km dari NASA. Temperatur permukaan tidak ditemukan di halaman yang dibuka (null). Tahun lintas dekat Cassini 2005 tidak dinyatakan di halaman; nilai tidak terverifikasi. Warna aksen pilihan desain."
+  },
+  {
+   "id": "rhea",
+   "nama": "Rhea",
+   "kategori": "bulan",
+   "induk": "saturnus",
+   "tipe": "Bulan es terbesar kedua Saturnus",
+   "faktaRingkas": "Bulan terbesar kedua Saturnus; sekitar tiga perempat es dan seperempat batuan.",
+   "tooltip": "Bulan es berkawah, terbesar kedua Saturnus",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    0.997,
+    0.996
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#c9c9c4",
+   "tekstur": "kat_rhea.jpg",
+   "tampilan": "Permukaan es sangat berkawah dengan albedo sekitar 0,7, dilengkapi retakan dan ngarai.",
+   "orbitInduk": {
+    "jarakKm": 527040,
+    "periodeHari": 4.5175,
+    "catatan": "Orbit sinkron; satu sisi selalu menghadap Saturnus."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 1527,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 23.1,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.264,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 4.5175,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 527040,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 4.5175,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -174,
+     "satuan": "C",
+     "sumber": {
+      "nama": "NASA Science: Rhea (suhu area terkena Matahari)",
+      "url": "https://science.nasa.gov/saturn/moons/rhea/"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.2372,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 0.635,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Rhea adalah bulan terbesar kedua Saturnus dengan jari-jari kurang dari sepertiga jari-jari Titan.",
+    "Suhu permukaannya sekitar -174 derajat Celsius di area terkena Matahari dan sekitar -220 derajat Celsius di area bayangan.",
+    "Kerapatannya menunjukkan komposisi sekitar tiga perempat es dan seperempat batuan.",
+    "Cassini menemukan eksosfer tipis berisi oksigen dan karbon dioksida (2010) serta petunjuk material mirip cincin (2008)."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 1",
+     "tahun": 1980,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Voyager 2",
+     "tahun": 1981,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Cassini",
+     "tahun": 2006,
+     "badan": "NASA/ESA/ASI"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1672,
+    "oleh": "Giovanni Cassini"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Rhea",
+     "url": "https://science.nasa.gov/saturn/moons/rhea/"
+    },
+    {
+     "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter 1527 km = 2 x jari-jari rerata JPL 763,5 km (halaman NASA hanya memberi jari-jari 764 km). Suhu -174 C adalah suhu area terkena Matahari; di bayangan -220 C. Tahun Cassini 2006 dari keterangan citra retakan di halaman NASA."
+  },
+  {
+   "id": "iapetus",
+   "nama": "Iapetus",
+   "kategori": "bulan",
+   "induk": "saturnus",
+   "tipe": "Bulan dua-warna Saturnus",
+   "faktaRingkas": "Satu belahan sangat gelap, belahan lain terang; ada punggung gunung setinggi sekitar 10 km di ekuator.",
+   "tooltip": "Bulan dua-warna dengan punggung ekuator",
+   "bentuk": "elipsoid",
+   "radiiRel": [
+    1.0,
+    1.0,
+    0.954
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#8a7f72",
+   "tekstur": "kat_iapetus.jpg",
+   "tampilan": "Dua belahan kontras: sisi depan orbit sangat gelap (albedo 0,03-0,05), sisi belakang jauh lebih terang (0,5-0,6), dengan rantai pegunungan melingkari ekuator.",
+   "orbitInduk": {
+    "jarakKm": 3560850,
+    "periodeHari": 79.330183,
+    "catatan": "Orbit sinkron; periode orbit sekitar 79,3 hari."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 1469,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 18.1,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.224,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 79.330183,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 3560850,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 79.330183,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.0887,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 0.573,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Belahan depan Iapetus sangat gelap dengan albedo 0,03 sampai 0,05, sedangkan belahan belakangnya jauh lebih terang dengan albedo 0,5 sampai 0,6.",
+    "Rantai pegunungan setinggi sekitar 10 km mengelilingi ekuatornya; asal-usulnya masih diperdebatkan.",
+    "Iapetus terkunci pasang surut dengan Saturnus dan berada dalam resonansi dengan Titan.",
+    "Cassini melintas dekat pada September 2007."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 1",
+     "tahun": 1980,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Voyager 2",
+     "tahun": 1981,
+     "badan": "NASA (AS)"
+    },
+    {
+     "nama": "Cassini",
+     "tahun": 2007,
+     "badan": "NASA/ESA/ASI"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1671,
+    "oleh": "Giovanni Cassini"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Iapetus",
+     "url": "https://science.nasa.gov/saturn/moons/iapetus/"
+    },
+    {
+     "nama": "NASA NSSDCA Saturnian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter 1469 km = 2 x jari-jari rerata JPL 734,3 km. Asal punggung ekuator diperdebatkan. Temperatur tidak ditemukan (null). Periode orbit 79,33 hari dari NSSDCA (halaman NASA hanya memberi rotasi >79 hari)."
+  },
+  {
+   "id": "miranda",
+   "nama": "Miranda",
+   "kategori": "bulan",
+   "induk": "uranus",
+   "tipe": "Bulan es kecil Uranus",
+   "faktaRingkas": "Memiliki tiga corona unik dan ngarai patahan hingga 12 kali lebih dalam daripada Grand Canyon.",
+   "tooltip": "Bulan kecil dengan medan paling aneh",
+   "bentuk": "elipsoid",
+   "radiiRel": [
+    1.0,
+    0.976,
+    0.97
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#a8b0b8",
+   "tekstur": "kat_miranda.jpg",
+   "tampilan": "Medan campuran yang aneh: tiga corona besar dan ngarai patahan raksasa.",
+   "orbitInduk": {
+    "jarakKm": 129900,
+    "periodeHari": 1.413479,
+    "catatan": "Orbit sinkron mengelilingi Uranus."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 472,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 0.66,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 1.413479,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 129900,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 1.413479,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.178,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Miranda memiliki tiga corona besar yang menurut NASA unik di antara benda-benda tata surya yang diketahui.",
+    "Ngarai patahannya sedalam hingga 12 kali Grand Canyon.",
+    "Miranda ditemukan Gerard Kuiper pada 16 Februari 1948 di Observatorium McDonald, Texas.",
+    "Voyager 2 memotretnya pada 24 Januari 1986 saat lintas terdekat."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 2",
+     "tahun": 1986,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1948,
+    "oleh": "Gerard P. Kuiper"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Miranda",
+     "url": "https://science.nasa.gov/uranus/moons/miranda/"
+    },
+    {
+     "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "GM Miranda JPL (4,3 +/- 0,2) berketidakpastian besar, maka gravitasi dan kecepatan lepas ditiadakan (null/tidak dimasukkan). Diameter 472 km = 2 x jari-jari rerata JPL 235,8 km (NASA: sekitar 500 km). Temperatur tidak ditemukan. Klaim 'satu-satunya pesawat' berdasarkan halaman NASA yang hanya menyebut Voyager 2; tidak dinyatakan eksplisit."
+  },
+  {
+   "id": "titania",
+   "nama": "Titania",
+   "kategori": "bulan",
+   "induk": "uranus",
+   "tipe": "Bulan terbesar Uranus",
+   "faktaRingkas": "Bulan terbesar Uranus; punya lembah patahan sepanjang hingga sekitar 1.600 km.",
+   "tooltip": "Bulan terbesar Uranus, berlembah patahan",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#b0a79c",
+   "tekstur": "kat_titania.jpg",
+   "tampilan": "Permukaan berkawah dengan sistem lembah patahan panjang dekat terminator; dinding lembah menghadap Matahari dilapisi endapan reflektif, mungkin es embun beku.",
+   "orbitInduk": {
+    "jarakKm": 436300,
+    "periodeHari": 8.705867,
+    "catatan": "Orbit sinkron mengelilingi Uranus."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 1578,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 34.2,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.365,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 8.705867,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 436300,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 8.705867,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.653,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 0.758,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Titania adalah bulan terbesar Uranus, berdiameter sekitar 1.600 km.",
+    "Lembah patahannya, sebagian hampir 1.609 km panjangnya, menunjukkan perenggangan kerak.",
+    "Endapan reflektif yang mungkin berupa embun beku melapisi dinding lembah yang menghadap Matahari.",
+    "William Herschel menemukannya pada 11 Januari 1787."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 2",
+     "tahun": 1986,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1787,
+    "oleh": "William Herschel"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Titania",
+     "url": "https://science.nasa.gov/uranus/moons/titania/"
+    },
+    {
+     "nama": "NASA NSSDCA Uranian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter 1578 km = 2 x 788,9 km (JPL/NSSDCA); NASA menulis sekitar 1.600 km. GM JPL 226,9 +/- 4,1 (ketidakpastian cukup besar), gravitasi dan kecepatan lepas dihitung darinya. Temperatur tidak ditemukan."
+  },
+  {
+   "id": "triton",
+   "nama": "Triton",
+   "kategori": "bulan",
+   "induk": "neptunus",
+   "tipe": "Bulan terbesar Neptunus",
+   "faktaRingkas": "Satu-satunya bulan besar yang mengorbit berlawanan arah rotasi planetnya; memiliki geyser aktif.",
+   "tooltip": "Bulan retrograd dengan geyser aktif",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#e3c9c0",
+   "tekstur": "kat_triton.jpg",
+   "tampilan": "Permukaan es dingin dengan geyser aktif; atmosfer tipis nitrogen dengan sedikit metana.",
+   "orbitInduk": {
+    "jarakKm": 354760,
+    "periodeHari": 5.876854,
+    "catatan": "Orbit retrograd (berlawanan arah rotasi Neptunus), inklinasi 157,345 derajat."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 2705,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 214,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Neptunian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.781,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 5.876854,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Neptunian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 354760,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Neptunian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 5.876854,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Neptunian Satellite Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+     }
+    },
+    {
+     "label": "Temperatur permukaan",
+     "nilai": -235,
+     "satuan": "C",
+     "sumber": {
+      "nama": "NASA Science: Triton",
+      "url": "https://science.nasa.gov/neptune/moons/triton/"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 2.0649,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 1.453,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    }
+   ],
+   "fakta": [
+    "Triton adalah bulan terbesar Neptunus dan bergerak mengorbit berlawanan arah dengan rotasi planetnya; menurut NASA ia satu-satunya bulan besar yang demikian.",
+    "Voyager 2 menemukan geyser aktif pada 1989, sehingga Triton termasuk sedikit bulan yang aktif secara geologis.",
+    "Atmosfernya tipis, sebagian besar nitrogen dengan sedikit metana.",
+    "William Lassell menemukannya pada 10 Oktober 1846, 17 hari setelah Neptunus ditemukan."
+   ],
+   "misi": [
+    {
+     "nama": "Voyager 2",
+     "tahun": 1989,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1846,
+    "oleh": "William Lassell"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Triton",
+     "url": "https://science.nasa.gov/neptune/moons/triton/"
+    },
+    {
+     "nama": "NASA NSSDCA Neptunian Satellite Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Diameter 2705 km = 2 x jari-jari rerata JPL 1352,6 km (NASA: 2.700 km; NSSDCA jari-jari 1353,4 km). Gravitasi/kecepatan lepas dihitung dari GM JPL. Suhu -235 C dari NASA (pengukuran Voyager 2)."
+  },
+  {
+   "id": "charon",
+   "nama": "Charon",
+   "kategori": "bulan",
+   "induk": "pluto",
+   "tipe": "Bulan terbesar Pluto",
+   "faktaRingkas": "Periode orbitnya sama dengan periode rotasi Pluto, sekitar 6,4 hari.",
+   "tooltip": "Bulan terbesar Pluto",
+   "bentuk": "bola",
+   "radiiRel": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#9a948f",
+   "tekstur": "kat_charon.jpg",
+   "tampilan": "Permukaan abu-abu dengan daerah kutub utara kemerahan.",
+   "orbitInduk": {
+    "jarakKm": 19596,
+    "periodeHari": 6.3872,
+    "catatan": "Orbit sinkron dan sama dengan periode rotasi Pluto."
+   },
+   "data": [
+    {
+     "label": "Diameter",
+     "nilai": 1212,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 15.86,
+     "satuan": "x 10^20 kg",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Gravitasi permukaan",
+     "nilai": 0.29,
+     "satuan": "m/s^2",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 6.3872,
+     "satuan": "hari",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Jarak dari planet induk",
+     "nilai": 19596,
+     "satuan": "km",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 6.3872,
+     "satuan": "hari (sinkron dengan periode orbit)",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    },
+    {
+     "label": "Kerapatan",
+     "nilai": 1.853,
+     "satuan": "g/cm^3",
+     "sumber": {
+      "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+      "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+     }
+    },
+    {
+     "label": "Kecepatan lepas",
+     "nilai": 0.59,
+     "satuan": "km/s",
+     "sumber": {
+      "nama": "NASA NSSDCA Pluto Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Charon berdiameter sekitar 1.214 km dan mengorbit Pluto pada jarak sekitar 19.600 km.",
+    "Periode orbitnya sekitar 6,4 hari, sama dengan periode rotasi Pluto.",
+    "Daerah kutub utaranya tampak kemerahan.",
+    "James Christy dan Robert Harrington menemukannya pada Juni 1978 di Observatorium Angkatan Laut AS, Flagstaff."
+   ],
+   "misi": [
+    {
+     "nama": "New Horizons",
+     "tahun": 2015,
+     "badan": "NASA (AS)"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1978,
+    "oleh": "James Christy dan Robert Harrington"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Charon",
+     "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/"
+    },
+    {
+     "nama": "NASA NSSDCA Pluto Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+    },
+    {
+     "nama": "JPL SSD Planetary Satellite Physical Parameters (dihitung dari jari-jari rerata dan GM)",
+     "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+    }
+   ],
+   "catatanVerifikasi": "Massa NSSDCA 1,586 x 10^21 kg = 15,86 x 10^20 kg. Gravitasi 0,29 m/s^2 dan kecepatan lepas 0,59 km/s langsung dari NSSDCA. Diameter 1212 km (NSSDCA), NASA menulis 1.214 km (selisih kecil). Temperatur tidak ditemukan. Warna 'abu-abu' tidak dinyatakan di halaman (pilihan desain). Tanggal flyby New Horizons ke Charon 14 Juli 2015 (jarak terdekat ke Pluto) dari NASA; tidak ada tanggal terpisah untuk Charon."
+  },
+  {
+   "id": "sabuk-asteroid",
+   "nama": "Sabuk asteroid utama",
+   "kategori": "wilayah",
+   "induk": "matahari",
+   "tipe": "Sabuk batuan antara Mars dan Jupiter",
+   "faktaRingkas": "Wilayah antara Mars dan Jupiter berisi jutaan asteroid; massa totalnya kurang dari Bulan.",
+   "tooltip": "Jutaan asteroid antara Mars dan Jupiter",
+   "bentuk": "wilayah",
+   "radiiRel": null,
+   "catatanBentuk": "",
+   "warnaAksen": "#a89f91",
+   "tekstur": null,
+   "tampilan": "Cincin tipis tersebar dari ribuan kepingan batuan gelap dan kelabu dengan ukuran beragam; objek terbesarnya, Ceres, tampak sebagai bola kelabu.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Jarak dari Matahari (Ceres sebagai acuan)",
+     "nilai": "2,8 SA (sekitar 413 juta km)",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Ceres Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+     }
+    },
+    {
+     "label": "Jarak dari Matahari (Vesta sebagai acuan)",
+     "nilai": "2,36 SA (sekitar 353 juta km, dihitung dari 1 SA = 149,6 juta km)",
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Perkiraan massa total",
+     "nilai": 2.3e+21,
+     "satuan": "kg (kurang dari massa Bulan; Ceres lebih dari sepertiganya)",
+     "sumber": {
+      "nama": "NASA NSSDCA: Asteroid Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html"
+     }
+    },
+    {
+     "label": "Isi utama",
+     "nilai": "Asteroid tipe C (tanah liat dan batuan silikat, gelap, paling umum), tipe S (silikat dan besi-nikel), tipe M (besi-nikel)",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Asteroids Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+     }
+    },
+    {
+     "label": "Jumlah objek dikenal",
+     "nilai": 1571221,
+     "satuan": "asteroid di seluruh tata surya (cacah JPL SBDB, salinan tersimpan Okt 2026; bukan hanya sabuk utama)",
+     "sumber": {
+      "nama": "JPL SBDB Query API (jumlah asteroid)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb_query.api?sb-kind=a&fields=full_name&limit=1"
+     }
+    },
+    {
+     "label": "Perkiraan asteroid > 1 km",
+     "nilai": "1,1 hingga 1,9 juta",
+     "satuan": "asteroid",
+     "sumber": {
+      "nama": "NASA Science: Asteroids Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+     }
+    },
+    {
+     "label": "Objek terbesar",
+     "nilai": "Ceres, diameter sekitar 965 km (planet kerdil); asteroid terbesar berikutnya Vesta (sekitar 530 km)",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA NSSDCA: Asteroid Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html"
+     }
+    }
+   ],
+   "fakta": [
+    "Sebagian besar asteroid mengorbit Matahari di sabuk utama antara Mars dan Jupiter.",
+    "Seluruh asteroid digabungkan bermassa kurang dari Bulan Bumi.",
+    "Ceres menyumbang sekitar 25 persen massa sabuk dan merupakan planet kerdil pertama yang dikunjungi wahana antariksa, yaitu Dawn pada 2015.",
+    "Asteroid dibagi menjadi tipe C, S, dan M menurut komposisinya."
+   ],
+   "misi": [
+    {
+     "nama": "Dawn (Vesta dan Ceres)",
+     "tahun": 2011,
+     "badan": "NASA"
+    }
+   ],
+   "ditemukan": "dikenal sejak zaman kuno",
+   "sumber": [
+    {
+     "nama": "NASA Science: Asteroids Facts",
+     "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+    },
+    {
+     "nama": "NASA NSSDCA: Asteroid Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html"
+    },
+    {
+     "nama": "NASA Science: Ceres Facts",
+     "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+    },
+    {
+     "nama": "JPL SBDB Query API (jumlah asteroid)",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb_query.api?sb-kind=a&fields=full_name&limit=1"
+    }
+   ],
+   "catatanVerifikasi": "Rentang jarak sabuk dalam SA (mis. 2,2-3,2) TIDAK terverifikasi dari halaman yang dibuka (halaman NASA tidak menyebut angka SA); hanya titik acuan Ceres 2,8 SA dan Vesta 2,36 SA. Tahun penemuan sabuk tidak ada; asteroid pertama (Ceres) tidak diverifikasi di sini. Jumlah 1.571.221 adalah semua asteroid, dan tanggalnya hanya tanggal salinan tersimpan. Massa total NSSDCA disebut perkiraan kasar. Tahun misi Dawn 2011 = tiba di Vesta (halaman NASA Vesta)."
+  },
+  {
+   "id": "sabuk-kuiper",
+   "nama": "Sabuk Kuiper",
+   "kategori": "wilayah",
+   "induk": "matahari",
+   "tipe": "Cakram benda es di luar Neptunus",
+   "faktaRingkas": "Wilayah benda es dari orbit Neptunus (30 SA) hingga sekitar 50 SA; rumah Pluto.",
+   "tooltip": "Sabuk benda es di luar Neptunus, 30-50 SA",
+   "bentuk": "wilayah",
+   "radiiRel": null,
+   "catatanBentuk": "",
+   "warnaAksen": "#7fa7c9",
+   "tekstur": null,
+   "tampilan": "Cakram lebar benda es kecil yang remang dan kemerahan; Pluto dan Arrokoth adalah anggota yang pernah difoto dari dekat.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Jarak dari Matahari",
+     "nilai": "30 hingga sekitar 50 SA (sekitar 4,5 hingga 7,5 miliar km, dihitung dari 1 SA = 150 juta km); cakram tersebar hingga hampir 1.000 SA",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+     }
+    },
+    {
+     "label": "Perkiraan massa total",
+     "nilai": "Tidak lebih dari sekitar 10% massa Bumi (materi awal mungkin 7 hingga 10 massa Bumi)",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+     }
+    },
+    {
+     "label": "Isi utama",
+     "nilai": "Batuan dan es air, serta senyawa beku seperti amonia dan metana",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+     }
+    },
+    {
+     "label": "Jumlah objek dikenal",
+     "nilai": "Lebih dari 2.000 objek trans-Neptunus terkatalog (menurut halaman NASA, tanpa tanggal)",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+     }
+    },
+    {
+     "label": "Perkiraan jumlah",
+     "nilai": "Ratusan ribu objek berdiameter minimal 100 km dan jutaan benda es kecil",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+     }
+    },
+    {
+     "label": "Objek terbesar",
+     "nilai": "Pluto (lebih dari 1.000 km lebarnya); Eris sedikit lebih bermassa dan merupakan objek terbesar di cakram tersebar",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Kuiper Belt Facts",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+     }
+    }
+   ],
+   "fakta": [
+    "Tepi dalam sabuk berada di orbit Neptunus, sekitar 30 SA, dan wilayah utamanya berakhir sekitar 50 SA.",
+    "Pluto, Eris, Haumea, dan Makemake adalah planet kerdil di wilayah ini.",
+    "Arrokoth ditemukan pada 2014 dan dikunjungi wahana New Horizons pada 1 Januari 2019.",
+    "Gravitasi Neptunus mencegah materi di sini menyatu menjadi planet, dan migrasi planet raksasa kemudian menghamburkan sebagian besar materinya."
+   ],
+   "misi": [
+    {
+     "nama": "New Horizons (Pluto 2015, Arrokoth 2019)",
+     "tahun": 2019,
+     "badan": "NASA"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1992,
+    "oleh": "belum terverifikasi"
+   },
+   "sumber": [
+    {
+     "nama": "NASA Science: Kuiper Belt Facts",
+     "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+    }
+   ],
+   "catatanVerifikasi": "Halaman NASA hanya menyebut 'banyak KBO ditemukan sejak awal 1990-an'; tahun 1992 dan penemu TIDAK terverifikasi, jadi sebaiknya ditampilkan sebagai 'hipotesis diajukan Edgeworth (1940-an) dan Kuiper (1951); objek pertama ditemukan awal 1990-an; Pluto 1930 objek Sabuk Kuiper pertama menurut NASA'. Tahun New Horizons-Pluto 2015 tidak ada di halaman yang dibuka; hanya Arrokoth 1 Jan 2019 yang terverifikasi."
+  },
+  {
+   "id": "awan-oort",
+   "nama": "Awan Oort",
+   "kategori": "wilayah",
+   "induk": "matahari",
+   "tipe": "Selubung hipotetis benda es di tepi tata surya",
+   "faktaRingkas": "Awan benda es yang hanya disimpulkan keberadaannya; kira-kira 2.000-100.000 SA dari Matahari.",
+   "tooltip": "Hipotetis: asal komet periode panjang, ribuan SA jauhnya",
+   "bentuk": "wilayah",
+   "radiiRel": null,
+   "catatanBentuk": "",
+   "warnaAksen": "#9fb8d6",
+   "tekstur": null,
+   "tampilan": "Belum pernah diamati langsung, sehingga visualnya hanya ilustrasi: selubung bola raksasa berisi titik-titik benda es yang sangat jarang.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Jarak dari Matahari (perkiraan)",
+     "nilai": "Sekitar 2.000-5.000 SA (tepi dalam) hingga 10.000-100.000 SA (tepi luar); sekitar 750 miliar km hingga 15 triliun km (dihitung dari 1 SA = 150 juta km)",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Oort Cloud Facts",
+      "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+     }
+    },
+    {
+     "label": "Isi utama",
+     "nilai": "Benda es, diduga sisa planetesimal yang terbentuk dari bahan yang sama dengan planet",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: Oort Cloud Facts",
+      "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+     }
+    },
+    {
+     "label": "Jumlah objek dikenal",
+     "nilai": 0,
+     "satuan": "objek teramati langsung; diperkirakan ratusan miliar hingga triliunan benda es",
+     "sumber": {
+      "nama": "NASA Science: Oort Cloud Facts",
+      "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+     }
+    }
+   ],
+   "fakta": [
+    "Awan Oort belum pernah teramati langsung; keberadaannya disimpulkan dari komet yang diduga berasal dari sana.",
+    "Jan Oort mengajukan gagasan ini pada 1950 untuk menjelaskan mengapa komet periode panjang datang dari segala arah.",
+    "Batas jaraknya hanyalah perkiraan, dan halaman NASA sendiri memberi angka yang tidak sepenuhnya seragam.",
+    "Pada kecepatannya saat ini, Voyager 1 baru memasuki Awan Oort sekitar 300 tahun lagi dan keluar dari tepi luarnya sekitar 30.000 tahun lagi."
+   ],
+   "misi": [],
+   "ditemukan": "hipotesis diajukan tahun 1950 (Jan Oort)",
+   "sumber": [
+    {
+     "nama": "NASA Science: Oort Cloud Facts",
+     "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+    }
+   ],
+   "catatanVerifikasi": "Hipotetis. Massa total dan objek terbesar = null (tidak ada di halaman). Halaman NASA menulis 5.000-100.000 SA di pendahuluan tetapi tepi dalam 2.000-5.000 SA di bagian lain; rentang diberikan apa adanya, jadi diperdebatkan. Konversi km dihitung sendiri. Tidak ada misi yang pernah mengunjunginya."
+  },
+  {
+   "id": "vesta",
+   "nama": "4 Vesta",
+   "kategori": "asteroid",
+   "induk": "matahari",
+   "tipe": "Asteroid sabuk utama tipe V, terdiferensiasi",
+   "faktaRingkas": "Asteroid terbesar kedua dalam massa; hampir bulat, bertekstur kawah raksasa Rheasilvia.",
+   "tooltip": "Asteroid hampir bulat, ~523 km, dikunjungi Dawn",
+   "bentuk": "elipsoid",
+   "radiiRel": [
+    1.0,
+    0.974,
+    0.795
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#b8a88f",
+   "tekstur": "kat_vesta.jpg",
+   "tampilan": "Hampir bulat dengan kawah raksasa Rheasilvia di kutub selatan dan sistem parit di sekitar ekuator; terdapat bahan terang (batuan asli) dan bahan gelap (dari tumbukan).",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Ukuran (diameter efektif)",
+     "nilai": 522.77,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Ukuran (tiga sumbu)",
+     "nilai": "569,24 x 554,48 x 452,66",
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 2.59e+20,
+     "satuan": "kg (dari GM 17,288 km³/s²; NSSDCA 2,59 x 10^20 kg)",
+     "sumber": {
+      "nama": "NASA NSSDCA: Asteroid Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 5.3421276322,
+     "satuan": "jam",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 3.64,
+     "satuan": "tahun (1330 hari)",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Perihelion-aphelion",
+     "nilai": "2,15 - 2,57",
+     "satuan": "SA",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Kelas/tipe spektral",
+     "nilai": "Asteroid sabuk utama; tipe V (Tholen dan SMASSII)",
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Densitas",
+     "nilai": 3.46,
+     "satuan": "g/cm³",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Albedo geometris",
+     "nilai": 0.4228,
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (4 Vesta)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+     }
+    }
+   ],
+   "fakta": [
+    "Vesta ditemukan pada 29 Maret 1807 di Bremen oleh Heinrich Wilhelm Olbers dan merupakan asteroid keempat yang ditemukan.",
+    "Hanya Ceres yang lebih bermassa di sabuk utama; Vesta memiliki hampir 9 persen massa seluruh asteroid.",
+    "Vesta terdiferensiasi: punya kerak, mantel, dan inti seperti Bumi.",
+    "Vesta diduga sumber meteorit HED (howardit, eukrit, diogenit) yang ditemukan di Bumi."
+   ],
+   "misi": [
+    {
+     "nama": "Dawn (orbit 16 Juli 2011 - 5 September 2012)",
+     "tahun": 2011,
+     "badan": "NASA"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1807,
+    "oleh": "Heinrich Wilhelm Olbers"
+   },
+   "sumber": [
+    {
+     "nama": "JPL Small-Body Database API (4 Vesta)",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&discovery=1"
+    },
+    {
+     "nama": "NASA Science: 4 Vesta",
+     "url": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+    },
+    {
+     "nama": "NASA NSSDCA: Asteroid Fact Sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html"
+    }
+   ],
+   "catatanVerifikasi": "Temperatur null (tidak ada di halaman). Rheasilvia ~500 km (95% diameter rata-rata), Veneneia ~400 km. Jari-jari = setengah ekstensi tiga sumbu JPL. Periode orbit dikonversi dari 1330 hari. Periode rotasi JPL adalah sinodik. Jarak 2,36 SA = sumbu semi-mayor."
+  },
+  {
+   "id": "bennu",
+   "nama": "101955 Bennu",
+   "kategori": "asteroid",
+   "induk": "matahari",
+   "tipe": "Asteroid dekat Bumi tipe B (Apollo), puing bergabung",
+   "faktaRingkas": "Asteroid sekitar 0,5 km berbentuk berlian; contohnya dibawa OSIRIS-REx ke Bumi 2023.",
+   "tooltip": "Asteroid berbentuk berlian, sampelnya dibawa ke Bumi",
+   "bentuk": "tak-beraturan",
+   "radiiRel": [
+    1.0,
+    0.974,
+    0.905
+   ],
+   "catatanBentuk": "",
+   "warnaAksen": "#4a4642",
+   "tekstur": "kat_bennu.jpg",
+   "tampilan": "Berbentuk berlian (gasing) dengan permukaan sangat gelap dan bertabur bongkahan; salah satu bongkahan selebar sekitar 7,4 m.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Ukuran (diameter efektif)",
+     "nilai": 0.48444,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Ukuran (tiga sumbu)",
+     "nilai": "0,5047 x 0,4918 x 0,4567",
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 73300000000.0,
+     "satuan": "kg (dihitung dari GM 4,8904e-9 km³/s²; bukan nilai terbitan langsung)",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 4.296061,
+     "satuan": "jam",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 1.2,
+     "satuan": "tahun (437 hari)",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Perihelion-aphelion",
+     "nilai": "0,897 - 1,36",
+     "satuan": "SA",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Kelas/tipe spektral",
+     "nilai": "Apollo (dekat Bumi, berpotensi berbahaya); tipe B (SMASSII)",
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Densitas",
+     "nilai": 1.194,
+     "satuan": "g/cm³",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Albedo geometris",
+     "nilai": 0.044,
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (101955 Bennu)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Massa sampel dibawa ke Bumi",
+     "nilai": 121.6,
+     "satuan": "gram",
+     "sumber": {
+      "nama": "NASA Science: OSIRIS-REx",
+      "url": "https://science.nasa.gov/mission/osiris-rex/"
+     }
+    }
+   ],
+   "fakta": [
+    "Bennu ditemukan pada 11 September 1999 oleh program LINEAR di Socorro dan namanya dipilih lewat kontes pelajar.",
+    "Batuannya terbentuk hampir 4,6 miliar tahun lalu; Bennu menyatu dari puing sekitar 1 sampai 2 miliar tahun lalu.",
+    "OSIRIS-REx mengambil contoh pada 20 Oktober 2020 dan kapsulnya mendarat di Utah pada 24 September 2023.",
+    "Analisis contoh menemukan molekul penting bagi kehidupan dan bukti air asin masa lalu (2025)."
+   ],
+   "misi": [
+    {
+     "nama": "OSIRIS-REx (tiba Desember 2018, ambil sampel 2020, kembali 2023)",
+     "tahun": 2018,
+     "badan": "NASA"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1999,
+    "oleh": "LINEAR (Lincoln Laboratory)"
+   },
+   "sumber": [
+    {
+     "nama": "JPL Small-Body Database API (101955 Bennu)",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=101955&phys-par=1&discovery=1"
+    },
+    {
+     "nama": "NASA Science: 101955 Bennu",
+     "url": "https://science.nasa.gov/solar-system/asteroids/101955-bennu/"
+    },
+    {
+     "nama": "NASA Science: OSIRIS-REx",
+     "url": "https://science.nasa.gov/mission/osiris-rex/"
+    },
+    {
+     "nama": "OSIRIS-APEX (Univ. Arizona)",
+     "url": "https://apexweb.lpl.arizona.edu/"
+    }
+   ],
+   "catatanVerifikasi": "Massa dihitung sendiri: GM/G (G = 6,674e-20 km³/kg/s²), tandai 'dihitung'. Temperatur null. Spektral SMASSII B; Tholen tidak ada. Status OSIRIS-APEX: halaman misi NASA berlabel 'Active', terbang lintas Bumi 23 Sep 2025 (3.438 km), situs APEX per 13 Mei 2026 melaporkan wahana 1,28 SA dari Matahari; tiba di Apophis 2029 (Apr atau Jun 2029 tidak konsisten antar halaman). Status Des 2026 tidak terverifikasi lebih baru dari Mei 2026."
+  },
+  {
+   "id": "halley",
+   "nama": "Komet Halley (1P/Halley)",
+   "kategori": "komet",
+   "induk": "matahari",
+   "tipe": "Komet tipe Halley, periode ~76 tahun",
+   "faktaRingkas": "Komet terkenal kembali tiap ~76 tahun; perihelion terakhir 9 Feb 1986, berikutnya 2061.",
+   "tooltip": "Komet periode 76 tahun, kembali tahun 2061",
+   "bentuk": "tak-beraturan",
+   "radiiRel": [
+    1.0,
+    0.55,
+    0.55
+   ],
+   "catatanBentuk": "Sumbu ketiga diasumsikan sama dengan sumbu kedua.",
+   "warnaAksen": "#8fb4d9",
+   "tekstur": "kat_halley.jpg",
+   "tampilan": "Inti gelap berbentuk kentang memanjang (sekitar 15 x 8 km), salah satu objek paling tak reflektif di tata surya, memancarkan semburan gas dan debu.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Ukuran (diameter efektif)",
+     "nilai": 11.0,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (1P/Halley)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Ukuran (tiga sumbu)",
+     "nilai": "14,9 x 8,2 (sumbu ketiga tidak ada)",
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (1P/Halley)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 75.8,
+     "satuan": "tahun (27.700 hari; rata-rata sekitar 76, rentang 74,42-79,25)",
+     "sumber": {
+      "nama": "NASA Science: 1P/Halley",
+      "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+     }
+    },
+    {
+     "label": "Perihelion-aphelion",
+     "nilai": "0,575 - 35,3",
+     "satuan": "SA",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (1P/Halley)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Kelas/tipe spektral",
+     "nilai": "Komet tipe Halley (HTC)",
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (1P/Halley)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Perihelion terakhir",
+     "nilai": "9 Februari 1986 pada 0,5871 SA",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: 1P/Halley",
+      "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+     }
+    },
+    {
+     "label": "Perihelion berikutnya",
+     "nilai": "2061",
+     "satuan": "",
+     "sumber": {
+      "nama": "NASA Science: 1P/Halley",
+      "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+     }
+    },
+    {
+     "label": "Albedo geometris",
+     "nilai": 0.04,
+     "satuan": "(NASA: 0,03)",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (1P/Halley)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1P&phys-par=1&discovery=1"
+     }
+    }
+   ],
+   "fakta": [
+    "Edmond Halley menghubungkan komet 1531, 1607, dan 1682 sebagai satu objek pada 1705 dan meramalkan kembalinya pada 1758.",
+    "Penampakannya terhubung ke catatan lebih dari 2.000 tahun silam dan muncul di Permadani Bayeux.",
+    "Debu dari Halley menyebabkan hujan meteor Eta Aquarid (Mei) dan Orionid (Oktober).",
+    "Pada 1986 Giotto mendekat hingga sekitar 596 km dan menunjukkan inti komet untuk pertama kalinya."
+   ],
+   "misi": [
+    {
+     "nama": "Giotto (14 Maret 1986, ~596 km)",
+     "tahun": 1986,
+     "badan": "ESA"
+    },
+    {
+     "nama": "Vega 1 dan Vega 2",
+     "tahun": 1986,
+     "badan": "Uni Soviet"
+    },
+    {
+     "nama": "Suisei",
+     "tahun": 1986,
+     "badan": "Jepang (ISAS)"
+    }
+   ],
+   "ditemukan": "dikenal sejak zaman kuno (diamati lebih dari 2.000 tahun; ditemukan kembali Palitzsch 25 Des 1758)",
+   "sumber": [
+    {
+     "nama": "JPL Small-Body Database API (1P/Halley)",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1P&phys-par=1&discovery=1"
+    },
+    {
+     "nama": "NASA Science: 1P/Halley",
+     "url": "https://science.nasa.gov/solar-system/comets/1p-halley/"
+    },
+    {
+     "nama": "ESA: Giotto overview",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Giotto_overview"
+    }
+   ],
+   "catatanVerifikasi": "Massa, periode rotasi, temperatur null. Ukuran radii sumbu ketiga diasumsikan = sumbu kedua (4,1) karena tidak ada data; hanya 14,9x8,2 yang terverifikasi. Tanggal terpisah Vega/Suisei tidak diverifikasi (halaman NASA hanya menyebut 1986); Sakigake, ISEE-3, Pioneer 7 dan 12 juga ada di daftar NASA tetapi bukan flyby inti. Dari 15 Des 2026 komet sedang jauh dari Matahari (perihelion berikutnya 2061). Albedo JPL 0,04 vs NASA 0,03."
+  },
+  {
+   "id": "67p",
+   "nama": "67P/Churyumov-Gerasimenko",
+   "kategori": "komet",
+   "induk": "matahari",
+   "tipe": "Komet keluarga Jupiter berinti dua cuping",
+   "faktaRingkas": "Komet keluarga Jupiter ~4 km, tujuan Rosetta dan pendarat Philae (2014).",
+   "tooltip": "Komet berinti dua cuping, dikunjungi Rosetta",
+   "bentuk": "tak-beraturan",
+   "radiiRel": [
+    1.0,
+    0.62,
+    0.55
+   ],
+   "catatanBentuk": "Bentuk disederhanakan; aslinya terdiri dari dua cuping.",
+   "warnaAksen": "#6e665c",
+   "tekstur": "kat_67p.jpg",
+   "tampilan": "Inti gelap berbentuk dua cuping seperti bebek karet, berpermukaan berbatu dengan tebing dan area berdebu; es air tersingkap di beberapa tempat.",
+   "orbitInduk": null,
+   "data": [
+    {
+     "label": "Ukuran (diameter efektif)",
+     "nilai": 3.4,
+     "satuan": "km",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (67P)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Massa",
+     "nilai": 9920000000000.0,
+     "satuan": "kg (dihitung dari GM 662,2e-9 km³/s²; bukan nilai terbitan langsung)",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (67P)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Periode rotasi",
+     "nilai": 12.4043,
+     "satuan": "jam (pasca-perihelion 2015; pra-perihelion 12,76129)",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (67P)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Periode orbit",
+     "nilai": 6.43,
+     "satuan": "tahun (2.350 hari)",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (67P)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Perihelion-aphelion",
+     "nilai": "1,24 - 5,68",
+     "satuan": "SA",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (67P)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Kelas/tipe spektral",
+     "nilai": "Komet keluarga Jupiter (JFc)",
+     "satuan": "",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (67P)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+     }
+    },
+    {
+     "label": "Densitas",
+     "nilai": 0.533,
+     "satuan": "g/cm³",
+     "sumber": {
+      "nama": "JPL Small-Body Database API (67P)",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+     }
+    }
+   ],
+   "fakta": [
+    "Komet ditemukan 22 Oktober 1969 oleh Klim Churyumov di Observatorium Alma-Ata pada pelat foto yang dibuat Svetlana Gerasimenko.",
+    "Rosetta diluncurkan 2 Maret 2004, tiba 6 Agustus 2014, dan mengakhiri misi dengan tabrakan terkendali pada 30 September 2016.",
+    "Pendarat Philae mendarat pada 12 November 2014, pendaratan pertama di komet.",
+    "Rosetta mendeteksi nitrogen dan oksigen molekuler untuk pertama kalinya di komet, serta glisin dan fosfor."
+   ],
+   "misi": [
+    {
+     "nama": "Rosetta (tiba 2014, selesai 2016)",
+     "tahun": 2014,
+     "badan": "ESA"
+    },
+    {
+     "nama": "Philae (mendarat 12 November 2014)",
+     "tahun": 2014,
+     "badan": "ESA"
+    }
+   ],
+   "ditemukan": {
+    "tahun": 1969,
+    "oleh": "Klim Churyumov dan Svetlana Gerasimenko"
+   },
+   "sumber": [
+    {
+     "nama": "JPL Small-Body Database API (67P)",
+     "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=67P&phys-par=1&discovery=1"
+    },
+    {
+     "nama": "NASA Science: 67P/Churyumov-Gerasimenko",
+     "url": "https://science.nasa.gov/solar-system/comets/67p-churyumov-gerasimenko/"
+    },
+    {
+     "nama": "ESA: Touchdown! Philae lands on comet",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Touchdown!_Rosetta_s_Philae_probe_lands_on_comet"
+    }
+   ],
+   "catatanVerifikasi": "Dimensi dua cuping tidak terverifikasi (halaman ESA hanya 'sekitar 4 km', dua cuping); radii [1,7 x3] hanya ekuivalen bola dari diameter efektif 3,4 km, jangan dipakai sebagai dimensi nyata. Massa dihitung dari GM (G=6,674e-20). Temperatur null. Perihelion NASA ~1,3 SA vs JPL 1,24 SA. Perihelion terakhir 2021 tidak diverifikasi (tp JPL 2457247.589 = Agustus 2015); perihelion berikutnya tidak diverifikasi."
+  }
+ ]
+}

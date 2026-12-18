@@ -5,6 +5,9 @@ import * as THREE from "three";
 import { Scene3D } from "./core/Scene.js";
 import { Home } from "./pages/home.js";
 import { PlanetPage } from "./pages/planetPage.js";
+import { KatalogPage } from "./pages/katalogPage.js";
+import { ObjectPage } from "./pages/objectPage.js";
+import { byId as katalogById } from "./pages/katalog/shared.js";
 import data from "./data/planets.json";
 import Lenis from "lenis";
 import { gsap } from "gsap";
@@ -86,7 +89,8 @@ export class App {
 
   _go(hash) {
     const rid = hash.replace("#/", "").toLowerCase();
-    const wanted = rid === "" ? "#/beranda" : rid === "beranda" || IDS.includes(rid) ? "#/" + rid : "#/beranda";
+    const isKat = rid === "katalog" || (rid.startsWith("katalog/") && !!katalogById(rid.slice(8)));
+    const wanted = rid === "" ? "#/beranda" : rid === "beranda" || IDS.includes(rid) || isKat ? "#/" + rid : "#/beranda";
     if (wanted !== hash) {
       location.hash = wanted; // memicu hashchange dengan hash yang benar
       return;
@@ -117,6 +121,15 @@ export class App {
         this.lenis.on("scroll", ScrollTrigger.update);
         this.page = new Home({ scene3d: this.scene3d, canvas: this.canvas, onGoTo: (i) => { location.hash = "#/" + i; } });
         this._isHome = true;
+      } else if (target === "#/katalog" || target.startsWith("#/katalog/")) {
+        document.body.style.overflow = "";
+        this.lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+        this.lenis.on("scroll", ScrollTrigger.update);
+        const balik = (t) => { location.hash = t ? "#/" + t : "#/beranda"; };
+        this.page = target === "#/katalog"
+          ? new KatalogPage({ scene3d: this.scene3d, onBack: (t) => balik(t) })
+          : new ObjectPage({ id: id.slice(8), scene3d: this.scene3d, onBack: balik });
+        this._isHome = false;
       } else {
         document.body.style.overflow = "";
         this.lenis = new Lenis({ lerp: 0.08, smoothWheel: true });

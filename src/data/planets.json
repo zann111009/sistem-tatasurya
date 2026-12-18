@@ -29,9 +29,9 @@
       { "nama": "Korona", "kedalaman": "luar", "catatan": "Atmosfer luar yang mencapai ratusan kali lebih panas dari permukaan di bawahnya" },
       { "nama": "Kromosfer", "kedalaman": "tengah", "catatan": "Lapisan di atas fotosfer, suhu naik hingga sekitar 30.000 K di puncaknya" },
       { "nama": "Fotosfer", "kedalaman": "permukaan", "catatan": "Lapisan terlihat Matahari, ketebalan sekitar 500 km, temperatur 4.400-6.600 K" },
-      { "nama": "Zona konveksi", "kedalaman": "dalam", "catatan": "Panaskan inti naik melalui gerakan konveksi plasna" },
-      { "nama": "Zona radiatif", "kedalaman": "dalam", "catatan": "Energi inti menyebar melalui radiasi radiasi" },
-      { "nama": "Inti", "kedalaman": "pusat", "catatan": "Suara reaksi fusi inti, temperatur sekitar 1,57 × 10⁷ K" }
+      { "nama": "Zona konveksi", "kedalaman": "dalam", "catatan": "Panas dari inti naik melalui gerakan konveksi plasma" },
+      { "nama": "Zona radiatif", "kedalaman": "dalam", "catatan": "Energi inti menyebar ke luar melalui radiasi" },
+      { "nama": "Inti", "kedalaman": "pusat", "catatan": "Tempat reaksi fusi nuklir, temperatur sekitar 1,57 × 10⁷ K" }
     ],
     "misi": [
       { "nama": "Parker Solar Probe", "tahun": 2018, "badan": "NASA (AS)" },
@@ -68,7 +68,7 @@
         { "label": "Inklinasi orbit", "nilai": 7.0, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
-        { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak tipis berongga bergelombang, paling tebal di daerah terpana" },
+        { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak tipis yang penuh kawah dan tebing sesar" },
         { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Lapisan silikat tipis sekitar 400 km" },
         { "nama": "Inti besi", "kedalaman": "pusat", "catatan": "Inti raksasa: sekitar 85% radius planet, sebagian cair" }
       ],
@@ -109,7 +109,7 @@
       "struktur": [
         { "nama": "Atmosfer awan asam", "kedalaman": "luar", "catatan": "Lapisan awan asam sulfat tebal, sekitar 50-70 km di atas permukaan" },
         { "nama": "Kerak", "kedalaman": "luar", "catatan": "Kerak silikat padat tanpa lempeng tektonik yang aktif saat ini" },
-        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Mantel silikat yang mengikat panas dalam" },
+        { "nama": "Mantel", "kedalaman": "tengah", "catatan": "Mantel silikat yang menyimpan panas di dalam" },
         { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti besi mungkin sebagian cair, belum dikonfirmasi secara pasti" }
       ],
       "misi": [
@@ -241,8 +241,8 @@
       "struktur": [
         { "nama": "Awan luar", "kedalaman": "luar", "catatan": "Pita amoniak berwarna, zone dan belt berputar kecepatan berbeda" },
         { "nama": "Bintik Merah Besar", "kedalaman": "atmosfer", "catatan": "Badai antisyklon raksasa yang sudah berabad-abad" },
-        { "nama": "Lapisan gas", "kedalaman": "dalam", "catatan": "Hidrogen dan helium menipis hingga cair di dalam" },
-        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat bersejarah, suhu ribuan derajat" }
+        { "nama": "Lapisan gas", "kedalaman": "dalam", "catatan": "Hidrogen dan helium makin padat ke dalam hingga berwujud cair" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat berbatu, suhu ribuan derajat" }
       ],
       "misi": [
         { "nama": "Pioneer 10", "tahun": 1973, "badan": "NASA (AS)" },
@@ -281,7 +281,7 @@
         { "label": "Inklinasi orbit", "nilai": 2.5, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
-        { "nama": "Awan", "kedalaman": "luar", "catatan": "Awan ammonia kristal di teratas, di bawahnya awan ammonium hydrosulfide" },
+        { "nama": "Awan", "kedalaman": "luar", "catatan": "Awan kristal amonia di lapisan teratas, di bawahnya awan amonium hidrosulfida" },
         { "nama": "Gas", "kedalaman": "dalam", "catatan": "Hidrogen bertekanan tinggi yang menjadi logam cair" },
         { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat batu dan es, dielilingi logam hidrogen cair" }
       ],
@@ -321,9 +321,9 @@
         { "label": "Inklinasi orbit", "nilai": 0.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
-        { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana menyerap merah, menjadikan Uranus biru kehijauan" },
-        { "nama": "Es", "kedalaman": "dalam", "catatan": "Lapisan es air, ammonia, dan metana di atas inti" },
-        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat bersejarah berukuran sekitar setengah radius planet" }
+        { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana menyerap merah, menjadikan Uranus berwarna biru kehijauan" },
+        { "nama": "Es", "kedalaman": "dalam", "catatan": "Lapisan es air, amonia, dan metana di atas inti" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat berbatu berukuran sekitar setengah radius planet" }
       ],
       "misi": [
         { "nama": "Voyager 2", "tahun": 1986, "badan": "NASA (AS)" }
@@ -359,9 +359,9 @@
         { "label": "Inklinasi orbit", "nilai": 1.8, "satuan": "derajat", "sumber": { "nama": "NASA Planetary Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" } }
       ],
       "struktur": [
-        { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana memberikan warna biru dharma yang mendalam" },
-        { "nama": "Es", "kedalaman": "dalam", "catatan": "Lapisan es volatil di atas inti bersejarah" },
-        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat bersejarah, suhu ribuan derajat Celsius" }
+        { "nama": "Awan metana", "kedalaman": "luar", "catatan": "Metana memberikan warna biru yang pekat" },
+        { "nama": "Es", "kedalaman": "dalam", "catatan": "Lapisan es volatil di atas inti berbatu" },
+        { "nama": "Inti", "kedalaman": "pusat", "catatan": "Inti padat berbatu, suhu ribuan derajat Celsius" }
       ],
       "misi": [
         { "nama": "Voyager 2", "tahun": 1989, "badan": "NASA (AS)" }

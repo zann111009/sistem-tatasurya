@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "judul": "Katalog Objek Tata Surya",
+    "catatan": "Data fisik diverifikasi dari sumber resmi NASA NSSDCA, JPL Small-Body Database, dan NASA Solar System Exploration (per November 2026).",
+    "sumber": [
+      { "nama": "NASA Planetary Satellite Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html" },
+      { "nama": "JPL Small-Body Database", "url": "https://ssd-api.jpl.nasa.gov/" },
+      { "nama": "NASA Solar System Exploration - Dwarf Planets", "url": "https://science.nasa.gov/dwarf-planets/" },
+      { "nama": "NASA Solar System Exploration - Moons", "url": "https://science.nasa.gov/moons/" }
+    ]
+  },
+  "kategori": [
+    { "id": "semua", "label": "Semua Objek" },
+    { "id": "planet-kerdil", "label": "Planet Kerdil" },
+    { "id": "satelit", "label": "Satelit / Bulan" },
+    { "id": "asteroid-komet", "label": "Asteroid & Komet" },
+    { "id": "wilayah", "label": "Wilayah Tata Surya" }
+  ],
+  "items": [
+    {
+      "id": "pluto",
+      "nama": "Pluto",
+      "kategori": "planet-kerdil",
+      "tipe": "Planet Kerdil (Kuiper Belt)",
+      "indukId": null,
+      "faktaRingkas": "Planet kerdil es terkenal di Sabuk Kuiper dengan dataran es berbentuk hati (Sputnik Planitia) dan 5 bulan.",
+      "radiusKm": 1188.3,
+      "warnaAksen": "#c2a382",
+      "data": [
+        { "label": "Diameter", "nilai": 2376.6, "satuan": "km", "sumber": { "nama": "NASA Pluto Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" } },
+        { "label": "Massa", "nilai": 0.01303, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Pluto Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" } },
+        { "label": "Jarak rata-rata dari Matahari", "nilai": 5906.4, "satuan": "juta km (39,48 AU)", "sumber": { "nama": "NASA Pluto Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" } },
+        { "label": "Periode orbit", "nilai": 247.94, "satuan": "tahun (90.560 hari)", "sumber": { "nama": "NASA Pluto Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" } },
+        { "label": "Periode rotasi", "nilai": 153.3, "satuan": "jam (6,39 hari, retrograd)", "sumber": { "nama": "NASA Pluto Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" } },
+        { "label": "Gravitasi permukaan", "nilai": 0.62, "satuan": "m/s²", "sumber": { "nama": "NASA Pluto Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" } },
+        { "label": "Suhu rata-rata permukaan", "nilai": -229, "satuan": "°C (44 K)", "sumber": { "nama": "NASA Pluto Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" } },
+        { "label": "Jumlah satelit (Bulan)", "nilai": 5, "satuan": "Charon, Styx, Nix, Kerberos, Hydra", "sumber": { "nama": "NASA Pluto Moons", "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak es nitrogen & klorida", "kedalaman": "permukaan", "catatan": "Kerak es tipis yang dinamis dengan gletser nitrogen, karbon monoksida, dan metana." },
+        { "nama": "Mantel es air", "kedalaman": "tengah", "catatan": "Lapisan es air yang tebal melingkupi inti batu." },
+        { "nama": "Inti batuan dan silikat", "kedalaman": "pusat", "catatan": "Inti batuan padat berdiameter sekitar 1.700 km (70% dari diameter total)." }
+      ],
+      "misi": [
+        { "nama": "New Horizons", "tahun": 2015, "badan": "NASA (AS)", "catatan": "Terbang lintas sejarah pada 14 Juli 2015, mengabadikan foto resolusi tinggi pertama Pluto." }
+      ]
+    },
+    {
+      "id": "ceres",
+      "nama": "Ceres",
+      "kategori": "planet-kerdil",
+      "tipe": "Planet Kerdil & Asteroid Terbesar",
+      "indukId": null,
+      "faktaRingkas": "Objek terbesar di Sabuk Asteroid, mengandung sepertiga dari total massa seluruh sabuk asteroid.",
+      "radiusKm": 473,
+      "warnaAksen": "#9e9a8f",
+      "data": [
+        { "label": "Diameter", "nilai": 940, "satuan": "km", "sumber": { "nama": "NASA Ceres Facts", "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/" } },
+        { "label": "Massa", "nilai": 0.000938, "satuan": "× 10²⁴ kg", "sumber": { "nama": "JPL SBDB", "url": "https://ssd-api.jpl.nasa.gov/" } },
+        { "label": "Jarak rata-rata dari Matahari", "nilai": 413.7, "satuan": "juta km (2,77 AU)", "sumber": { "nama": "NASA Ceres Facts", "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/" } },
+        { "label": "Periode orbit", "nilai": 4.6, "satuan": "tahun (1.682 hari)", "sumber": { "nama": "NASA Ceres Facts", "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/" } },
+        { "label": "Periode rotasi", "nilai": 9.07, "satuan": "jam", "sumber": { "nama": "NASA Ceres Facts", "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/" } },
+        { "label": "Gravitasi permukaan", "nilai": 0.27, "satuan": "m/s²", "sumber": { "nama": "NASA Ceres Facts", "url": "https://science.nasa.gov/dwarf-planets/ceres/facts/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak kaya garam & mineral", "kedalaman": "permukaan", "catatan": "Mengandung endapan natrium karbonat di kawah Occator yang tampak berkilau terang." },
+        { "nama": "Mantel es air & lumpur", "kedalaman": "tengah", "catatan": "Kaya akan mineral terhidrasi dan es air bawah tanah." },
+        { "nama": "Inti batuan silikat", "kedalaman": "pusat", "catatan": "Inti batu berpori yang dikelilingi lapisan es mantel." }
+      ],
+      "misi": [
+        { "nama": "Dawn", "tahun": 2015, "badan": "NASA (AS)", "catatan": "Mengorbit Ceres pada 2015–2018 dan memetakan permukaannya secara rinci." }
+      ]
+    },
+    {
+      "id": "eris",
+      "nama": "Eris",
+      "kategori": "planet-kerdil",
+      "tipe": "Planet Kerdil (Scattered Disc)",
+      "indukId": null,
+      "faktaRingkas": "Planet kerdil ter-masif di tata surya, berada jauh di luar orbit Neptunus.",
+      "radiusKm": 1163,
+      "warnaAksen": "#d0d2d6",
+      "data": [
+        { "label": "Diameter", "nilai": 2326, "satuan": "km", "sumber": { "nama": "NASA Eris Facts", "url": "https://science.nasa.gov/dwarf-planets/eris/" } },
+        { "label": "Massa", "nilai": 0.0166, "satuan": "× 10²⁴ kg (27% lebih berat dari Pluto)", "sumber": { "nama": "NASA Eris Facts", "url": "https://science.nasa.gov/dwarf-planets/eris/" } },
+        { "label": "Jarak rata-rata dari Matahari", "nilai": 10125, "satuan": "juta km (67,7 AU)", "sumber": { "nama": "NASA Eris Facts", "url": "https://science.nasa.gov/dwarf-planets/eris/" } },
+        { "label": "Periode orbit", "nilai": 559, "satuan": "tahun", "sumber": { "nama": "NASA Eris Facts", "url": "https://science.nasa.gov/dwarf-planets/eris/" } },
+        { "label": "Satelit alami", "nilai": 1, "satuan": "Dysnomia", "sumber": { "nama": "NASA Eris Moons", "url": "https://science.nasa.gov/dwarf-planets/eris/" } }
+      ],
+      "struktur": [
+        { "nama": "Permukaan es metana beku", "kedalaman": "permukaan", "catatan": "Sangat reflektif (albedo 0,96) karena lapisan es metana murni." },
+        { "nama": "Inti batuan raksasa", "kedalaman": "dalam", "catatan": "Sebagian besar massa Eris berupa batuan silikat padat." }
+      ],
+      "misi": []
+    },
+    {
+      "id": "haumea",
+      "nama": "Haumea",
+      "kategori": "planet-kerdil",
+      "tipe": "Planet Kerdil (Kuiper Belt)",
+      "indukId": null,
+      "faktaRingkas": "Planet kerdil berbentuk melintang (elipsoid) yang berputar sangat cepat (3,9 jam) dan memiliki cincin.",
+      "radiusKm": 816,
+      "warnaAksen": "#c2bebd",
+      "data": [
+        { "label": "Dimensi", "nilai": null, "satuan": "2.100 × 1.680 × 1.074 km", "sumber": { "nama": "NASA Haumea", "url": "https://science.nasa.gov/dwarf-planets/haumea/" } },
+        { "label": "Periode rotasi", "nilai": 3.91, "satuan": "jam (rotasi tercepat untuk benda besar)", "sumber": { "nama": "NASA Haumea", "url": "https://science.nasa.gov/dwarf-planets/haumea/" } },
+        { "label": "Periode orbit", "nilai": 284, "satuan": "tahun", "sumber": { "nama": "NASA Haumea", "url": "https://science.nasa.gov/dwarf-planets/haumea/" } },
+        { "label": "Jumlah satelit", "nilai": 2, "satuan": "Hiʻiaka dan Namaka", "sumber": { "nama": "NASA Haumea Moons", "url": "https://science.nasa.gov/dwarf-planets/haumea/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak es air kristal", "kedalaman": "permukaan", "catatan": "Dilapisi es air murni yang berkilau terang." },
+        { "nama": "Cincin tipis", "kedalaman": "luar", "catatan": "Memiliki sistem cincin selebar 70 km pada jarak 2.287 km dari pusat." }
+      ],
+      "misi": []
+    },
+    {
+      "id": "makemake",
+      "nama": "Makemake",
+      "kategori": "planet-kerdil",
+      "tipe": "Planet Kerdil (Kuiper Belt)",
+      "indukId": null,
+      "faktaRingkas": "Planet kerdil terang kedua di Sabuk Kuiper setelah Pluto, dinamai menurut dewa pencipta Rapa Nui.",
+      "radiusKm": 715,
+      "warnaAksen": "#d98c6c",
+      "data": [
+        { "label": "Diameter", "nilai": 1430, "satuan": "km", "sumber": { "nama": "NASA Makemake", "url": "https://science.nasa.gov/dwarf-planets/makemake/" } },
+        { "label": "Jarak rata-rata dari Matahari", "nilai": 6847, "satuan": "juta km (45,8 AU)", "sumber": { "nama": "NASA Makemake", "url": "https://science.nasa.gov/dwarf-planets/makemake/" } },
+        { "label": "Periode orbit", "nilai": 306, "satuan": "tahun", "sumber": { "nama": "NASA Makemake", "url": "https://science.nasa.gov/dwarf-planets/makemake/" } },
+        { "label": "Satelit alami", "nilai": 1, "satuan": "MK2 (S/2015 (136472) 1)", "sumber": { "nama": "NASA Makemake", "url": "https://science.nasa.gov/dwarf-planets/makemake/" } }
+      ],
+      "struktur": [
+        { "nama": "Es metana & etana", "kedalaman": "permukaan", "catatan": "Permukaan sangat dingin berpelapis es metana beku berwarna agak kemerahan." }
+      ],
+      "misi": []
+    },
+    {
+      "id": "bulan",
+      "nama": "Bulan (Luna)",
+      "kategori": "satelit",
+      "tipe": "Satelit Alami Utama",
+      "indukId": "bumi",
+      "faktaRingkas": "Satu-satunya satelit alami Bumi dan satu-satunya benda tata surya yang pernah dipijak manusia.",
+      "radiusKm": 1737.4,
+      "warnaAksen": "#c8c8c0",
+      "data": [
+        { "label": "Diameter", "nilai": 3474.8, "satuan": "km", "sumber": { "nama": "NASA Moon Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" } },
+        { "label": "Massa", "nilai": 0.07346, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Moon Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" } },
+        { "label": "Jarak dari Bumi", "nilai": 384400, "satuan": "km", "sumber": { "nama": "NASA Moon Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" } },
+        { "label": "Periode orbit / rotasi", "nilai": 27.32, "satuan": "hari (rotasi sinkron)", "sumber": { "nama": "NASA Moon Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" } },
+        { "label": "Gravitasi permukaan", "nilai": 1.62, "satuan": "m/s² (~1/6 Bumi)", "sumber": { "nama": "NASA Moon Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak anortosit berdebu (regolit)", "kedalaman": "0–60 km", "catatan": "Penuh kawah benturan dan kawah maria lava basal gelap." },
+        { "nama": "Mantel litosfer & astenosfer", "kedalaman": "60–1.000 km", "catatan": "Kaya akan olivin, piroksen, dan besi." },
+        { "nama": "Inti besi cair & padat", "kedalaman": "pusat", "catatan": "Inti kecil berdiameter sekitar 480 km." }
+      ],
+      "misi": [
+        { "nama": "Apollo 11", "tahun": 1969, "badan": "NASA (AS)", "catatan": "Pendaratan manusia pertama di Bulan (Neil Armstrong & Buzz Aldrin)." },
+        { "nama": "Lunar Reconnaissance Orbiter", "tahun": 2009, "badan": "NASA (AS)", "catatan": "Pemetaan resolusi tinggi permukaan Bulan." },
+        { "nama": "Artemis II & III", "tahun": 2026, "badan": "NASA / Merek Internasional", "catatan": "Program membawa kembali manusia ke kutub selatan Bulan." }
+      ]
+    },
+    {
+      "id": "phobos",
+      "nama": "Phobos",
+      "kategori": "satelit",
+      "tipe": "Satelit Utama Mars",
+      "indukId": "mars",
+      "faktaRingkas": "Bulan terbesar Mars yang berbentuk tidak teratur dan mengorbit sangat dekat dengan planet induknya.",
+      "radiusKm": 11.1,
+      "warnaAksen": "#948275",
+      "data": [
+        { "label": "Dimensi", "nilai": null, "satuan": "27 × 22 × 18 km", "sumber": { "nama": "NASA Phobos Facts", "url": "https://science.nasa.gov/mars/moons/phobos/" } },
+        { "label": "Jarak orbit dari Mars", "nilai": 9377, "satuan": "km", "sumber": { "nama": "NASA Phobos Facts", "url": "https://science.nasa.gov/mars/moons/phobos/" } },
+        { "label": "Periode orbit", "nilai": 7.65, "satuan": "jam (mengelilingi Mars 3× sehari)", "sumber": { "nama": "NASA Phobos Facts", "url": "https://science.nasa.gov/mars/moons/phobos/" } }
+      ],
+      "struktur": [
+        { "nama": "Tumpukan puing berpori (rubble-pile)", "kedalaman": "seluruh", "catatan": "Diduga tumpukan puing batuan karbonat berpori dengan kawah raksasa Stickney." }
+      ],
+      "misi": [
+        { "nama": "MMX (Martian Moons eXploration)", "tahun": 2026, "badan": "JAXA (Jepang)", "catatan": "Misi pendaratan dan pengambilan sampel Phobos." }
+      ]
+    },
+    {
+      "id": "deimos",
+      "nama": "Deimos",
+      "kategori": "satelit",
+      "tipe": "Satelit Luar Mars",
+      "indukId": "mars",
+      "faktaRingkas": "Bulan terkecil Mars yang permukaannya lebih halus tertutup lapisan regolit tebal.",
+      "radiusKm": 6.2,
+      "warnaAksen": "#a3988e",
+      "data": [
+        { "label": "Dimensi", "nilai": null, "satuan": "15 × 12 × 11 km", "sumber": { "nama": "NASA Deimos Facts", "url": "https://science.nasa.gov/mars/moons/deimos/" } },
+        { "label": "Jarak orbit dari Mars", "nilai": 23460, "satuan": "km", "sumber": { "nama": "NASA Deimos Facts", "url": "https://science.nasa.gov/mars/moons/deimos/" } },
+        { "label": "Periode orbit", "nilai": 30.35, "satuan": "jam", "sumber": { "nama": "NASA Deimos Facts", "url": "https://science.nasa.gov/mars/moons/deimos/" } }
+      ],
+      "struktur": [
+        { "nama": "Batuan chondrite berkarbon", "kedalaman": "seluruh", "catatan": "Tertutup debu halus regolit setebal puluhan meter." }
+      ],
+      "misi": []
+    },
+    {
+      "id": "io",
+      "nama": "Io",
+      "kategori": "satelit",
+      "tipe": "Satelit Galilea (Jupiter)",
+      "indukId": "jupiter",
+      "faktaRingkas": "Benda paling aktif secara vulkanik di seluruh tata surya, memiliki ratusan gunung berapi sulfur aktif.",
+      "radiusKm": 1821.6,
+      "warnaAksen": "#e6be3c",
+      "data": [
+        { "label": "Diameter", "nilai": 3643.2, "satuan": "km", "sumber": { "nama": "NASA Io Facts", "url": "https://science.nasa.gov/jupiter/moons/io/" } },
+        { "label": "Massa", "nilai": 0.0893, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Io Facts", "url": "https://science.nasa.gov/jupiter/moons/io/" } },
+        { "label": "Periode orbit", "nilai": 1.77, "satuan": "hari (42.5 jam)", "sumber": { "nama": "NASA Io Facts", "url": "https://science.nasa.gov/jupiter/moons/io/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak & permukaan sulfur", "kedalaman": "permukaan", "catatan": "Dilapisi sulfur cair dan gas sulfur dioksida yang menyembur dari magma lava." },
+        { "nama": "Mantel magma cair", "kedalaman": "tengah", "catatan": "Pemanasan pasang surut gravitasi Jupiter menjaga mantel tetap cair." },
+        { "nama": "Inti besi / besi sulfida", "kedalaman": "pusat", "catatan": "Inti logam padat." }
+      ],
+      "misi": [
+        { "nama": "Galileo", "tahun": 1995, "badan": "NASA (AS)", "catatan": "Pengamatan mendalam letusan gunung berapi Io." },
+        { "nama": "Juno", "tahun": 2023, "badan": "NASA (AS)", "catatan": "Terbang lintas dekat mengabadikan danau lava Io." }
+      ]
+    },
+    {
+      "id": "europa",
+      "nama": "Europa",
+      "kategori": "satelit",
+      "tipe": "Satelit Galilea (Jupiter)",
+      "indukId": "jupiter",
+      "faktaRingkas": "Permukaan es retak melingkupi samudra air cair bawah tanah; target utama pencarian kehidupan extraterrestrial.",
+      "radiusKm": 1560.8,
+      "warnaAksen": "#abbcd0",
+      "data": [
+        { "label": "Diameter", "nilai": 3121.6, "satuan": "km", "sumber": { "nama": "NASA Europa Facts", "url": "https://science.nasa.gov/jupiter/moons/europa/" } },
+        { "label": "Jarak orbit dari Jupiter", "nilai": 670900, "satuan": "km", "sumber": { "nama": "NASA Europa Facts", "url": "https://science.nasa.gov/jupiter/moons/europa/" } },
+        { "label": "Periode orbit", "nilai": 3.55, "satuan": "hari", "sumber": { "nama": "NASA Europa Facts", "url": "https://science.nasa.gov/jupiter/moons/europa/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak es air tebal", "kedalaman": "15–25 km", "catatan": "Kerak es sangat halus bergaris retakan merah (lineae)." },
+        { "nama": "Samudra air cair bawah tanah", "kedalaman": "60–150 km", "catatan": "Mengandung air 2× lebih banyak dibanding seluruh samudra di Bumi!" },
+        { "nama": "Mantel silikat & inti besi", "kedalaman": "pusat", "catatan": "Dasar laut batu yang berhubungan langsung dengan air hangat." }
+      ],
+      "misi": [
+        { "nama": "Europa Clipper", "tahun": 2024, "badan": "NASA (AS)", "catatan": "Diluncurkan Oktober 2024 untuk meneliti kelayakan huni Europa." },
+        { "nama": "JUICE", "tahun": 2023, "badan": "ESA (Eropa)", "catatan": "Misi menjelajah bulan-bulan es Jupiter." }
+      ]
+    },
+    {
+      "id": "ganymede",
+      "nama": "Ganymede",
+      "kategori": "satelit",
+      "tipe": "Satelit Galilea (Jupiter)",
+      "indukId": "jupiter",
+      "faktaRingkas": "Satelit terbesar di tata surya (lebih besar dari Merkurius) dan satu-satunya bulan yang punya medan magnet sendiri.",
+      "radiusKm": 2634.1,
+      "warnaAksen": "#998d80",
+      "data": [
+        { "label": "Diameter", "nilai": 5268.2, "satuan": "km", "sumber": { "nama": "NASA Ganymede Facts", "url": "https://science.nasa.gov/jupiter/moons/ganymede/" } },
+        { "label": "Massa", "nilai": 0.148, "satuan": "× 10²⁴ kg", "sumber": { "nama": "NASA Ganymede Facts", "url": "https://science.nasa.gov/jupiter/moons/ganymede/" } },
+        { "label": "Periode orbit", "nilai": 7.15, "satuan": "hari", "sumber": { "nama": "NASA Ganymede Facts", "url": "https://science.nasa.gov/jupiter/moons/ganymede/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak es & batuan tua", "kedalaman": "permukaan", "catatan": "Campuran wilayah gelap tua penuh kawah dan wilayah terang beralur." },
+        { "nama": "Samudra es & air berlapisan", "kedalaman": "tengah", "catatan": "Beberapa lapisan es dan air cair berselang-seling." },
+        { "nama": "Inti besi cair bermagnet", "kedalaman": "pusat", "catatan": "Menghasilkan medan magnet dipol alami." }
+      ],
+      "misi": [
+        { "nama": "JUICE", "tahun": 2023, "badan": "ESA (Eropa)", "catatan": "Akan masuk ke orbit Ganymede pada 2031." }
+      ]
+    },
+    {
+      "id": "callisto",
+      "nama": "Callisto",
+      "kategori": "satelit",
+      "tipe": "Satelit Galilea (Jupiter)",
+      "indukId": "jupiter",
+      "faktaRingkas": "Benda paling tua dan paling ber-kawah di tata surya; permukaannya hampir tidak berubah selama 4 miliar tahun.",
+      "radiusKm": 2410.3,
+      "warnaAksen": "#66615b",
+      "data": [
+        { "label": "Diameter", "nilai": 4820.6, "satuan": "km", "sumber": { "nama": "NASA Callisto Facts", "url": "https://science.nasa.gov/jupiter/moons/callisto/" } },
+        { "label": "Periode orbit", "nilai": 16.69, "satuan": "hari", "sumber": { "nama": "NASA Callisto Facts", "url": "https://science.nasa.gov/jupiter/moons/callisto/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak es batuan purba", "kedalaman": "seluruh", "catatan": "Permukaan sangat tua ditutupi kawah benturan termasuk struktur Valhalla." }
+      ],
+      "misi": []
+    },
+    {
+      "id": "titan",
+      "nama": "Titan",
+      "kategori": "satelit",
+      "tipe": "Satelit Utama Saturnus",
+      "indukId": "saturnus",
+      "faktaRingkas": "Bulan terbesar kedua di tata surya, memiliki atmosfer tebal kaya nitrogen serta sungai dan danau metana cair.",
+      "radiusKm": 2574.7,
+      "warnaAksen": "#d69838",
+      "data": [
+        { "label": "Diameter", "nilai": 5149.5, "satuan": "km", "sumber": { "nama": "NASA Titan Facts", "url": "https://science.nasa.gov/saturn/moons/titan/" } },
+        { "label": "Jarak orbit dari Saturnus", "nilai": 1221870, "satuan": "km", "sumber": { "nama": "NASA Titan Facts", "url": "https://science.nasa.gov/saturn/moons/titan/" } },
+        { "label": "Tekanan atmosfer", "nilai": 1.45, "satuan": "bar (~1,45× Bumi)", "sumber": { "nama": "NASA Titan Facts", "url": "https://science.nasa.gov/saturn/moons/titan/" } },
+        { "label": "Periode orbit", "nilai": 15.95, "satuan": "hari", "sumber": { "nama": "NASA Titan Facts", "url": "https://science.nasa.gov/saturn/moons/titan/" } }
+      ],
+      "struktur": [
+        { "nama": "Atmosfer kabut nitrogen-metana", "kedalaman": "atmosfer", "catatan": "Atmosfer oranye tebal (95% N₂, 5% CH₄) dengan hujan hidrokarbon." },
+        { "nama": "Permukaan danau metana & bukit pasir", "kedalaman": "permukaan", "catatan": "Danau Kraken Mare berisi etana/metana cair pada suhu -179°C." },
+        { "nama": "Samudra air cair bawah tanah", "kedalaman": "tengah", "catatan": "Lapisan air asin cair di bawah mantel es batuan." }
+      ],
+      "misi": [
+        { "nama": "Cassini-Huygens", "tahun": 2005, "badan": "NASA / ESA", "catatan": "Wahana Huygens mendarat di permukaan Titan pada 14 Januari 2005." },
+        { "nama": "Dragonfly", "tahun": 2028, "badan": "NASA (AS)", "catatan": "Misi rotorcraft octocopter untuk menjelajahi permukaan Titan." }
+      ]
+    },
+    {
+      "id": "enceladus",
+      "nama": "Enceladus",
+      "kategori": "satelit",
+      "tipe": "Satelit Es Saturnus",
+      "indukId": "saturnus",
+      "faktaRingkas": "Menyemburkan geyser es air & uap organik dari samudra bawah tanah melalui garisan 'tiger stripes' di kutub selatan.",
+      "radiusKm": 252.1,
+      "warnaAksen": "#e6f0fa",
+      "data": [
+        { "label": "Diameter", "nilai": 504.2, "satuan": "km", "sumber": { "nama": "NASA Enceladus Facts", "url": "https://science.nasa.gov/saturn/moons/enceladus/" } },
+        { "label": "Albedo (reflektivitas)", "nilai": 0.99, "satuan": "(benda paling putih terang di tata surya)", "sumber": { "nama": "NASA Enceladus Facts", "url": "https://science.nasa.gov/saturn/moons/enceladus/" } },
+        { "label": "Periode orbit", "nilai": 1.37, "satuan": "hari (33 jam)", "sumber": { "nama": "NASA Enceladus Facts", "url": "https://science.nasa.gov/saturn/moons/enceladus/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak es murni", "kedalaman": "permukaan", "catatan": "Sangat putih memantulkan 99% cahaya matahari." },
+        { "nama": "Samudra global hangat", "kedalaman": "tengah", "catatan": "Mengandung ventilasi hidrothermal bawah laut tempat geyser menyembur." }
+      ],
+      "misi": [
+        { "nama": "Cassini", "tahun": 2008, "badan": "NASA (AS)", "catatan": "Terbang melintasi geyser Enceladus mendeteksi molekul organik & garam." }
+      ]
+    },
+    {
+      "id": "mimas",
+      "nama": "Mimas",
+      "kategori": "satelit",
+      "tipe": "Satelit Saturnus",
+      "indukId": "saturnus",
+      "faktaRingkas": "Memiliki kawah raksasa Herschel selebar 130 km yang membuatnya mirip stasiun luar angkasa Death Star.",
+      "radiusKm": 198.2,
+      "warnaAksen": "#b3b0ab",
+      "data": [
+        { "label": "Diameter", "nilai": 396.4, "satuan": "km", "sumber": { "nama": "NASA Mimas Facts", "url": "https://science.nasa.gov/saturn/moons/mimas/" } }
+      ],
+      "struktur": [
+        { "nama": "Es air & batuan berpori", "kedalaman": "seluruh", "catatan": "Kepadatan rendah menunjukkan sebagian besar berupa es air." }
+      ],
+      "misi": []
+    },
+    {
+      "id": "rhea",
+      "nama": "Rhea",
+      "kategori": "satelit",
+      "tipe": "Satelit Saturnus",
+      "indukId": "saturnus",
+      "faktaRingkas": "Satelit terbesar kedua Saturnus yang penuh kawah es.",
+      "radiusKm": 763.8,
+      "warnaAksen": "#c7c4be",
+      "data": [
+        { "label": "Diameter", "nilai": 1527.6, "satuan": "km", "sumber": { "nama": "NASA Rhea Facts", "url": "https://science.nasa.gov/saturn/moons/rhea/" } }
+      ],
+      "struktur": [],
+      "misi": []
+    },
+    {
+      "id": "iapetus",
+      "nama": "Iapetus",
+      "kategori": "satelit",
+      "tipe": "Satelit Dua Warna Saturnus",
+      "indukId": "saturnus",
+      "faktaRingkas": "Bulan unik dengan satu sisi gelap bagai batubara (Cassini Regio) dan sisi lainnya terang bagai salju.",
+      "radiusKm": 734.5,
+      "warnaAksen": "#786e68",
+      "data": [
+        { "label": "Diameter", "nilai": 1469, "satuan": "km", "sumber": { "nama": "NASA Iapetus Facts", "url": "https://science.nasa.gov/saturn/moons/iapetus/" } }
+      ],
+      "struktur": [],
+      "misi": []
+    },
+    {
+      "id": "miranda",
+      "nama": "Miranda",
+      "kategori": "satelit",
+      "tipe": "Satelit Uranus",
+      "indukId": "uranus",
+      "faktaRingkas": "Bulan Uranus yang permukaannya sangat aneh bagai 'frankenstein' dengan tebing Verona Rupes setinggi 20 km.",
+      "radiusKm": 235.8,
+      "warnaAksen": "#a0b0b8",
+      "data": [
+        { "label": "Diameter", "nilai": 471.6, "satuan": "km", "sumber": { "nama": "NASA Miranda Facts", "url": "https://science.nasa.gov/uranus/moons/miranda/" } }
+      ],
+      "struktur": [],
+      "misi": [
+        { "nama": "Voyager 2", "tahun": 1986, "badan": "NASA (AS)", "catatan": "Satu-satunya wahana yang pernah terbang dekat Miranda." }
+      ]
+    },
+    {
+      "id": "titania",
+      "nama": "Titania",
+      "kategori": "satelit",
+      "tipe": "Satelit Terbesar Uranus",
+      "indukId": "uranus",
+      "faktaRingkas": "Satelit terbesar Uranus yang ditutupi ngarai dan patahan es raksasa.",
+      "radiusKm": 788.4,
+      "warnaAksen": "#b2bec3",
+      "data": [
+        { "label": "Diameter", "nilai": 1576.8, "satuan": "km", "sumber": { "nama": "NASA Titania Facts", "url": "https://science.nasa.gov/uranus/moons/titania/" } }
+      ],
+      "struktur": [],
+      "misi": []
+    },
+    {
+      "id": "triton",
+      "nama": "Triton",
+      "kategori": "satelit",
+      "tipe": "Satelit Utama Neptunus",
+      "indukId": "neptunus",
+      "faktaRingkas": "Mengorbit retrograd (terbalik) dari arah rotasi Neptunus; menyemburkan geyser nitrogen dingin ke antariksa.",
+      "radiusKm": 1353.4,
+      "warnaAksen": "#88a4b8",
+      "data": [
+        { "label": "Diameter", "nilai": 2706.8, "satuan": "km", "sumber": { "nama": "NASA Triton Facts", "url": "https://science.nasa.gov/neptune/moons/triton/" } },
+        { "label": "Suhu permukaan", "nilai": -235, "satuan": "°C (38 K - salah satu benda terdingin)", "sumber": { "nama": "NASA Triton Facts", "url": "https://science.nasa.gov/neptune/moons/triton/" } }
+      ],
+      "struktur": [
+        { "nama": "Kerak es nitrogen beku", "kedalaman": "permukaan", "catatan": "Tekstur 'kulit melon' dengan geyser cryovolcanic aktif." }
+      ],
+      "misi": [
+        { "nama": "Voyager 2", "tahun": 1989, "badan": "NASA (AS)", "catatan": "Memotret geyser nitrogen aktif Triton." }
+      ]
+    },
+    {
+      "id": "charon",
+      "nama": "Charon",
+      "kategori": "satelit",
+      "tipe": "Satelit Utama Pluto",
+      "indukId": "pluto",
+      "faktaRingkas": "Ukurannya separuh dari Pluto, membentuk sistem planet kerdil ganda dengan kutub utara kemerahan (Mordor Macula).",
+      "radiusKm": 606,
+      "warnaAksen": "#968b85",
+      "data": [
+        { "label": "Diameter", "nilai": 1212, "satuan": "km", "sumber": { "nama": "NASA Charon Facts", "url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/" } }
+      ],
+      "struktur": [],
+      "misi": [
+        { "nama": "New Horizons", "tahun": 2015, "badan": "NASA (AS)", "catatan": "Memotret ngarai raksasa dan topi merah Mordor Macula di Charon." }
+      ]
+    },
+    {
+      "id": "vesta",
+      "nama": "4 Vesta",
+      "kategori": "asteroid-komet",
+      "tipe": "Asteroid Protoplanet",
+      "indukId": null,
+      "faktaRingkas": "Asteroid paling terang dari Bumi dan benda terbesar kedua di Sabuk Asteroid.",
+      "radiusKm": 262.7,
+      "warnaAksen": "#b3aa9f",
+      "data": [
+        { "label": "Diameter", "nilai": 525.4, "satuan": "km", "sumber": { "nama": "NASA Vesta Facts", "url": "https://science.nasa.gov/solar-system/asteroids/4-vesta/" } }
+      ],
+      "struktur": [
+        { "nama": "Kawah Rheasilvia", "kedalaman": "kutub selatan", "catatan": "Kawah raksasa selebar 505 km dengan puncak tengah setinggi 22 km (2,5× Everest!)." }
+      ],
+      "misi": [
+        { "nama": "Dawn", "tahun": 2011, "badan": "NASA (AS)", "catatan": "Mengorbit Vesta pada 2011–2012." }
+      ]
+    },
+    {
+      "id": "bennu",
+      "nama": "101955 Bennu",
+      "kategori": "asteroid-komet",
+      "tipe": "Asteroid Dekat Bumi (NEA)",
+      "indukId": null,
+      "faktaRingkas": "Asteroid kaya karbon berbentuk buah gasing tempat sampel tanah berhasil diambil dan dibawa pulang ke Bumi.",
+      "radiusKm": 0.245,
+      "warnaAksen": "#595552",
+      "data": [
+        { "label": "Diameter", "nilai": 0.49, "satuan": "km (490 meter)", "sumber": { "nama": "NASA Bennu Facts", "url": "https://science.nasa.gov/solar-system/asteroids/101955-bennu/" } }
+      ],
+      "struktur": [],
+      "misi": [
+        { "nama": "OSIRIS-REx", "tahun": 2020, "badan": "NASA (AS)", "catatan": "Mengambil sampel tanah Bennu dan mendaratkannya kembali di Utah, AS pada September 2023." }
+      ]
+    },
+    {
+      "id": "halley",
+      "nama": "Komet Halley (1P/Halley)",
+      "kategori": "asteroid-komet",
+      "tipe": "Komet Periodik",
+      "indukId": null,
+      "faktaRingkas": "Komet paling terkenal yang mengorbit Matahari setiap 75–76 tahun sekali; berikutnya akan terlihat pada 2061.",
+      "radiusKm": 5.5,
+      "warnaAksen": "#90abbf",
+      "data": [
+        { "label": "Dimensi Inti", "nilai": null, "satuan": "15 × 8 × 8 km", "sumber": { "nama": "NASA Halley Facts", "url": "https://science.nasa.gov/solar-system/comets/1p-halley/" } },
+        { "label": "Periode orbit", "nilai": 75.3, "satuan": "tahun", "sumber": { "nama": "NASA Halley Facts", "url": "https://science.nasa.gov/solar-system/comets/1p-halley/" } }
+      ],
+      "struktur": [],
+      "misi": [
+        { "nama": "Giotto", "tahun": 1986, "badan": "ESA (Eropa)", "catatan": "Memotret inti komet Halley dari jarak 600 km." }
+      ]
+    },
+    {
+      "id": "comet67p",
+      "nama": "Komet 67P / Churyumov–Gerasimenko",
+      "kategori": "asteroid-komet",
+      "tipe": "Komet Periodik Ber-lobus",
+      "indukId": null,
+      "faktaRingkas": "Komet berbentuk dua lobus 'bebek karet' tempat wahana pendarat Philae berhasil mendarat pertama kali dalam sejarah.",
+      "radiusKm": 2,
+      "warnaAksen": "#768694",
+      "data": [
+        { "label": "Dimensi", "nilai": null, "satuan": "4,1 × 3,3 km", "sumber": { "nama": "ESA Rosetta 67P", "url": "https://www.esa.int/" } }
+      ],
+      "struktur": [],
+      "misi": [
+        { "nama": "Rosetta & Philae", "tahun": 2014, "badan": "ESA (Eropa)", "catatan": "Philae mendarat di permukaan komet 67P pada 12 November 2014." }
+      ]
+    },
+    {
+      "id": "sabuk-asteroid",
+      "nama": "Sabuk Asteroid Utama",
+      "kategori": "wilayah",
+      "tipe": "Wilayah Batuan Tata Surya",
+      "indukId": null,
+      "faktaRingkas": "Cincin raksasa berisi jutaan batuan asteroid yang mengorbit Matahari di antara Mars dan Jupiter.",
+      "radiusKm": 0,
+      "warnaAksen": "#d9a566",
+      "data": [
+        { "label": "Jarak dari Matahari", "nilai": null, "satuan": "2,2 hingga 3,2 AU (329–478 juta km)", "sumber": { "nama": "NASA Asteroid Belt", "url": "https://science.nasa.gov/solar-system/asteroids/" } }
+      ],
+      "struktur": [],
+      "misi": []
+    },
+    {
+      "id": "sabuk-kuiper",
+      "nama": "Sabuk Kuiper (Kuiper Belt)",
+      "kategori": "wilayah",
+      "tipe": "Wilayah Es Luar",
+      "indukId": null,
+      "faktaRingkas": "Cincin raksasa es & batuan di luar orbit Neptunus tempat beradanya Pluto, Eris, Haumea, dan Makemake.",
+      "radiusKm": 0,
+      "warnaAksen": "#6cb0d9",
+      "data": [
+        { "label": "Jarak dari Matahari", "nilai": null, "satuan": "30 hingga 55 AU (4,5–8,2 miliar km)", "sumber": { "nama": "NASA Kuiper Belt", "url": "https://science.nasa.gov/solar-system/kuiper-belt/" } }
+      ],
+      "struktur": [],
+      "misi": []
+    },
+    {
+      "id": "awan-oort",
+      "nama": "Awan Oort (Oort Cloud)",
+      "kategori": "wilayah",
+      "tipe": "Batas Luar Tata Surya",
+      "indukId": null,
+      "faktaRingkas": "Awan bola raksasa berisi triliunan objek es yang membentang hingga separuh jarak ke bintang terdekat (Proxima Centauri).",
+      "radiusKm": 0,
+      "warnaAksen": "#90a0d9",
+      "data": [
+        { "label": "Jarak dari Matahari", "nilai": null, "satuan": "2.000 hingga 100.000 AU (0,03–1,6 tahun cahaya)", "sumber": { "nama": "NASA Oort Cloud", "url": "https://science.nasa.gov/solar-system/oort-cloud/" } }
+      ],
+      "struktur": [],
+      "misi": []
+    }
+  ]
+}

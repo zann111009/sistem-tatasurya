@@ -30,7 +30,7 @@ export function earthStageHtml(src) {
   const labels = daftar
     .map(
       (l, i) => `
-<li class="earth-label" id="earth-label-${i}">
+<li class="stage-label" id="stage-label-${i}">
   <span class="no">${String(i + 1).padStart(2, "0")}</span>
   <h3>${l.nama}</h3>
   <p class="tebal">Tebal <b>${l.ketebalan}</b></p>
@@ -39,20 +39,20 @@ export function earthStageHtml(src) {
 </li>`
     )
     .join("");
-  const lines = daftar.map((_, i) => `<line class="leader" id="earth-ln-${i}"/><circle class="dot" id="earth-dt-${i}" r="3.2"/>`).join("");
-  const bounds = BOUNDS.map((_, i) => `<ellipse class="batas" id="earth-bt-${i}"/>`).join("");
+  const lines = daftar.map((_, i) => `<line class="leader" id="stage-ln-${i}"/><circle class="dot" id="stage-dt-${i}" r="3.2"/>`).join("");
+  const bounds = BOUNDS.map((_, i) => `<ellipse class="batas" id="stage-bt-${i}"/>`).join("");
   return `
-<div class="earth-stage" id="earth-stage">
-  <div class="earth-sticky" id="earth-sticky">
-    <div class="earth-hero" id="earth-hero">
+<div class="stage-stage" id="stage-stage">
+  <div class="stage-sticky" id="stage-sticky">
+    <div class="stage-hero" id="stage-hero">
       <span class="label-ringkas">${src.tipe} · Urutan ${src.urutan} dari Matahari</span>
       <h1 class="nama-besar">${src.nama}</h1>
       <p class="sub-satu">${src.faktaRingkas}</p>
-      <p class="earth-hint">Gulir untuk membelah planet ↓</p>
+      <p class="stage-hint">Gulir untuk membelah planet ↓</p>
     </div>
-    <svg class="earth-svg" id="earth-svg" aria-hidden="true">${bounds}${lines}</svg>
-    <ol class="earth-labels" aria-label="Lapisan dalam Bumi">${labels}</ol>
-    <p class="earth-skala" id="earth-skala">${src.lapisan?.catatanSkala || ""}<br>${src.lapisan?.catatanData || ""}</p>
+    <svg class="stage-svg" id="stage-svg" aria-hidden="true">${bounds}${lines}</svg>
+    <ol class="stage-labels" aria-label="Lapisan dalam Bumi">${labels}</ol>
+    <p class="stage-skala" id="stage-skala">${src.lapisan?.catatanSkala || ""}<br>${src.lapisan?.catatanData || ""}</p>
   </div>
 </div>`;
 }
@@ -282,7 +282,7 @@ export class EarthCutaway {
 
   // Menata kamera: bola berjari-jari R_FRAC tinggi layar, pusatnya mengikuti bingkai lengket di layar.
   frame() {
-    const sticky = document.getElementById("earth-sticky");
+    const sticky = document.getElementById("stage-sticky");
     if (!sticky) return;
     const rect = sticky.getBoundingClientRect();
     this._rect = rect;
@@ -338,18 +338,18 @@ export class EarthCutaway {
     const origin = toBox(this.right.localToWorld(new THREE.Vector3(0, 0, 0)));
 
     // teks perkenalan memudar saat bola mulai terbelah
-    const hero = document.getElementById("earth-hero");
+    const hero = document.getElementById("stage-hero");
     if (hero) {
       const f = 1 - smooth(0.02, 0.13, p);
       hero.style.opacity = f.toFixed(3);
       hero.style.transform = `translateY(${(-(1 - f) * 24).toFixed(1)}px)`;
     }
-    const skala = document.getElementById("earth-skala");
+    const skala = document.getElementById("stage-skala");
     if (skala) skala.style.opacity = smooth(0.5, 0.62, p).toFixed(3);
 
     for (let i = 0; i < REVEAL_AT.length; i++) {
       const rv = smooth(REVEAL_AT[i], REVEAL_AT[i] + 0.06, p);
-      const label = document.getElementById("earth-label-" + i);
+      const label = document.getElementById("stage-label-" + i);
       if (!label) continue;
       const lw = mobile ? W - 32 : Math.min(W * 0.245, 340);
       const lx = mobile ? 16 : W * 0.735;
@@ -367,12 +367,12 @@ export class EarthCutaway {
       const show = this.open > 0.9 && !mobile;
       const tx = lx - 12;
       const ty = ly + 16;
-      set("earth-ln-" + i, {
+      set("stage-ln-" + i, {
         x1: an.x, y1: an.y,
         x2: an.x + (tx - an.x) * rv, y2: an.y + (ty - an.y) * rv,
         opacity: show ? 1 : 0,
       });
-      set("earth-dt-" + i, { cx: an.x, cy: an.y, opacity: show ? rv : 0 });
+      set("stage-dt-" + i, { cx: an.x, cy: an.y, opacity: show ? rv : 0 });
     }
 
     // elips batas dalam tiap lapisan (kerak, mantel, inti luar), digambar saat label lapisannya muncul
@@ -381,7 +381,7 @@ export class EarthCutaway {
       const rb = BOUNDS[i] * R;
       const pz = toBox(this.right.localToWorld(new THREE.Vector3(0, 0, rb)));
       const py = toBox(this.right.localToWorld(new THREE.Vector3(0, rb, 0)));
-      set("earth-bt-" + i, {
+      set("stage-bt-" + i, {
         cx: origin.x, cy: origin.y,
         rx: Math.abs(pz.x - origin.x), ry: Math.abs(py.y - origin.y),
         opacity: this.open > 0.9 ? rv * 0.6 : 0,
